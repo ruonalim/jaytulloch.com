@@ -102,3 +102,6 @@ h1 img{width:min(63vw,34vh);margin-left:-2%}
 .lead{width:24vw}.lead>div:first-child{font-size:.76rem}
 #score{margin-top:11px;font-size:1.6rem}.points{font-size:.8rem}
 .band{height:24vh;min-height:0}#results{gap:10px;inset:22% 0 0}.counts b{font-size:2rem}.ready .band{top:21%}}
+
+.brand .site{display:block;width:max-content;margin-top:14px;color:#fff;font-size:14px}
+#results .site{display:block;width:max-content;margin:14px auto 0;color:#fff;font-size:14px}
