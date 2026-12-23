@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>Play Jay Run | Jay Tulloch</title>
+  <meta name="description" content="Sprint through the office at dusk. Three lanes, one designer, a crowd of colleagues and a lot of coffee.">
+  <meta name="theme-color" content="#060e17">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="canonical" href="https://www.jaytulloch.com/play">
+  <style>
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #060e17; }
+    iframe { display: block; position: fixed; inset: 0; width: 100%; height: 100%; height: 100dvh; border: 0; }
+  </style>
+</head>
+<body>
+  <!-- cleanUrls serves play/game.html at /play/game, so the game's relative asset paths resolve under /play/ -->
+  <iframe id="game" src="/play/game" title="Jay Run 3D" allow="autoplay; fullscreen" allowfullscreen></iframe>
+  <script>
+    const game = document.getElementById('game');
+    const focusGame = () => game.contentWindow.focus();
+    game.addEventListener('load', focusGame);
+    window.addEventListener('focus', focusGame);
+  </script>
+</body>
+</html>

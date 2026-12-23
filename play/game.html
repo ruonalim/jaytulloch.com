@@ -1,0 +1,37 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Jay Run 3D</title><meta name="theme-color" content="#060e17"><meta name="description" content="Sprint through the office at dusk. Three lanes, one designer, a crowd of colleagues and a lot of coffee.">
+<link rel="stylesheet" href="style.css"><link rel="preload" as="image" href="assets/keyart.png">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script></head>
+<body><svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="trophy" viewBox="0 0 24 24"><path d="M6 3h12v4c0 5-2.5 8-6 8s-6-3-6-8zM6 5H2v2c0 3 2 5 5 5M18 5h4v2c0 3-2 5-5 5M12 15v5M8 21h8"/></symbol>
+<symbol id="mute" viewBox="0 0 24 24"><path d="M11 4 5 9H2v6h3l6 5zM16 9l6 6m0-6-6 6"/></symbol>
+<symbol id="speaker" viewBox="0 0 24 24"><path d="M11 4 5 9H2v6h3l6 5zM15 8a6 6 0 0 1 0 8M18 5a10 10 0 0 1 0 14"/></symbol>
+<symbol id="gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.4"/><path d="m10 2-.6 2.2-2 .9-2.3-.7-2.3 3.9 1.7 1.8-.1 2.9-1.7 2 2.3 4 2.4-.6 2 1L10 22h4l.7-2.6 2-1 2.3.6 2.3-4-1.7-2v-2.9l1.6-1.8-2.3-3.9-2.3.7-2-.9L14 2z"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14M16 5v14"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M4.5 3.5q0-2 2-1l14 8.5q1.6 1 0 2L6.5 21.5q-2 1-2-1z"/></symbol>
+<symbol id="swipe" viewBox="0 0 24 24"><path d="m6 7-5 5 5 5m12-10 5 5-5 5M2 12h20"/></symbol>
+<symbol id="tap" viewBox="0 0 24 24"><path d="M7.5 11a5 5 0 1 1 8-2.5M10 16V7a1.6 1.6 0 0 1 3.2 0v5l5.8 1q1.6.5 1.4 2.5L19 22h-8l-5.4-6a1.55 1.55 0 0 1 2.2-2.2z"/></symbol>
+</defs></svg>
+<main><canvas id="world" aria-label="Jay Run 3D office chase"></canvas><div id="shade"></div>
+<section id="menu"><div id="poster"></div><div class="wash"></div>
+<div id="record"><svg><use href="#trophy"/></svg>Best score <b class="best">0</b></div>
+<div class="brand"><h1><img src="assets/title.svg" alt="Jay Run 3D"></h1><p>Outrun office politics.</p>
+<button class="race" id="start"><svg><use href="#play"/></svg>Start run</button></div>
+<div class="guide"></div></section>
+<section id="hud" hidden><div class="lead"><div>Your lead <b id="pct">100%</b></div><div class="bar"><div id="fill"></div></div><strong id="score">0</strong><div class="points"><span id="metres"></span> + <i></i> <span id="bonus"></span></div></div>
+<div id="event"></div><div class="guide" id="tips"></div><div id="rush">Coffee rush<div></div></div></section>
+<div id="tools"><button class="round" id="sound" aria-label="Turn sound on"><svg><use href="#mute"/></svg></button><button class="round" id="settings" aria-label="Settings"><svg><use href="#gear"/></svg></button></div>
+<div id="red"></div>
+<section id="ending" hidden><div class="band"><img src="assets/aligned.svg" alt="ALIGNED"></div>
+<div id="results"><div class="counts"><div>Score<b id="last">0</b></div><div>Best score<b class="best">0</b></div></div>
+<button id="replay" class="race"><svg><use href="#play"/></svg>Run it back</button><button id="home" class="sub">Main menu</button></div></section>
+<section id="loading" hidden><div><strong id="loadingText">Loading office</strong><div class="bar"><div id="progress"></div></div><button class="sub" id="retry" hidden>Reload</button></div></section>
+<dialog id="dialog"><button class="round" aria-label="Close" id="close">×</button>
+<div id="pref"><h2 id="heading">Settings</h2>
+<div class="row">Sound <button id="audio" role="switch" aria-label="Sound" aria-checked="false"></button></div>
+<div class="row">Graphics <div class="choice"><button id="low">Low</button><button id="high">High</button></div></div>
+<h3>How to play</h3><p><span id="help"></span> Spin through archive boxes or land on top to bounce. Each smashed box earns 30 points. Follow the gold trails and dodge whiteboards. Hits cost you lead. At zero, the crowd catches you.</p>
+<p>Grab coffee for speed and extra lead. Each glowing diamond adds 10 points to your distance score.</p>
+<div class="row"><button class="sub" id="credits">Assets &amp; licences</button><button id="quit" class="sub">End run</button></div><button id="resume" class="race">Resume</button></div>
+<div id="sources" hidden><h2>Credits</h2><div id="creditText"></div><button id="done" class="sub">Back to settings</button></div>
+</dialog></main><script type="module" src="main.js"></script></body></html>

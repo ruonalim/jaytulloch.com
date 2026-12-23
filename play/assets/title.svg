@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 454 303">
+<defs><linearGradient id="hot" x2="0" y2="1"><stop stop-color="#ff6935"/><stop offset="1" stop-color="#ff3f1b"/></linearGradient>
+<filter id="ink" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".57 .85" numOctaves="3" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 .025  0 0 0 0 .053  0 0 0 0 .074  0 0 0 2.3 -1.60" result="m"/><feComposite in="m" in2="SourceGraphic" operator="atop"/></filter></defs>
+<g transform="translate(84 6) skewX(-13)" fill-rule="evenodd" filter="url(#ink)">
+<g fill="#faf8ee"><path d="M31 0H116V114L95 137H22L2 118V74H49V100H67V35H31Z"/>
+<path d="M122 137 139 0H215L233 137H185L184 114H167L165 137ZM169 84H182L177 30H174Z"/>
+<path d="M217 0H266L279 49 291 0H340L302 87V137H254V87Z"/></g>
+<path fill="url(#hot)" d="M1 144H103L125 165V220L106 237 127 288H74L59 242H50V288H1ZM50 180V209H72L76 205V184L72 180ZM134 144H183V247L187 251H202L206 247V144H254V267L232 288H155L134 267ZM264 144H311L339 205V144H383V288H336L309 227V288H264Z"/></g>
+<path transform="translate(379 78) skewX(-13)" fill="#ff5a27" fill-rule="evenodd" d="M0 0H67V57H0ZM8 9H28L32 13V24L28 28 32 32V44L28 48H8V38H21V33H12V24H21V19H8ZM36 9H55L60 14V43L55 48H36ZM46 19V38H50V19Z"/>
+<path fill="#fbf9ef" d="M30 98 86 96 85 100ZM51 115 79 114 78 116ZM64 70 112 68 111 70ZM54 27 123 26 122 29Z"/>
+<path fill="#ff5024" d="M3 184 62 180 61 184ZM17 199 52 197 51 200ZM0 262 32 260 31 263ZM278 300 399 296 396 300Z"/></svg>

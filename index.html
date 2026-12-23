@@ -3081,6 +3081,8 @@
     [data-mode="quiet"] .footer-nav a { font-size: 14px; font-weight: 400; color: var(--muted); }
     [data-mode="quiet"] .footer-nav a:hover { color: var(--text); }
     [data-mode="quiet"] .footer-copy { font-size: 13px; color: var(--subtle); }
+    .footer-play { font-size: 13px; color: var(--subtle); text-decoration: none; }
+    .footer-play:hover { color: var(--text); }
 
     /* ─── Game egg + modal chrome ────────────────────────────────── */
     [data-mode="quiet"] #snake-section { background: var(--surface-alt) !important; border-top: 0; min-height: 200px; padding: 24px 20px 72px; }
@@ -4599,13 +4601,14 @@
     </div>
     <div class="footer-bottom">
       <span class="footer-copy">© 2026 Jay Tulloch. All rights reserved.</span>
+      <a href="/play" class="footer-play">Play Jay Run</a>
     </div>
   </footer>
 
   <!-- ─── Snake Easter Egg ──────────────────────────────────────── -->
   <section id="snake-section">
     <div id="snake-aurora-strip"></div>
-    <div id="snake-egg" aria-label="Play Snake">
+    <div id="snake-egg" aria-label="Play Jay Run">
       <div class="snake-egg-sparks" id="snake-egg-sparks"></div>
       <div class="snake-egg-pill">
         <span class="snake-egg-icon"><img src="./media/game-icon.png" alt="" width="28" height="28"></span>
@@ -5538,7 +5541,7 @@
         stopCurrentGame();
       }
 
-      egg.addEventListener('click', openSnake);
+      egg.addEventListener('click', function() { window.location.assign('/play'); });
       closeBtn.addEventListener('click', closeSnake);
       snakeModal.addEventListener('click', function(e) {
         if (e.target === snakeModal) closeSnake();
