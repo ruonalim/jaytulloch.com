@@ -4215,12 +4215,6 @@
   <!-- Bold mode: discreet wordmark (Clean has it in the nav) -->
   <a href="#hero" class="b-brand" id="b-brand" aria-label="Jay Tulloch — back to top">Jay Tulloch</a>
 
-  <!-- Mode toggle -->
-  <button class="theme-toggle" id="theme-toggle" aria-label="Toggle Clean/Bold mode">
-    <span class="t-icon" id="t-icon">●</span>
-    <span id="t-label">Go clean?</span>
-  </button>
-
   <!-- Case Study Modal -->
   <div class="cs-modal" id="cs-modal">
     <button class="cs-modal-close" id="cs-modal-close" aria-label="Close">×</button>
@@ -4981,14 +4975,11 @@
     (function() {
       var root = document.documentElement;
       var btn  = document.getElementById('theme-toggle');
-      var stored = localStorage.getItem('jt-mode') || 'loud';
+      var stored = 'loud';
       var lbl  = document.getElementById('t-label');
       var icon = document.getElementById('t-icon');
       function apply(m, animate) {
         root.setAttribute('data-mode', m);
-        lbl.textContent  = m === 'quiet' ? 'Go bold?' : 'Go clean?';
-        icon.textContent = m === 'quiet' ? '○' : '●';
-        localStorage.setItem('jt-mode', m);
         // Pause/resume the hero video with the mode. When animating, the
         // resume waits for the transition to finish so decoding doesn't
         // compete with the wipe for the GPU (a still frame shows meanwhile).
