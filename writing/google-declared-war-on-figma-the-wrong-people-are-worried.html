@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<style id="type-scale">
+:root{--fs-display:clamp(40px,6vw,72px);--fs-title:24px;--fs-body:16px}
+:where(html,body,button,input,textarea,select,small,sub,sup,code,pre,kbd,th,td){font-size:var(--fs-body)}
+:where(h1){font-size:var(--fs-display)}
+:where(h2,h3){font-size:var(--fs-title)}
+:where(h4,h5,h6){font-size:var(--fs-body)}
+</style>
+
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Google Declared War on Figma. The Wrong People Are Worried. | Jay Tulloch</title>
@@ -22,24 +30,24 @@
       --font: 'Switzer', -apple-system, Helvetica Neue, Arial, sans-serif;
     }
     html { scroll-behavior: smooth; }
-    body { background: var(--bg); color: var(--text); font-family: var(--font); font-size: 17px; line-height: 1.7; -webkit-font-smoothing: antialiased; }
+    body { background: var(--bg); color: var(--text); font-family: var(--font); font-size: var(--fs-body); line-height: 1.7; -webkit-font-smoothing: antialiased; }
     a { color: inherit; text-decoration: none; }
     nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 20px clamp(32px, 5vw, 80px); background: rgba(255,255,255,0.95); backdrop-filter: blur(16px); border-bottom: 1px solid var(--border); }
-    .nav-logo { font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #111; }
+    .nav-logo { font-size: var(--fs-body); font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #111; }
     .nav-links { display: flex; gap: 32px; list-style: none; }
-    .nav-links a { font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); transition: color 0.2s; }
+    .nav-links a { font-size: var(--fs-body); font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); transition: color 0.2s; }
     .nav-links a:hover, .nav-links a.active { color: var(--text); }
     .article-wrap { max-width: 720px; margin: 0 auto; padding: 140px clamp(20px, 5vw, 40px) 80px; }
-    .article-back { display: inline-flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 32px; }
+    .article-back { display: inline-flex; align-items: center; gap: 8px; font-size: var(--fs-body); font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 32px; }
     .article-back:hover { color: var(--text); }
-    .article-meta { display: flex; gap: 12px; align-items: center; margin-bottom: 16px; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+    .article-meta { display: flex; gap: 12px; align-items: center; margin-bottom: 16px; font-size: var(--fs-body); font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
     .article-topic { color: var(--accent); }
     .article-date { color: var(--text-muted); }
     .article-read-time { color: var(--text-muted); }
     .dot { width: 3px; height: 3px; border-radius: 50%; background: var(--border); }
-    .article-title { font-size: clamp(32px, 5vw, 52px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; margin-bottom: 40px; padding-bottom: 40px; border-bottom: 1px solid var(--border); }
-    article h2 { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; margin: 48px 0 16px; line-height: 1.2; }
-    article h3 { font-size: 18px; font-weight: 700; letter-spacing: -0.01em; margin: 32px 0 12px; }
+    .article-title { font-size: var(--fs-display); font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; margin-bottom: 40px; padding-bottom: 40px; border-bottom: 1px solid var(--border); }
+    article h2 { font-size: var(--fs-title); font-weight: 800; letter-spacing: -0.02em; margin: 48px 0 16px; line-height: 1.2; }
+    article h3 { font-size: var(--fs-body); font-weight: 700; letter-spacing: -0.01em; margin: 32px 0 12px; }
     article p { margin-bottom: 22px; color: var(--text-body); }
     article strong { font-weight: 700; color: var(--text); }
     article blockquote { border-left: 2px solid var(--accent); padding-left: 20px; margin: 32px 0; color: var(--text-muted); font-style: italic; }
@@ -47,7 +55,7 @@
     article ul { padding-left: 24px; margin-bottom: 22px; }
     article li { margin-bottom: 8px; }
     .article-footer { margin-top: 80px; padding-top: 40px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
-    .footer-cta { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; padding: 12px 24px; border: 1px solid var(--text); color: var(--text); transition: background 0.2s, color 0.2s; }
+    .footer-cta { display: inline-block; font-size: var(--fs-body); font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; padding: 12px 24px; border: 1px solid var(--text); color: var(--text); transition: background 0.2s, color 0.2s; }
     .footer-cta:hover { background: var(--text); color: var(--bg); }
   
     /* ── Fact Check ── */
@@ -67,11 +75,11 @@
     }
     .fact-check-badge svg { width: 11px; height: 11px; }
     .fact-check-badge span {
-      font-size: 10px; font-weight: 800; letter-spacing: 0.15em;
+      font-size: var(--fs-body); font-weight: 800; letter-spacing: 0.15em;
       text-transform: uppercase; color: #6B9BFF;
     }
     .fact-check-intro {
-      font-size: 13px; color: rgba(255,255,255,0.38); line-height: 1.6;
+      font-size: var(--fs-body); color: rgba(255,255,255,0.38); line-height: 1.6;
       margin-bottom: 24px; padding-bottom: 20px;
       border-bottom: 1px solid rgba(255,255,255,0.07);
     }
@@ -82,23 +90,23 @@
     }
     .fact-item:last-child { border-bottom: none; padding-bottom: 0; }
     .fact-num {
-      font-size: 11px; font-weight: 700; color: rgba(0,68,228,0.65);
+      font-size: var(--fs-body); font-weight: 700; color: rgba(0,68,228,0.65);
       letter-spacing: 0.05em; padding-top: 2px;
       font-variant-numeric: tabular-nums;
     }
     .fact-claim {
-      font-size: 14px; color: rgba(255,255,255,0.88);
+      font-size: var(--fs-body); color: rgba(255,255,255,0.88);
       line-height: 1.65; font-weight: 500; margin-bottom: 8px;
     }
     .fact-source {
-      font-size: 12px; color: rgba(255,255,255,0.35);
+      font-size: var(--fs-body); color: rgba(255,255,255,0.35);
       display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap;
     }
     .fact-source-label {
-      font-size: 10px; font-weight: 700; letter-spacing: 0.1em;
+      font-size: var(--fs-body); font-weight: 700; letter-spacing: 0.1em;
       text-transform: uppercase; color: rgba(255,255,255,0.22); flex-shrink: 0;
     }
-    .fact-source-arrow { color: rgba(91,143,255,0.5); font-size: 11px; }
+    .fact-source-arrow { color: rgba(91,143,255,0.5); font-size: var(--fs-body); }
     .fact-source a {
       color: #5B8FFF; text-decoration: none;
       border-bottom: 1px solid rgba(91,143,255,0.3);
@@ -108,16 +116,20 @@
     .fact-unsourced {
       margin-top: 24px; padding-top: 20px;
       border-top: 1px solid rgba(255,255,255,0.07);
-      font-size: 12px; color: rgba(255,255,255,0.25); line-height: 1.6;
+      font-size: var(--fs-body); color: rgba(255,255,255,0.25); line-height: 1.6;
     }
     .fact-unsourced strong {
-      font-size: 10px; font-weight: 700; letter-spacing: 0.1em;
+      font-size: var(--fs-body); font-weight: 700; letter-spacing: 0.1em;
       text-transform: uppercase; color: rgba(255,255,255,0.22);
       display: block; margin-bottom: 6px;
     }
   </style>
   <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
   <script defer src="/_vercel/insights/script.js"></script>
+<style id="type-fixes">
+@media(max-width:600px){body aside.fact-check{box-sizing:border-box!important;width:auto!important;max-width:100%!important;margin-left:20px!important;margin-right:20px!important}}
+@media(max-width:600px){body nav{flex-wrap:wrap;row-gap:8px;height:auto!important;padding-top:14px!important;padding-bottom:14px!important}body nav .nav-links{gap:16px!important;margin:0;padding:0}body nav .nav-links a{letter-spacing:0!important;text-transform:none!important}}
+</style>
 </head>
 <body>
   <nav>

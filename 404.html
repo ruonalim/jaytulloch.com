@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<style id="type-scale">
+:root{--fs-display:clamp(40px,6vw,72px);--fs-title:24px;--fs-body:16px}
+:where(html,body,button,input,textarea,select,small,sub,sup,code,pre,kbd,th,td){font-size:var(--fs-body)}
+:where(h1){font-size:var(--fs-display)}
+:where(h2,h3){font-size:var(--fs-title)}
+:where(h4,h5,h6){font-size:var(--fs-body)}
+</style>
+
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -61,7 +69,7 @@
     }
 
     .four-oh-four {
-      font-size: clamp(120px, 22vw, 280px);
+      font-size: var(--fs-display);
       font-weight: 900;
       letter-spacing: -0.04em;
       line-height: 0.85;
@@ -183,7 +191,7 @@
       animation: fade-up 0.7s cubic-bezier(0.16,1,0.3,1) 0.6s forwards;
     }
     .error-sub .tagline {
-      font-size: clamp(13px, 1.8vw, 17px);
+      font-size: var(--fs-body);
       font-weight: 500;
       color: var(--text-muted);
       letter-spacing: 0.06em;
@@ -193,7 +201,7 @@
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      font-size: 11px;
+      font-size: var(--fs-body);
       font-weight: 700;
       letter-spacing: 0.18em;
       text-transform: uppercase;
@@ -241,14 +249,14 @@
       align-items: center;
       justify-content: space-between;
     }
-      font-size: 13px;
+      font-size: var(--fs-body);
       font-weight: 700;
       letter-spacing: 0.12em;
       text-transform: uppercase;
       opacity: 0;
       animation: fade-up 0.5s ease 0.2s forwards;
     }
-      font-size: 10px;
+      font-size: var(--fs-body);
       font-weight: 600;
       letter-spacing: 0.2em;
       text-transform: uppercase;
@@ -331,7 +339,7 @@
       font-family: 'Abril Fatface', Georgia, serif;
       font-weight: 400;
       font-style: normal;
-      font-size: 1em;
+      font-size: inherit;
       letter-spacing: 0;
     }
     .pod-stat-value em {
@@ -342,17 +350,17 @@
     }
             /* ─── Navigation ─────────────────────────────────────── */
     nav { position: sticky; top: 0; z-index: 100; background: rgba(245,245,247,0.85); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); padding: 0 clamp(24px,4vw,60px); height: 56px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(0,0,0,0.1); }
-    .nav-logo { font-size: 15px; font-weight: 700; letter-spacing: -0.01em; color: #1D1D1F; font-family: 'Manrope', -apple-system, sans-serif; text-transform: none; }
+    .nav-logo { font-size: var(--fs-body); font-weight: 700; letter-spacing: -0.01em; color: #1D1D1F; font-family: 'Manrope', -apple-system, sans-serif; text-transform: none; }
     .nav-links { display: flex; align-items: center; list-style: none; gap: 32px; margin-right: 0; }
-    .nav-links li a { font-size: 13px; font-weight: 500; color: #6E6E73; transition: color 0.2s; font-family: 'Manrope', -apple-system, sans-serif; text-transform: none; letter-spacing: 0; }
+    .nav-links li a { font-size: var(--fs-body); font-weight: 500; color: #6E6E73; transition: color 0.2s; font-family: 'Manrope', -apple-system, sans-serif; text-transform: none; letter-spacing: 0; }
     .nav-links li a:hover, .nav-links li a.active { color: #1D1D1F; }
-    .nav-cta a { background: #1D1D1F; color: #fff !important; padding: 8px 18px !important; border-radius: 100px; font-weight: 600; font-size: 13px; transition: opacity 0.2s; border: none; }
+    .nav-cta a { background: #1D1D1F; color: #fff !important; padding: 8px 18px !important; border-radius: 100px; font-weight: 600; font-size: var(--fs-body); transition: opacity 0.2s; border: none; }
     .nav-cta a:hover { opacity: 0.8; }
     .nav-hamburger { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 6px; }
     .nav-hamburger span { display: block; width: 22px; height: 2px; background: #1D1D1F; border-radius: 2px; transition: none; }
     .mobile-drawer { position: fixed; inset: 0; background: #1D1D1F; z-index: 200; flex-direction: column; padding: 80px clamp(24px,4vw,60px) clamp(24px,4vw,60px); display: none; }
     .mobile-drawer.open { display: flex; opacity: 1; pointer-events: all; }
-    .mobile-drawer a { font-size: clamp(32px,7vw,52px); font-weight: 700; color: #fff; padding: 20px 0; border-bottom: 1px solid rgba(255,255,255,0.12); letter-spacing: -0.02em; font-family: 'Manrope', -apple-system, sans-serif; transform: none; opacity: 1; transition: color 0.2s; }
+    .mobile-drawer a { font-size: var(--fs-display); font-weight: 700; color: #fff; padding: 20px 0; border-bottom: 1px solid rgba(255,255,255,0.12); letter-spacing: -0.02em; font-family: 'Manrope', -apple-system, sans-serif; transform: none; opacity: 1; transition: color 0.2s; }
     .mobile-drawer a:nth-child(1), .mobile-drawer a:nth-child(2), .mobile-drawer a:nth-child(3), .mobile-drawer a:nth-child(4), .mobile-drawer a:nth-child(5), .mobile-drawer a:nth-child(6) { transition-delay: 0s; }
     .mobile-drawer a:first-child { border-top: 1px solid rgba(255,255,255,0.12); }
     .mobile-drawer a:hover { color: rgba(255,255,255,0.7); }
