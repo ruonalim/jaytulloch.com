@@ -4185,6 +4185,20 @@
     }
     @media (min-width:861px){html body .work-row.work-row.work-row .work-shot{grid-column:1!important;grid-row:1!important}html body .work-row.work-row.work-row .work-body{grid-column:2!important;grid-row:1!important}}
   </style>
+  <style id="about-v2">
+    html body #about .about-left { aspect-ratio: 744 / 1062; box-shadow: none !important; background: radial-gradient(ellipse 75% 62% at 50% 42%, rgba(120,126,150,0.42), rgba(0,0,0,0) 70%) !important; border-radius: 0 !important; }
+    html body #about .about-photo { object-fit: contain; -webkit-mask-image: linear-gradient(#000 80%, transparent); mask-image: linear-gradient(#000 80%, transparent); }
+    html body #about .about-role { color: #fff !important; margin: 12px 0 24px; font-weight: 600; }
+    html body #about .about-bio p, html body #about .about-ai { color: #c9c9d1 !important; opacity: 1 !important; line-height: 1.6; margin: 0; }
+    html body #about .about-facts { margin: 32px 0; }
+    html body #about .about-facts div { display: grid; grid-template-columns: 88px 1fr; align-items: center; padding: 16px 0; border-top: 1px solid rgba(255,255,255,0.14); }
+    html body #about .about-facts div:last-child { border-bottom: 1px solid rgba(255,255,255,0.14); }
+    html body #about .about-facts dt { font-size: var(--fs-title); font-weight: 700; color: #fff; }
+    html body #about .about-facts dd { margin: 0; font-size: var(--fs-body); color: #c9c9d1; }
+    html body #about .ql-label, html body #about .about-contact-title .light { color: #8b8b95 !important; opacity: 1 !important; }
+    html body #about .about-contact-desc { color: #c9c9d1 !important; opacity: 1 !important; }
+    .scroll-progress { display: none !important; }
+  </style>
 </head>
 <body>
 
@@ -4478,16 +4492,21 @@
   <!-- About -->
   <section id="about">
     <div class="about-left reveal">
-      <img class="about-photo" src="./media/jay-portrait-full.jpg" width="864" height="1080" alt="Jay Tulloch" loading="lazy">
+      <img class="about-photo" src="./media/jay-cutout.webp" width="744" height="1062" alt="Jay Tulloch" loading="lazy">
     </div>
     <div class="about-right reveal reveal-delay-1">
       <div>
         <h2 class="about-section-title">Jay Tulloch</h2>
+        <p class="about-role">VP of Product Design at Botim</p>
         <div class="about-bio">
-          <p>I started building websites at 15. Got a BSc in Product Design from Brunel, then an MBA with a focus on Digital Banking from Cranfield.</p>
-          <p>I've written production code. I've run design teams of 25+. I've presented to exec boards and I've pushed pixels at 2am. Front-end engineer, IC designer, team lead, design director, co-founder. It's the reason I can walk into any room, at any altitude, and add value immediately.</p>
-          <p>AI is embedded across my entire workflow. The taste is mine. The throughput is multiplied.</p>
+          <p>From front-end engineer to design director and co-founder. I've written production code, presented to exec boards and pushed pixels at 2am. So I can walk into any room and add value immediately.</p>
         </div>
+        <dl class="about-facts">
+          <div><dt>25+</dt><dd>People in design teams I've run</dd></div>
+          <div><dt>MBA</dt><dd>Digital Banking, Cranfield</dd></div>
+          <div><dt>BSc</dt><dd>Product Design, Brunel</dd></div>
+        </dl>
+        <p class="about-ai">AI runs through my whole workflow. The taste is mine. The throughput is multiplied.</p>
       </div>
       <div class="about-contact" id="contact">
         <h3 class="about-contact-title">Get in<br/><span class="light">Touch.</span></h3>
