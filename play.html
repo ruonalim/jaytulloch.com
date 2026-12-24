@@ -2,25 +2,46 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-  <title>Play Out of Scope | Jay Tulloch</title>
-  <meta name="description" content="Sprint through the office at dusk. Three lanes, one designer, a crowd of colleagues and a lot of coffee.">
-  <meta name="theme-color" content="#060e17">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Play | Jay Tulloch</title>
+  <meta name="description" content="Pick a game: Out of Scope or Flight 27.">
+  <meta name="theme-color" content="#000000">
   <link rel="icon" type="image/png" href="/favicon.png">
   <link rel="canonical" href="https://www.jaytulloch.com/play">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700&display=swap" rel="stylesheet">
   <style>
-    html, body { margin: 0; height: 100%; overflow: hidden; background: #060e17; }
-    iframe { display: block; position: fixed; inset: 0; width: 100%; height: 100%; height: 100dvh; border: 0; }
+    :root { --fs-display: clamp(40px,6vw,72px); --fs-title: 24px; --fs-body: 16px; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: #000; color: #fff; font: 400 var(--fs-body)/1.5 Manrope, system-ui, sans-serif; min-height: 100vh; }
+    main { max-width: 1040px; margin: 0 auto; padding: 32px 24px 64px; }
+    .back { color: #c9c9d1; text-decoration: none; display: inline-block; padding: 8px 0; }
+    h1 { font-size: var(--fs-display); line-height: 1.05; letter-spacing: -0.03em; margin: 40px 0 32px; }
+    .games { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .game { display: block; color: inherit; text-decoration: none; border: 1px solid rgba(255,255,255,0.14); border-radius: 24px; overflow: hidden; transition: border-color .2s, transform .2s; }
+    .game:hover, .game:focus-visible { border-color: #fff; transform: translateY(-4px); }
+    img { display: block; width: 100%; height: auto; aspect-ratio: 16/10; object-fit: cover; }
+    .info { padding: 20px 24px 24px; }
+    h2 { font-size: var(--fs-title); }
+    p { color: #c9c9d1; margin: 4px 0 16px; }
+    .go { display: inline-block; background: #fff; color: #000; font-weight: 700; border-radius: 999px; padding: 10px 24px; }
+    @media (max-width: 720px) { .games { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
-  <!-- cleanUrls serves play/game.html at /play/game, so the game's relative asset paths resolve under /play/ -->
-  <iframe id="game" src="/play/game" title="Out of Scope" allow="autoplay; fullscreen" allowfullscreen></iframe>
-  <script>
-    const game = document.getElementById('game');
-    const focusGame = () => game.contentWindow.focus();
-    game.addEventListener('load', focusGame);
-    window.addEventListener('focus', focusGame);
-  </script>
+  <main>
+    <a class="back" href="/">← jaytulloch.com</a>
+    <h1>Pick a game.</h1>
+    <div class="games">
+      <a class="game" href="/out-of-scope">
+        <img src="/media/previews/out-of-scope.jpg" width="960" height="600" alt="">
+        <div class="info"><h2>Out of Scope</h2><p>Outrun the office. Everyone wants a piece of you.</p><span class="go">Play</span></div>
+      </a>
+      <a class="game" href="/flight-27/">
+        <img src="/media/previews/flight-27.jpg" width="960" height="600" alt="">
+        <div class="info"><h2>Flight 27</h2><p>One on one against Malik, high above Dubai. First to 11.</p><span class="go">Play</span></div>
+      </a>
+    </div>
+  </main>
 </body>
 </html>
