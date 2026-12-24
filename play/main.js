@@ -1,10 +1,11 @@
-import {Race,Sound,B} from './race.js';
+import {Race,Sound,B,zones} from './race.js';
+import {report} from './review.js';
 import * as T from 'three';
 const $=id=>document.getElementById(id),canvas=$('world'),dialog=$('dialog'),end=$('ending');
 const touch=matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>0;
 const icon=id=>'<svg aria-hidden="true"><use href="#'+id+'"/></svg>';
-const read=(key,def)=>{try{return localStorage.getItem('jay3.'+key)??def}catch{return def}};
-function save(key,value){try{localStorage.setItem('jay3.'+key,value)}catch{}}
+const read=(key,def)=>{try{return localStorage.getItem('runner3.'+key)??def}catch{return def}};
+function save(key,value){try{localStorage.setItem('runner3.'+key,value)}catch{}}
 const fmt=v=>Math.floor(v).toLocaleString('en-GB');
 let state='menu',best=Number(read('best',0))||0,high=read('quality','high')==='high',ready=false,first=false,paused=false,assets,err;
 let view,cast,office,props,pile,Pile,prev=0,shake=0,flashEnd=0,pendingLine=null,camX=0,sim=0,loopID=0;
@@ -12,7 +13,16 @@ const audio=new Sound(),race=new Race(cue);
 for(const g of document.querySelectorAll('.guide'))g.innerHTML=touch?'<span>'+icon('swipe')+'Move</span><span>'+icon('tap')+'Jump</span><span>↓ Spin</span>':'<span><kbd class="key">←</kbd><kbd class="key">→</kbd>Change lane</span><span><kbd>Space</kbd>Jump</span><span><kbd>↓</kbd>Spin</span>';
 $('help').textContent=touch?'Swipe left or right to switch lanes, tap to jump and swipe down to spin.':'Use ← and → to switch lanes, Space to jump and ↓ to spin.';
 function record(){document.querySelectorAll('.best').forEach(s=>s.textContent=fmt(best))}record();
+let daily=false,key='best',seed=0;
+function choose(d){
+ daily=d;key=d?'daily'+new Date().toISOString().slice(0,10):'best';
+ best=Number(read(key,0));record();
+ $('free').setAttribute('aria-pressed',!d);$('daily').setAttribute('aria-pressed',d)
+}
+$('free').onclick=()=>choose(false);$('daily').onclick=()=>choose(true)
+$('review').onclick=()=>report(race,daily)
 function mode(s){
+ $('zone').hidden=s!=='running'
  state=s;$('menu').hidden=!['menu','loading'].includes(s);$('loading').hidden=s!=='loading';$('hud').hidden=s!=='running';end.hidden=s!=='over';$('tools').hidden=!['menu','running'].includes(s);
  $('settings').innerHTML=icon(s==='running'?'pause':'gear');$('settings').ariaLabel=s==='running'?'Pause':'Settings'
 }
@@ -50,6 +60,8 @@ function preload(){return assets??=setup().catch(e=>{err=e;console.error(e)})}
 window.addEventListener('load',()=>setTimeout(preload,160),{once:true});
 $('retry').onclick=()=>location.reload();
 async function start(){
+ if($('report').open)return
+ choose(daily);seed=Number(key.replace(/\D/g,''));race.rand=daily?()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296):Math.random
  if(!['menu','over'].includes(state))return;end.classList.remove('ready');
  if(!ready){mode('loading');await preload();if(err){$('loadingText').textContent='The office could not load.';$('retry').hidden=false;return}}
  race.reset();audio.step=0;camX=sim=0;cast.reset();props.reset();pile=null;flashEnd=0;pendingLine=null;
@@ -67,16 +79,20 @@ function flash(text,color,speaker){
 function cue(e,it,loss){
  audio.cue(e);
  switch(e){
+  case 'floor':flash(zones[race.stage%8]+(it?' +100':''),'#92ffda');break;
+  case 'perk':flash(it,'#7affea');audio.cue('spark');break;
+  case 'boss':pendingLine=[it,['One more revision?','Squeeze this in.','It worked in staging.','No coffee budget.','I’ve been thinking…','An informal chat.','Your pass expired.','Can we pivot?'][race.stage%8]];break;
   case 'smash':case 'bounce':props.shatter(it,race);shake=.14;flash(e==='bounce'?'Bounce +30':'Shred +30','#83ffda');break;
   case 'hit':shake=.62;flash(it.label+'  −'+loss+'%','#ff8761');break;
   case 'coffee':flash('Coffee rush','#fff3bd');break;
   case 'quote':pendingLine=it;break;
   case 'catch':
-   if(race.score>best){best=race.score;save('best',best);record()}
+   if(race.score>best){best=race.score;save(key,best);record()}
    $('last').textContent=fmt(race.score);mode('cinema');shake=0;$('red').style.opacity=0;pile=new Pile(cast,race,audio);break
  }
 }
 function hud(){
+ $('zone').textContent=String(race.stage+1).padStart(2,'0')+' / '+zones[race.stage%8]+' · '+(80-Math.floor(race.distance)%80)+'m'+(race.timer?'\n'+race.power+'  '+Math.ceil(race.timer)+'s':race.review?'\nStakeholder review':'')
  const {lead,score,distance,bonus,t,burst}=race;
  $('fill').style.transform='scaleX('+lead*.01+')';$('fill').style.background=lead<25?'#ff4525':lead<52?'#ffb843':'#70f8cb';
  $('pct').textContent=Math.ceil(lead)+'%';$('score').textContent=fmt(score);$('metres').textContent=fmt(distance)+' m';$('bonus').textContent=fmt(bonus);
@@ -99,6 +115,7 @@ canvas.onpointermove=e=>{
 canvas.onpointerup=e=>{if(!p||e.pointerId!==p.id)return;if(performance.now()-p.t<480){const d=e.clientX-p.x;act(e.clientY-p.y>32&&Math.abs(d)<24?2:Math.abs(d)>24?Math.sign(d):0)}p=null};
 canvas.onpointercancel=()=>p=null;
 document.addEventListener('keydown',e=>{
+ if($('report').open||e.target.tagName==='BUTTON'&&['Enter','Space'].includes(e.code)&&e.target.offsetWidth)return
  if(e.repeat||e.altKey||e.ctrlKey||e.metaKey)return;
  if(dialog.open){if(e.code==='KeyP'){e.preventDefault();dialog.close()}return}
  if(e.code==='Escape'||e.code==='KeyP'){settings();return}

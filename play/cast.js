@@ -12,7 +12,7 @@ function curve(o,points,radius,material,closed=false){
 }
 function accessories(type,b){
  const head=b.Head,neck=b.Neck;
- if(type==='jay'){
+ if(type==='runner'){
   const path=[];for(let i=0;i<32;i++){
    const a=PI*i/16,c=Math.cos(a);path.push([.109*Math.sin(a),-.016-.026*c-.062*Math.max(c,0)**2,.028+.116*c+.052*Math.max(c,0)])
   }
@@ -50,7 +50,7 @@ class Actor{
    if(o.isBone)this.bones[o.name]=o;
    if(o.isSkinnedMesh){
     o.frustumCulled=false;o.castShadow=true;o.receiveShadow=true;const m=o.material=o.material.clone();
-    if(type==='jay'&&m.name==='hair'){
+    if(type==='runner'&&m.name==='hair'){
      m.userData.silver=true;
      m.onBeforeCompile=shader=>{
       shader.fragmentShader=shader.fragmentShader.replace('#include <color_fragment>',`
@@ -59,7 +59,7 @@ class Actor{
          #include <color_fragment>`)
      }
     }
-    if(type!=='jay'){
+    if(type!=='runner'){
      if(m.name==='outfit'){m.color.set(warm[index%warm.length]);m.color.multiplyScalar(type==='pm'?1.8:1.4)}
      if(m.name==='skin'){m.color.set(skinTone);if(type==='exec')m.color.multiplyScalar(1.3)}
      if(m.name==='hair')m.color.multiplyScalar(.64+index%3)
@@ -71,8 +71,8 @@ class Actor{
    const a=this.actions[clip.name]=this.mixer.clipAction(clip);
    if(clip.name!=='sprint'&&clip.name!=='chase'){a.setLoop(T.LoopOnce,1);a.clampWhenFinished=true}
   }
-  this.stride=type==='jay'||index%3===0?'sprint':'chase';
-  root.scale.setScalar(type==='jay'?1:.95+(index*17%9)*.013)
+  this.stride=type==='runner'||index%3===0?'sprint':'chase';
+  root.scale.setScalar(type==='runner'?1:.95+(index*17%9)*.013)
  }
  play(name){
   const next=this.actions[name];if(this.act===next)return;
@@ -95,11 +95,11 @@ class Actor{
 export class Cast{
  static async load(scene,report){
   const loader=new GLTFLoader(),assets={};
-  await Promise.all(['jay','pm','dev','exec'].map(async s=>{assets[s]=await loader.loadAsync('assets/'+s+'.glb');report()}));
+  await Promise.all(['runner','pm','dev','exec'].map(async s=>{assets[s]=await loader.loadAsync('assets/'+s+'.glb');report()}));
   return new Cast(scene,assets)
  }
  constructor(scene,assets){
-  this.hero=new Actor(scene,assets.jay,'jay',0);
+  this.hero=new Actor(scene,assets.runner,'runner',0);
   this.crew=Array.from({length:22},(_,i)=>{
    const type=['pm','dev','exec','pm','exec','dev','dev','pm','exec'][i%9];
    return new Actor(scene,assets[type],type,i+1)

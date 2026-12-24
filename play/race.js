@@ -1,8 +1,12 @@
 export const boxes=['SCOPE CREEP','TECH DEBT','RED TAPE'],boards=['RE-ORG','ALL-HANDS','TURF WAR'],L=1.92,J=.86,B=2.45,S=.78;
 const lines=[['PM','Quick sync?'],['Engineer','Is this in scope?'],['Politics','I need sign off.'],['Exec','Can you make it pop?'],['PM','Just one small change.'],['Engineer','Who owns this ticket?'],['Politics','Let’s take this offline.'],['Exec','I liked the first version.'],['PM','Can we ship it today?'],['Engineer','It works on my machine.'],['Politics','Loop me in.']];
+export const zones=['Design studio','Product','Engineering','Finance','Executive suite','People team','Parking B2','Marina']
+export const bosses=['Creative director','CPO','CTO','CFO','CEO','HR','Facilities','The board']
+export const powers=['Headphones','Corporate card','Decline all','Annual leave','Signed off','AI agent','Appear offline']
 export class Race{
  constructor(emit=()=>{},rng=Math.random){this.emit=emit;this.rand=rng;this.reset()}
  reset(){
+  Object.assign(this,{stage:0,coffee:0,avoided:0,smashed:0,hits:0,wins:0,power:'',timer:0,review:false,clean:true})
   Object.assign(this,{x:0,lane:0,lead:100,distance:0,bonus:0,t:0,jump:0,spin:0,cool:0,bounce:0,trip:0,burst:0,crewPace:8.35,coffeeGap:0,v:8.35,items:[],next:14,row:0,over:false,quote:-1,nextTalk:.4,box:0,board:0,route:0});
   for(let i=0;i<3;i++)this.add('spark',0,6+2*i);this.fill()
  }
@@ -17,14 +21,19 @@ export class Race{
    if(n===0){this.obstacle('box',0,z);this.obstacle('board',-1,z+1);safe=1}
    else if(n===1){this.obstacle('board',1,z);this.obstacle('box',-1,z);safe=0}
    else if(n===2){this.obstacle('box',0,z);this.obstacle('board',1,z);safe=-1}
-   else{
+   else if(z%80>=54){
+    const section=Math.floor(z/80)%8
+    safe=pick(all.filter(a=>Math.abs(a-this.route)===1))
+    for(const lane of all)if(lane!==safe)this.obstacle(section===2||section===6?'box':section===1||section===4?'board':lane<safe?'box':'board',lane,z)
+   }else{
     const nearby=all.filter(a=>Math.abs(a-this.route)<=1);
     safe=pick(this.rand()<.72?nearby.filter(a=>a!==this.route):nearby);
     const choices=all.filter(a=>a!==safe);if(this.rand()<.5)choices.reverse();
     this.obstacle(this.rand()<.48?'box':'board',choices[0],z);
     if(this.rand()<.78+Math.min(.22,z/700))this.obstacle(this.rand()<.64?'box':'board',choices[1],z)
    }
-   if(n%5===0)this.add('coffee',safe,z+1.1);
+   if(n%5===0&&Math.floor(z/80)%8!==3)this.add('coffee',safe,z+1.1);
+   else if(n%5===2){this.add('perk',safe,z);this.items.at(-1).name=powers[Math.floor(n/5)%powers.length]}
    else for(let i=-2;i<=2;i++)this.add('spark',safe,z+1.65*i);
    if(n>1&&n%3===2){
     const crate=this.items.find(it=>it.type==='box'&&it.z===z);
@@ -44,6 +53,17 @@ export class Race{
  leap(){if(this.over||this.trip>.32||this.jump>0)return;this.jump=J;this.emit('jump')}
  update(dt){
   if(this.over)return;
+  this.timer=Math.max(0,this.timer-dt);if(!this.timer)this.power=''
+  const phase=Math.floor(this.distance/80)
+  if(phase!==this.stage){
+   if(this.clean){this.wins++;this.bonus+=100;this.lead=Math.min(100,this.lead+7)}
+   this.stage=phase;this.review=false;this.emit('floor',this.clean)
+  }
+  if(!this.review&&this.distance%80>=43){this.review=true;this.clean=true;this.emit('boss',bosses[phase%8])}
+  if(this.power==='AI agent'){
+   const target=this.items.find(a=>!a.done&&!a.label&&!a.high&&a.z>this.distance+1.1)
+   if(target&&target.z-this.distance<7)this.lane=target.lane
+  }
   this.t+=dt;this.x+=(this.lane*L-this.x)*(1-Math.exp(-13*dt));
   for(const k of ['jump','trip','burst','spin','cool','bounce'])this[k]=Math.max(0,this[k]-dt);
   this.v=(8.35+Math.min(this.distance*.008,4.35))*(this.trip?1-.72*Math.min(this.trip*3.4,1):this.burst?1+.48*Math.min(this.burst*3,1):1);
@@ -52,7 +72,7 @@ export class Race{
   const extra=this.burst?this.v-(8.35+Math.min(this.distance*.008,4.35)):0;
   this.coffeeGap=Math.max(0,this.coffeeGap+dt*(this.burst?extra:-(1.15+this.crewPace-8.35+(this.trip?6:0))));
   this.distance+=dt*this.v;
-  this.lead=Math.max(0,this.lead-dt*(2.28+this.distance*.0085)*(this.burst?.63:1));
+  if(this.power!=='Annual leave')this.lead=Math.max(0,this.lead-dt*(2.28+this.distance*.0085)*(this.burst?.63:1));
   if(!this.lead){this.over=true;this.emit('catch');return}
   if(this.t>=this.nextTalk){this.emit('quote',lines[++this.quote%lines.length]);this.nextTalk=this.t+4.4}
   this.fill();
@@ -63,22 +83,31 @@ export class Race{
    if(item.type==='box'&&gap>=-.5&&dx<1.1&&this.spin){
     item.done=item.broken=true;this.bonus+=30;this.emit('smash',item);continue
    }
-   if(gap<-.58){item.done=true;continue}
+   if(gap<-.58){item.done=true;if(item.type==='board')this.avoided++;continue}
+   if(item.type==='perk'){
+    if(gap<.6&&dx<.88){item.hit=item.done=true;this.power=item.name;this.timer=5
+     if(this.power==='Decline all'){this.lead=Math.min(100,this.lead+20);this.coffeeGap+=8}
+     this.emit('perk',this.power)}
+    continue
+   }
+   if(item.type==='spark'&&this.power==='Corporate card'&&gap<1){item.hit=item.done=true;this.bonus+=10;this.emit('spark',item);continue}
    if(item.type==='spark'||item.type==='coffee'){
     if(dx<(this.spin&&item.type==="spark"?1.36:.78)&&gap<.52&&(!item.high||this.air>.52||this.spin)){
      item.done=item.hit=true;
-     if(item.type==='coffee'){this.lead=Math.min(100,this.lead+10);this.burst=B;this.trip=0;this.emit('coffee',item)}
+     if(item.type==='coffee'){this.coffee++;this.lead=Math.min(100,this.lead+10);this.burst=B;this.trip=0;this.emit('coffee',item)}
      else{this.bonus+=10;this.emit('spark',item)}
     }
    }else if(gap<.49&&dx<(item.type==='box'?.78:.91)){
     item.done=true;
+    if(this.power==='Signed off'){item.broken=true;this.bonus+=30;this.emit('smash',item);continue}
+    if(this.power==='Appear offline'||this.power==='Headphones'){if(item.type==='board')this.avoided++;continue}
     if(item.type==='box'&&this.air>.38){this.emit('vault',item);
      if(this.jump<=J*.57){
       item.broken=true;this.jump=J;this.bounce=.72;this.bonus+=30;this.emit('bounce',item)
      }
      continue}
     if(this.trip>.3)continue;
-    this.trip=S;this.spin=0;this.burst=0;item.hit=true;
+    this.hits++;this.clean=false;this.trip=S;this.spin=0;this.burst=0;item.hit=true;
     const loss=item.type==='box'?15:20;this.lead=Math.max(1,this.lead-loss);this.emit('hit',item,loss)
    }
   }

@@ -1,6 +1,6 @@
 import * as T from 'three';
 import {mergeGeometries} from './vendor/utils/BufferGeometryUtils.js';
-import {boxes,boards} from './race.js';
+import {boxes,boards,zones} from './race.js';
 const PI=Math.PI;
 export const solid=(color,opts={})=>new T.MeshStandardMaterial({color,roughness:.65,...opts});
 export const lit=(color,opts={})=>new T.MeshBasicMaterial({color,...opts});
@@ -101,8 +101,28 @@ function meeting(b,z){
  for(let j=0;j<3;j++)b.box(0xb9cbce,x+.01,1.25+j*.085,z,.012,j===2?.045:.024,7.6,shiny);
  b.box(chrome,x+.094,1.24,z+1.39,.05,.69,.05,shiny)
 }
-function section(){
+function section(k){
  const b=new Batch(),g=new T.Group();
+ const color=[0xff7033,0x00eac5,0x39aeff,0x70ff72,0xffb233,0xff609b,0xfad600,0x52e9ff][k]
+ const sign=texture(512,90,c=>{c.fillStyle='#081422';c.fillRect(0,0,512,90);c.fillStyle='#'+color.toString(16).padStart(6,'0');c.font='900 46px Arial';c.textAlign='center';c.fillText(zones[k].toUpperCase(),256,62,472)})
+ b.face(lit(0xffffff,{map:sign,vertexColors:true}),0,3.58,-6,3.6,.64)
+ for(let s of [-1,1]){
+  b.box(color,s*3,.015,0,.045,.03,16,emit)
+  if(k===2)for(let i=0;i<6;i++){
+   b.box(0x131e29,s*5,1.5,i*2.6-6,1.3,3,1.9)
+   for(let j=0;j<10;j++)b.box(color,s*4.32,.26+j*.27,i*2.6-6,.04,.04,1,emit)
+  }
+  if(k===6||k===7){
+   b.box(k===6?0x474c53:0x825132,s*6,-.12,0,6,.22,16)
+   for(let z of [-6,2]){
+    if(k===6){b.box(0x666666,s*4,2,z,.8,4,.8);b.box(color,s*4,1.2,z,.84,.42,.84,emit)
+    b.box(0x283442,s*6,.65,z,2,1.2,4);b.box(0x19212a,s*6,1.42,z,1.76,.6,2.46);b.box(0xff4931,s*6,.81,z+2,.17+1.4,.12,.04,emit)}
+    else{plant(b,s*4,z);b.box(0x273142,s*5,1.8,z,.09,3.6,.09);b.box(color,s*5,3.6,z,.38,.38,.38,emit)}
+   }
+   if(k===7){b.box(0x156482,s*16,-.55,0,20,.1,16);b.box(0xa6a59b,s*5,.9,0,.1,.08,16)}
+  }
+ }
+ if(k>5){if(k===6)b.box(0x373b43,0,4.1,0,18,.2,16);b.bake(g);return g}
  for(let s of [-1,1]){
   b.box(0x3b4650,s*5.73,-.023,0,5.16,.05,16);b.box(0xbb9768,s*3.12,.007,0,.047,.015,16,shiny);
   for(let j=0;j<8;j++)b.box(0x353f48,s*5.75,.005,-7.99+2*j,5.1,.008,.014);
@@ -119,7 +139,12 @@ function section(){
    if(Math.abs(x)<3){b.box(0x252d33,x,4.18,z,.176,.14,3.74);b.box(light,x,4.099,z,.114,.026,3.62,emit);b.face(roofGlow,x,4.05,z,.96,6,0,PI/2)}
    else{b.box(0x283139,x,3.5,z,3.28,.1,.19);b.box(light,x,3.447,z,3.22,.045,.125,emit);for(let dx of [-1.07,1.07])b.box(frame,x+dx,3.91,z,.021,.8,.021)}
   }
-  if(i!==2)desk(b,5.18,z-.5,1);if(i<2)desk(b,-5.31,z-.32,-1)
+  if(k!==2){
+   if(i!==2&&k!==4)desk(b,5.18,z-.5,1);if(i<2)desk(b,-5.31,z-.32,-1)
+   if(k===4){b.box(0x602e18,5,.76,z,2,.14,4);chair(b,4,z,1,color)}
+   if(k===1||k===5)chair(b,3.74,z,.8,color)
+   if(k===3)for(let j=0;j<4;j++)b.box(0x70868c,3.82,.26+j*.52,z,.84,.49,.97)
+  }
  }
  meeting(b,4);b.box(0xa79f95,6.88,2.2,-.45,.48,4.4,.64);b.box(0x796557,-3.8,2.15,.16,.68,4.3,.33);
  for(let i=0;i<9;i++)b.box(0x967351,-4.15+i*.08,2.15,-.045,.04,4.3,.06);
@@ -147,12 +172,14 @@ export async function build(view){
  const mat=solid(0xb99680,{map:color,normalMap:normal,normalScale:new T.Vector2(.23,.23),roughness:.305,metalness:.09});
  view.floorShader?.(mat);const scene=view.scene;
  const floor=mesh(scene,new T.PlaneGeometry(6.32,80),mat,0,0,-24);floor.receiveShadow=true;floor.rotation.x=-PI/2;
- const template=section(),sets=[];
- for(let i=0;i<5;i++){const s=i?template.clone():template;sets.push(s);scene.add(s)}
+ const templates=[],sets=[];
+ for(let i=0;i<5;i++){const s=new T.Group();sets.push(s);scene.add(s)}
  const sky=skyline();scene.add(sky);
  return {floor,update(d,cinema){
   for(let i=0;i<sets.length;i++){
    const s=sets[i],z=(d+8)%16-8+16*(1-i);s.position.z=z;s.visible=z<=(cinema?24:14)&&z>(view.high?-49:-35)
+   const k=Math.max(0,Math.floor((d-z+.1)/80))%8
+   if(s.userData.k!==k){s.clear();s.add((templates[k]??=section(k)).clone());s.userData.k=k}
   }
   sky.rotation.y=.065*Math.sin(d/36);color.offset.y=normal.offset.y=-d/5
  }}
@@ -217,7 +244,10 @@ export class Props{
    const m=mesh(scene,cube,lit([0xffb245,0xfff7df,0xc8894d,0x71ffdb,0xffffff][i%5]),0,0,0,.15+i%4*.054,.015,.24);
    m.visible=false;return m
   });this.blast=null;
-  this.scene=scene;this.pool={spark:pickup(false),coffee:pickup(true)};this.items=new Map();
+  const perk=pickup(false),heart=perk.children[0]
+  heart.children[0].material=lit(0x53ffec);heart.children[1].material=heart.children[1].material.clone();heart.children[1].material.color.setHex(0x00ffcf)
+  mesh(heart,new T.TorusGeometry(.51,.047,6,40),lit(0x41ffdf))
+  this.scene=scene;this.pool={perk,spark:pickup(false),coffee:pickup(true)};this.items=new Map();
   for(const name of [...boxes,...boards])this.pool[name]=hazard(name,boxes.includes(name))
  }
  shatter(it,game){this.blast={x:it.x,t:game.t,z:it.z}}
