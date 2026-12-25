@@ -119,12 +119,12 @@
     .hero-title .line:first-child > span { font-weight: 300; }
     .hero-foot { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); align-items: end; margin-top: clamp(22px, 3vw, 44px); }
     .hero-sub { grid-column: 1 / span 5; font-size: var(--fs-lead); line-height: 1.35; letter-spacing: -0.01em; max-width: 26ch; }
-    .hero-meta { grid-column: 7 / span 5; display: flex; flex-wrap: wrap; gap: 4px clamp(20px, 3vw, 48px); font-size: 0.9375rem; white-space: nowrap; font-variant-numeric: tabular-nums; opacity: 0.86; }
-    .hero-toggle { grid-column: 12; justify-self: end; font-family: var(--mono); font-size: var(--fs-small); opacity: 0.7; padding: 8px 0 0 12px; transition: opacity 0.3s; }
+    .hero-meta { grid-column: 7 / span 4; font-size: 0.9375rem; opacity: 0.86; }
+    .hero-toggle { position: absolute; z-index: 2; right: var(--gutter); bottom: calc(clamp(22px, 3.4vw, 44px) + env(safe-area-inset-bottom)); font-family: var(--mono); font-size: var(--fs-small); opacity: calc(0.75 - var(--p) * 1.6); padding: 8px 0 0 12px; transition: opacity 0.3s; }
     .hero-toggle:hover { opacity: 1; }
     .js .hero-title .line > span { transform: translateY(108%); animation: rise 1.25s var(--ease) 0.15s forwards; }
     .js .hero-title .line:nth-child(2) > span { animation-delay: 0.27s; }
-    .js .hero-foot, .js .nav { animation: fade 1.2s ease 0.75s both; }
+    .js .hero-foot, .js .nav, .js .hero-toggle { animation: fade 1.2s ease 0.75s both; }
     .js .nav { animation-delay: 0.45s; }
     @keyframes rise { to { transform: none; } }
     @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
@@ -135,10 +135,9 @@
       .hero-media video { object-fit: contain; object-position: 50% 50%; }
       .hero-scrim { display: none; }
       .hero-inner { position: relative; inset: auto; padding-top: 30px; }
-      .hero-foot { grid-template-columns: minmax(0, 1fr) auto; row-gap: 18px; }
-      .hero-sub { grid-column: 1; }
-      .hero-toggle { grid-column: 2; grid-row: 1; align-self: end; padding: 8px 0 2px 12px; }
-      .hero-meta { grid-column: 1 / -1; gap: 12px 28px; flex-wrap: wrap; }
+      .hero-foot { grid-template-columns: 1fr; row-gap: 14px; }
+      .hero-sub, .hero-meta { grid-column: 1; }
+      .hero-toggle { top: calc(60px + 56.25vw - 40px); bottom: auto; right: 10px; padding: 6px 10px; background: rgba(11, 11, 10, 0.55); border-radius: 2px; opacity: calc(1 - var(--p) * 1.6); }
     }
 
     /* ── Page ───────────────────────────────────────────────── */
@@ -359,7 +358,7 @@
     <a href="#podcast" style="--i:4">Podcast</a>
     <a href="#contact" style="--i:5">Contact</a>
   </nav>
-  <p class="mono">Dubai <span data-time></span></p>
+  <span></span>
 </div>
 
 <!-- Hero: the reel stays put while the page slides over it -->
@@ -377,10 +376,10 @@
     </h1>
     <div class="hero-foot">
       <p class="hero-sub">18+ years shaping products used by tens of millions of people.</p>
-      <p class="hero-meta"><span>VP of Product Design, Botim</span><span>Dubai <span data-time></span></span></p>
-      <button class="hero-toggle" id="hero-toggle" type="button" aria-label="Pause background video">Pause</button>
+      <p class="hero-meta">VP of Product Design, Botim</p>
     </div>
   </div>
+  <button class="hero-toggle" id="hero-toggle" type="button" aria-label="Pause background video">Pause</button>
 </section>
 
 <main id="main">
@@ -668,13 +667,6 @@
   } else {
     doc.querySelectorAll('[data-reveal]').forEach(function (el) { el.classList.add('in'); });
   }
-
-  /* ── Dubai time ── */
-  (function () {
-    var fmt; try { fmt = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Dubai' }); } catch (e) { return; }
-    function tick() { var t = fmt.format(new Date()) + ' GST'; doc.querySelectorAll('[data-time]').forEach(function (el) { el.textContent = t; }); }
-    tick(); setInterval(tick, 15000);
-  })();
 
   /* ── Menu (small screens) ── */
   (function () {
