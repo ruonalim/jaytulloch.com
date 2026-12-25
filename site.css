@@ -17,6 +17,11 @@ html body { background: var(--paper); color: var(--ink); font-family: var(--sans
 ::selection { background: var(--ink); color: var(--paper); }
 :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 @view-transition { navigation: auto; }
+::view-transition-old(root) { animation: vt-out 0.32s ease both; }
+::view-transition-new(root) { animation: vt-in 0.6s var(--ease) both; }
+@keyframes vt-out { to { opacity: 0; transform: translateY(-14px); } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(22px); } }
+@media (prefers-reduced-motion: reduce) { ::view-transition-old(root), ::view-transition-new(root) { animation: none; } }
 
 /* ── Site navigation and footer ── */
 .site-wrap { width: 100%; max-width: 1560px; margin-inline: auto; padding-inline: var(--gutter); }
