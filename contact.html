@@ -1,388 +1,126 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<style id="type-scale">
-:root{--fs-display:clamp(40px,6vw,72px);--fs-title:24px;--fs-body:16px}
-:where(html,body,button,input,textarea,select,small,sub,sup,code,pre,kbd,th,td){font-size:var(--fs-body)}
-:where(h1){font-size:var(--fs-display)}
-:where(h2,h3){font-size:var(--fs-title)}
-:where(h4,h5,h6){font-size:var(--fs-body)}
-</style>
-
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#F6F4EF" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png"/>
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png"/>
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"/>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png"/>
-  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png"/>
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png"/>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/site.css">
   <title>Work With Me · Jay Tulloch</title>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    :root {
-      --bg:     #F5F5F7;
-      --white:  #FFFFFF;
-      --black:  #1D1D1F;
-      --text:   #1D1D1F;
-      --muted:  #6E6E73;
-      --subtle: #86868B;
-      --rule:   rgba(0,0,0,0.1);
-      --pad:    clamp(24px, 5vw, 80px);
-      --font:   'Manrope', -apple-system, sans-serif;
-    }
-    html { scroll-behavior: smooth; }
-    body { background: var(--bg); color: var(--text); font-family: var(--font); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
     a { color: inherit; text-decoration: none; }
-
-    /* Nav */
-    nav { position: sticky; top: 0; z-index: 100; background: rgba(245,245,247,0.85); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); padding: 0 var(--pad); height: 56px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--rule); }
-    .nav-logo { font-size: var(--fs-body); font-weight: 700; letter-spacing: -0.01em; color: var(--text); }
-    .nav-links { list-style: none; display: flex; align-items: center; gap: 36px; }
-    .nav-links li a { font-size: var(--fs-body); font-weight: 500; color: var(--muted); transition: color 0.2s; }
-    .nav-links li a:hover, .nav-links li a.active { color: var(--text); }
-    .nav-links li.nav-cta a { background: var(--black); color: #fff; padding: 8px 18px; border-radius: 100px; font-weight: 600; font-size: var(--fs-body); transition: opacity 0.2s; }
-    .nav-links li.nav-cta a:hover { opacity: 0.8; }
-    .nav-hamburger { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 6px; }
-    .nav-hamburger span { display: block; width: 22px; height: 2px; background: var(--text); border-radius: 2px; }
-    .mobile-drawer { position: fixed; inset: 0; background: var(--black); z-index: 200; flex-direction: column; padding: 80px var(--pad) var(--pad); display: none; }
-    .mobile-drawer.open { display: flex; }
-    .mobile-drawer a { font-size: var(--fs-display); font-weight: 700; color: #fff; padding: 20px 0; border-bottom: 1px solid rgba(255,255,255,0.12); letter-spacing: -0.02em; }
-    .mobile-drawer a:first-child { border-top: 1px solid rgba(255,255,255,0.12); }
-    .drawer-close { position: absolute; top: 20px; right: var(--pad); background: none; border: none; color: #fff; font-size: var(--fs-title); width: 44px; height: 44px; cursor: pointer; display: flex; align-items: center; justify-content: center; opacity: 0.6; }
-
-    /* Hero */
-    .contact-hero {
-      background: var(--white);
-      border-bottom: 1px solid var(--rule);
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      min-height: 88vh;
-    }
-    .hero-left {
-      padding: clamp(64px, 9vw, 120px) var(--pad) clamp(48px, 5vw, 72px);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      border-right: 1px solid var(--rule);
-    }
-    .hero-title {
-      font-size: var(--fs-display);
-      font-weight: 800;
-      letter-spacing: -0.04em;
-      line-height: 0.92;
-      margin-bottom: 24px;
-    }
-    .hero-title span.light { color: var(--muted); font-weight: 300; }
-    .hero-desc { font-size: var(--fs-body); color: var(--muted); line-height: 1.75; max-width: 400px; font-weight: 400; margin-bottom: 48px; }
-    .hero-contact-block { margin-top: auto; }
-    .availability-badge { display: inline-flex; align-items: center; gap: 10px; background: var(--bg); border: 1px solid var(--rule); padding: 10px 16px; border-radius: 100px; margin-bottom: 32px; font-size: var(--fs-body); font-weight: 600; letter-spacing: 0.04em; color: var(--muted); align-self: flex-start; }
-    .availability-badge .pulse-dot { width: 8px; height: 8px; border-radius: 50%; background: #f59e0b; flex-shrink: 0; animation: pulse 2s ease-in-out infinite; }
-    @keyframes pulse { 0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(245,158,11,0.5); } 50% { opacity: 0.7; box-shadow: 0 0 0 5px rgba(245,158,11,0); } }
-    .quick-links { display: flex; flex-direction: column; }
-    .quick-link { display: flex; align-items: center; justify-content: space-between; padding: 18px 0; border-bottom: 1px solid var(--rule); cursor: pointer; transition: all 0.2s; }
-    .quick-link:first-child { border-top: 1px solid var(--rule); }
-    .quick-link:last-child { border-bottom: none; }
-    .quick-link:hover { padding-left: 8px; }
-    .ql-label { font-size: var(--fs-body); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--subtle); margin-bottom: 3px; }
-    .ql-value { font-size: var(--fs-body); font-weight: 600; color: var(--text); }
-    .ql-arrow { font-size: var(--fs-body); color: var(--subtle); flex-shrink: 0; transition: color 0.2s; }
-    .quick-link:hover .ql-arrow { color: var(--text); }
-    /* Video panel */
-    .hero-video-panel {
-      position: relative;
-      overflow: hidden;
-      min-height: 500px;
-    }
-    .hero-video-panel video {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center center;
-      display: block;
-    }
-
-    /* Engagements */
-    .engagements { background: var(--white); border-bottom: 1px solid var(--rule); }
-    .engagement-grid { display: grid; grid-template-columns: repeat(2, 1fr); }
-    .engagement-card { padding: clamp(36px, 4vw, 56px) var(--pad); transition: background 0.25s; }
-    .engagement-card:last-child { }
-    .engagement-card:hover { background: var(--bg); }
-    .ec-num { font-size: var(--fs-body); font-weight: 700; letter-spacing: 0.14em; color: var(--subtle); margin-bottom: 20px; }
-    .ec-title { font-size: var(--fs-title); font-weight: 800; letter-spacing: -0.02em; line-height: 1.05; margin-bottom: 14px; }
-    .ec-desc { font-size: var(--fs-body); color: var(--muted); line-height: 1.7; margin-bottom: 24px; font-weight: 400; }
-    .ec-good-for { font-size: var(--fs-body); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--subtle); margin-bottom: 10px; }
-    .ec-tags { display: flex; flex-wrap: wrap; gap: 6px; }
-    .ec-tag { font-size: var(--fs-body); font-weight: 600; padding: 5px 12px; border-radius: 100px; background: var(--bg); color: var(--muted); border: 1px solid var(--rule); }
-    .engagement-card:hover .ec-tag { background: rgba(0,0,0,0.06); }
-
-    /* What You Get */
-    .what-you-get { background: var(--white); border-bottom: 1px solid var(--rule); }
-    .wyg-grid { display: grid; grid-template-columns: 1fr 2fr; }
-    .wyg-heading-col { padding: clamp(48px, 6vw, 80px) var(--pad); }
-    .wyg-heading { font-size: var(--fs-display); font-weight: 800; letter-spacing: -0.03em; line-height: 1.0; position: sticky; top: 72px; }
-    .wyg-heading span { display: block; color: var(--muted); font-weight: 300; }
-    .wyg-list-col { }
-    .wyg-item { display: grid; grid-template-columns: 52px 1fr; gap: 20px; align-items: start; padding: 28px var(--pad); border-bottom: 1px solid var(--rule); transition: background 0.2s; }
-    .wyg-item:last-child { border-bottom: none; }
-    .wyg-item:hover { background: var(--bg); }
-    .wyg-num { font-size: var(--fs-body); font-weight: 700; letter-spacing: 0.08em; color: var(--subtle); padding-top: 3px; }
-    .wyg-item h4 { font-size: var(--fs-body); font-weight: 700; letter-spacing: -0.01em; margin-bottom: 6px; }
-    .wyg-item p { font-size: var(--fs-body); color: var(--muted); line-height: 1.7; font-weight: 400; }
-
-    /* CTA */
-    .cta-block { padding: clamp(80px, 10vw, 140px) var(--pad); text-align: center; border-bottom: 1px solid var(--rule); background: var(--white); }
-    .cta-title { font-size: var(--fs-display); font-weight: 800; letter-spacing: -0.04em; line-height: 0.92; margin-bottom: 24px; }
-    .cta-title span { display: block; color: var(--muted); font-weight: 300; }
-    .cta-sub { font-size: var(--fs-body); color: var(--muted); margin-bottom: 48px; line-height: 1.7; max-width: 480px; margin-left: auto; margin-right: auto; font-weight: 400; }
-    .cta-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-    .cta-primary { display: inline-flex; align-items: center; gap: 8px; background: var(--black); color: #fff; font-family: var(--font); font-size: var(--fs-body); font-weight: 600; padding: 14px 28px; border-radius: 100px; border: none; cursor: pointer; transition: opacity 0.2s; }
-    .cta-primary:hover { opacity: 0.8; }
-    .cta-secondary { display: inline-flex; align-items: center; gap: 8px; font-size: var(--fs-body); font-weight: 600; border: 1px solid var(--rule); padding: 14px 28px; border-radius: 100px; color: var(--text); transition: background 0.2s; }
-    .cta-secondary:hover { background: var(--bg); }
-
-    /* Footer */
-    footer { border-top: 1px solid var(--rule); background: var(--black); color: #fff; }
-    .footer-top { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid rgba(255,255,255,0.1); }
-    .footer-cta-col { padding: clamp(48px, 6vw, 80px) var(--pad); border-right: 1px solid rgba(255,255,255,0.1); }
-    .footer-cta-head { font-size: var(--fs-display); font-weight: 800; letter-spacing: -0.03em; line-height: 1.0; margin-bottom: 32px; }
-    .footer-email-link { display: inline-flex; align-items: center; gap: 8px; background: #fff; color: var(--black); font-size: var(--fs-body); font-weight: 700; padding: 14px 24px; border-radius: 100px; transition: opacity 0.2s; }
-    .footer-email-link:hover { opacity: 0.85; }
-    .footer-right { padding: clamp(48px, 6vw, 80px) var(--pad); display: flex; flex-direction: column; justify-content: space-between; }
-    .footer-nav { list-style: none; }
-    .footer-nav li a { display: flex; justify-content: space-between; align-items: center; padding: 14px 0; font-size: var(--fs-body); font-weight: 600; color: rgba(255,255,255,0.7); transition: color 0.2s; }
-    .footer-nav li a:hover { color: #fff; }
-    .footer-nav li a::after { content: '↗'; font-size: var(--fs-body); }
-    .footer-bottom { padding: 20px var(--pad); display: flex; justify-content: space-between; align-items: center; }
-    .footer-copy { font-size: var(--fs-body); font-weight: 500; color: rgba(255,255,255,0.35); }
-
-    /* Responsive */
-    @media (max-width: 860px) {
-      .nav-links li { display: none; }
-      .nav-hamburger { display: flex; }
-      .contact-hero { grid-template-columns: 1fr; min-height: auto; }
-      .hero-video-panel { height: clamp(280px, 55vw, 480px); min-height: 0; }
-      .hero-left { border-bottom: none; border-right: none; }
-      .hero-contact-block { margin-top: 48px; }
-      .engagement-grid { grid-template-columns: 1fr; }
-      .engagement-card { border-bottom: 1px solid var(--rule); }
-      .engagement-card:last-child { border-bottom: none; }
-      .wyg-grid { grid-template-columns: 1fr; }
-      .wyg-heading-col { border-bottom: 1px solid var(--rule); }
-      .wyg-heading { position: static; }
-      .footer-top { grid-template-columns: 1fr; }
-      .footer-cta-col { border-bottom: 1px solid rgba(255,255,255,0.1); }
-      .footer-bottom { flex-direction: column; align-items: flex-start; gap: 8px; }
+    button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; text-align: left; }
+    video { display: block; width: 100%; }
+    .ct-hero { padding-top: clamp(132px, 15vw, 232px); }
+    .ct-hero h1 { font-size: clamp(3.25rem, 13.5vw, 13.5rem); line-height: 0.9; letter-spacing: -0.065em; font-weight: 600; margin-left: -0.05em; }
+    .ct-hero h1 span { font-weight: 300; }
+    .ct-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); align-items: end; margin-top: clamp(40px, 6vw, 96px); }
+    .ct-left { grid-column: 1 / span 5; }
+    .ct-lead { font-size: var(--fs-lead); line-height: 1.36; letter-spacing: -0.012em; max-width: 24em; text-wrap: pretty; }
+    .ct-links { list-style: none; margin-top: clamp(28px, 3.4vw, 52px); }
+    .ct-links a, .ct-links button { display: grid; grid-template-columns: 5.6em minmax(0, 1fr) auto; column-gap: var(--gap); align-items: baseline; width: 100%; padding: clamp(14px, 1.5vw, 21px) 0; border-bottom: 1px solid rgba(21, 21, 19, 0.14); font-size: var(--fs-lead); letter-spacing: -0.015em; transition: padding 0.5s var(--ease), color 0.3s ease; }
+    .ct-links li:first-child > * { border-top: 1px solid rgba(21, 21, 19, 0.14); }
+    .ct-links a:hover, .ct-links button:hover { padding-left: 10px; color: var(--hot); }
+    .ct-links small { font-family: var(--mono); font-size: var(--fs-small); color: var(--muted); }
+    .ct-links svg { width: 0.72em; height: 0.72em; }
+    .ct-video { grid-column: 7 / -1; background: var(--night); overflow: hidden; }
+    .ct-sec { padding-top: var(--section); }
+    .ct-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(40px, 6vw, 96px) var(--gap); }
+    .ct-two h2, .ct-wyg h2 { font-size: clamp(2.3rem, 5.2vw, 5rem); font-weight: 600; letter-spacing: -0.056em; line-height: 0.95; text-wrap: balance; }
+    .ct-two h2 span, .ct-wyg h2 span { font-weight: 300; }
+    .ct-two p { margin-top: clamp(18px, 2vw, 30px); color: var(--ink-2); max-width: 46ch; text-wrap: pretty; }
+    .ct-two .ct-for { color: var(--muted); font-size: 0.9375rem; margin-top: 14px; }
+    .ct-wyg { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); }
+    .ct-wyg h2 { grid-column: 1 / span 5; position: sticky; top: 100px; align-self: start; }
+    .ct-wyg ol { grid-column: 7 / -1; list-style: none; display: grid; gap: clamp(26px, 3vw, 44px); }
+    .ct-wyg h3 { font-size: var(--fs-lead); font-weight: 500; letter-spacing: -0.015em; line-height: 1.3; }
+    .ct-wyg li p { margin-top: 8px; color: var(--ink-2); max-width: 52ch; text-wrap: pretty; }
+    .ct-end b { display: block; font-size: clamp(3rem, 11vw, 11rem); line-height: 0.9; letter-spacing: -0.065em; font-weight: 600; margin-left: -0.05em; }
+    .ct-end p { font-size: var(--fs-lead); line-height: 1.36; opacity: 0.8; margin-top: clamp(16px, 2vw, 28px); }
+    .ct-actions { display: flex; flex-wrap: wrap; gap: 14px 32px; margin-top: clamp(22px, 2.6vw, 40px); font-size: var(--fs-lead); }
+    .ct-actions > * { padding-bottom: 3px; background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; transition: color 0.3s ease; }
+    .ct-actions > *:hover { color: var(--hot-soft); }
+    @media (max-width: 820px) {
+      .ct-left, .ct-video, .ct-wyg h2, .ct-wyg ol { grid-column: 1 / -1; }
+      .ct-video { order: -1; margin: 0 calc(var(--gutter) * -1) 36px; }
+      .ct-two { grid-template-columns: 1fr; }
+      .ct-wyg h2 { position: static; margin-bottom: 36px; }
     }
   </style>
-  <!-- Vercel Web Analytics -->
-  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
   <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
+<!-- site:nav -->
+<header class="site-nav"><div class="site-wrap"><a class="site-brand" href="/">Jay Tulloch</a><nav aria-label="Primary"><a href="/#work-section">Work</a><a class="wide" href="/#playground">Playground</a><a href="/writing">Writing</a><a href="/#contact" aria-current="page">Contact</a></nav></div></header>
+<!-- /site:nav -->
+<main>
+  <section class="ct-hero site-wrap">
+    <h1>Get in <span>touch.</span></h1>
+    <div class="ct-grid">
+      <div class="ct-left">
+        <p class="ct-lead">Always happy to talk product, design leadership and the podcast. Based in Dubai.</p>
+        <ul class="ct-links">
+          <li><button type="button" data-copy><small>Email</small><span data-copy-text>Copy address</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 12.5l9-9M5.5 3.5h7v7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button></li>
+          <li><a href="https://www.linkedin.com/in/jaytulloch" target="_blank" rel="noopener"><small>LinkedIn</small><span>linkedin.com/in/jaytulloch</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 12.5l9-9M5.5 3.5h7v7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></li>
+          <li><a href="https://www.beyond-the-interface.com/" target="_blank" rel="noopener"><small>Podcast</small><span>Beyond the Interface</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 12.5l9-9M5.5 3.5h7v7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></li>
+        </ul>
+      </div>
+      <div class="ct-video">
+        <video autoplay muted playsinline preload="metadata" aria-label="Jay Tulloch"><source src="./jay-contact-4.mp4" type="video/mp4"></video>
+      </div>
+    </div>
+  </section>
 
-  <div class="mobile-drawer" id="mobile-drawer">
-    <button class="drawer-close" id="drawer-close">✕</button>
-    <a href="./#about">About</a>
-    <a href="./#work">Work</a>
-    <a href="./writing.html">Writing</a>
-    <a href="./#podcast">Podcast</a>
-    <a href="./contact.html">Contact</a>
-  </div>
-
-  <nav>
-    <a href="./" class="nav-logo">Jay Tulloch</a>
-    <ul class="nav-links">
-      <li><a href="./#about">About</a></li>
-      <li><a href="./#work">Work</a></li>
-      <li><a href="./writing.html">Writing</a></li>
-      <li><a href="./#podcast">Podcast</a></li>
-      <li><a href="./contact.html" class="active">Contact</a></li>
-      <li class="nav-cta"><a href="./contact.html">Let's Talk</a></li>
-    </ul>
-    <button class="nav-hamburger" id="nav-hamburger" aria-label="Menu">
-      <span></span><span></span><span></span>
-    </button>
-  </nav>
-
-  <!-- Hero -->
-  <section class="contact-hero">
-    <div class="hero-left">
+  <section class="ct-sec site-wrap">
+    <div class="ct-two">
       <div>
-        <h1 class="hero-title">Get in<br/><span class="light">Touch.</span></h1>
-        <p class="hero-desc">Always happy to talk product, design leadership and the podcast. Based in Dubai.</p>
+        <h2>Design <span>Advisory</span></h2>
+        <p>Strategic design input at the leadership level. I help you define what to build, how to position design in the org, and where the biggest product opportunities sit.</p>
+        <p class="ct-for">Good for founders, CPOs, design strategy and FinTech.</p>
       </div>
-      <div class="hero-contact-block">
-        <div class="quick-links">
-          <div class="quick-link" id="copy-email" onclick="copyEmail()" style="cursor:pointer;">
-            <div>
-              <p class="ql-label">Email</p>
-              <p class="ql-value" id="email-text">Copy address</p>
-            </div>
-            <span class="ql-arrow" id="copy-arrow">↗</span>
-          </div>
-          <a href="https://www.linkedin.com/in/jaytulloch" target="_blank" class="quick-link">
-            <div>
-              <p class="ql-label">LinkedIn</p>
-              <p class="ql-value">linkedin.com/in/jaytulloch</p>
-            </div>
-            <span class="ql-arrow">↗</span>
-          </a>
-          <a href="https://www.beyond-the-interface.com/" target="_blank" class="quick-link">
-            <div>
-              <p class="ql-label">Podcast</p>
-              <p class="ql-value">Beyond the Interface</p>
-            </div>
-            <span class="ql-arrow">↗</span>
-          </a>
-        </div>
-      </div>
-    </div>
-    <div class="hero-video-panel">
-      <video autoplay muted playsinline preload="metadata">
-        <source src="./jay-contact-4.mp4" type="video/mp4">
-      </video>
-    </div>
-  </section>
-
-  <!-- Engagements -->
-  <section class="engagements">
-    <div class="engagement-grid">
-      <div class="engagement-card">
-        <p class="ec-num">01</p>
-        <h3 class="ec-title">Design<br/>Advisory</h3>
-        <p class="ec-desc">Strategic design input at the leadership level. I help you define what to build, how to position design in the org, and where the biggest product opportunities sit.</p>
-        <p class="ec-good-for">Good for</p>
-        <div class="ec-tags">
-          <span class="ec-tag">Founders</span>
-          <span class="ec-tag">CPOs</span>
-          <span class="ec-tag">Design strategy</span>
-          <span class="ec-tag">FinTech</span>
-        </div>
-      </div>
-      <div class="engagement-card">
-        <p class="ec-num">02</p>
-        <h3 class="ec-title">Delivery<br/>via RUONALIM</h3>
-        <p class="ec-desc">Full end-to-end product design delivery through my agency. Research, UX, UI, design systems, and handoff — handled as a trusted design partner from brief to build.</p>
-        <p class="ec-good-for">Good for</p>
-        <div class="ec-tags">
-          <span class="ec-tag">Consumer apps</span>
-          <span class="ec-tag">FinTech</span>
-          <span class="ec-tag">MVP to scale</span>
-        </div>
+      <div>
+        <h2>Delivery <span>via RUONALIM</span></h2>
+        <p>Full end-to-end product design delivery through my agency. Research, UX, UI, design systems, and handoff, handled as a trusted design partner from brief to build.</p>
+        <p class="ct-for">Good for consumer apps, FinTech and MVP to scale.</p>
       </div>
     </div>
   </section>
 
-  <!-- What You Get -->
-  <section class="what-you-get">
-    <div class="wyg-grid">
-      <div class="wyg-heading-col">
-        <h2 class="wyg-heading">Senior design<br/>thinking. Operator execution.</h2>
-      </div>
-      <div class="wyg-list-col">
-        <div class="wyg-item">
-          <span class="wyg-num">01</span>
-          <div>
-            <h4>Track record, not theory</h4>
-            <p>I've led design at 50M-user super apps, UK retail banks, and neobanks. I know what excellent looks like, and I move fast to close the gap.</p>
-          </div>
-        </div>
-        <div class="wyg-item">
-          <span class="wyg-num">02</span>
-          <div>
-            <h4>Commercial accountability</h4>
-            <p>Every design decision I make has a business rationale. I track metrics, own outcomes, and report in language the board understands.</p>
-          </div>
-        </div>
-        <div class="wyg-item">
-          <span class="wyg-num">03</span>
-          <div>
-            <h4>AI-augmented workflow</h4>
-            <p>I use Claude, Cursor, and Vibe Coding daily. Exploration is faster, prototypes come earlier, and decisions are made with better data.</p>
-          </div>
-        </div>
-        <div class="wyg-item">
-          <span class="wyg-num">04</span>
-          <div>
-            <h4>Cross-functional leadership</h4>
-            <p>I've managed teams of 25, run design sprints, set hiring bars, and partnered with C-suite stakeholders. I operate across the org, not just inside the design team.</p>
-          </div>
-        </div>
-        <div class="wyg-item">
-          <span class="wyg-num">05</span>
-          <div>
-            <h4>Regulated product experience</h4>
-            <p>FinTech, banking, travel — I've shipped in high-compliance, high-stakes environments where trust and clarity aren't optional.</p>
-          </div>
-        </div>
-      </div>
+  <section class="ct-sec site-wrap">
+    <div class="ct-wyg">
+      <h2>Senior design thinking. <span>Operator execution.</span></h2>
+      <ol>
+        <li><h3>Track record, not theory</h3><p>I've led design at 50M-user super apps, UK retail banks, and neobanks. I know what excellent looks like, and I move fast to close the gap.</p></li>
+        <li><h3>Commercial accountability</h3><p>Every design decision I make has a business rationale. I track metrics, own outcomes, and report in language the board understands.</p></li>
+        <li><h3>AI-augmented workflow</h3><p>I use Claude, Cursor, and Vibe Coding daily. Exploration is faster, prototypes come earlier, and decisions are made with better data.</p></li>
+        <li><h3>Cross-functional leadership</h3><p>I've managed teams of 25, run design sprints, set hiring bars, and partnered with C-suite stakeholders. I operate across the org, not just inside the design team.</p></li>
+        <li><h3>Regulated product experience</h3><p>FinTech, banking, travel. I've shipped in high-compliance, high-stakes environments where trust and clarity aren't optional.</p></li>
+      </ol>
     </div>
   </section>
-
-  <!-- CTA -->
-  <section class="cta-block">
-    <h2 class="cta-title"><span>Let's</span>Talk.</h2>
-    <p class="cta-sub">Tell me what you're building. Always happy to swap notes.</p>
-    <div class="cta-actions">
-      <button class="cta-primary" onclick="copyEmail()">Copy Email Address</button>
-      <a href="https://www.linkedin.com/in/jaytulloch" target="_blank" class="cta-secondary">Connect on LinkedIn ↗</a>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer>
-    <div class="footer-top">
-      <div class="footer-cta-col">
-        <div class="footer-cta-head">Let's talk.</div>
-        <a href="https://www.linkedin.com/in/jaytulloch/" target="_blank" class="footer-email-link">Connect on LinkedIn →</a>
-      </div>
-      <div class="footer-right">
-        <p style="font-size: var(--fs-body); font-weight: 500; color: rgba(255,255,255,0.35); margin-top: 24px;">Dubai, UAE</p>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <span class="footer-copy">© 2026 Jay Tulloch. All rights reserved.</span>
-      <a href="/play" class="footer-copy">Play a game</a>
-    </div>
-  </footer>
-
-  <script>
-    function copyEmail() {
-      navigator.clipboard.writeText('mr@jaytulloch.com').then(function() {
-        var arrow = document.getElementById('copy-arrow');
-        var text = document.getElementById('email-text');
-        if (arrow) arrow.textContent = 'Copied!';
-        if (text) text.textContent = 'Copied to clipboard';
-        setTimeout(function() {
-          if (arrow) arrow.textContent = '↗';
-          if (text) text.textContent = 'Copy address';
-        }, 2000);
-      });
-    }
-
-    (function() {
-      var btn = document.getElementById('nav-hamburger');
-      var drawer = document.getElementById('mobile-drawer');
-      var closeBtn = document.getElementById('drawer-close');
-      if (!btn || !drawer) return;
-      btn.addEventListener('click', function() {
-        drawer.classList.toggle('open');
-        document.body.style.overflow = drawer.classList.contains('open') ? 'hidden' : '';
-      });
-      if (closeBtn) closeBtn.addEventListener('click', function() {
-        drawer.classList.remove('open');
-        document.body.style.overflow = '';
-      });
-      drawer.querySelectorAll('a').forEach(function(a) {
-        a.addEventListener('click', function() {
-          drawer.classList.remove('open');
-          document.body.style.overflow = '';
-        });
-      });
-    })();
-  </script>
+</main>
+<footer class="site-foot"><div class="site-wrap">
+  <div class="ct-end"><b>Let's talk.</b><p>Tell me what you're building. Always happy to swap notes.</p>
+    <div class="ct-actions"><button type="button" data-copy><span data-copy-text>Copy email address</span></button><a href="https://www.linkedin.com/in/jaytulloch" target="_blank" rel="noopener">Connect on LinkedIn</a></div>
+  </div>
+  <div class="site-foot-row"><span>© 2026 Jay Tulloch. All rights reserved.</span><nav aria-label="Footer"><a href="/#work-section">Work</a><a href="/play">Playground</a></nav></div>
+</div></footer>
+<script>
+document.querySelectorAll('[data-copy]').forEach(function (btn) {
+  var label = btn.querySelector('[data-copy-text]'), was = label.textContent, timer;
+  btn.addEventListener('click', function () {
+    var addr = atob('bXJAamF5dHVsbG9jaC5jb20=');
+    var done = function (msg) { label.textContent = msg; clearTimeout(timer); timer = setTimeout(function () { label.textContent = was; }, 4000); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(addr).then(function () { done('Copied'); }, function () { done(addr); });
+    else done(addr);
+  });
+});
+</script>
 </body>
 </html>

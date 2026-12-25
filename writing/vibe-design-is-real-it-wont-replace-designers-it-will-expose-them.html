@@ -20,8 +20,6 @@
   <meta property="og:url" content="https://www.jaytulloch.com/writing/vibe-design-is-real-it-wont-replace-designers-it-will-expose-them.html" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&display=swap" rel="stylesheet" />
-  <link href="https://api.fontshare.com/v2/css?f[]=switzer@300,400,500,600,700,800,900&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
@@ -130,18 +128,17 @@
 @media(max-width:600px){body aside.fact-check{box-sizing:border-box!important;width:auto!important;max-width:100%!important;margin-left:20px!important;margin-right:20px!important}}
 @media(max-width:600px){body nav{flex-wrap:wrap;row-gap:8px;height:auto!important;padding-top:14px!important;padding-bottom:14px!important}body nav .nav-links{gap:16px!important;margin:0;padding:0}body nav .nav-links a{letter-spacing:0!important;text-transform:none!important}}
 </style>
+<!-- site:head -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/site.css">
+<!-- /site:head -->
 </head>
 <body>
-  <nav>
-    <a href="../" class="nav-logo">Jay Tulloch</a>
-    <ul class="nav-links">
-      <li><a href="../#about">About</a></li>
-      <li><a href="../#work">Work</a></li>
-      <li><a href="../writing.html" class="active">Writing</a></li>
-      <li><a href="../#podcast">Podcast</a></li>
-      <li><a href="../contact.html">Contact</a></li>
-    </ul>
-  </nav>
+<!-- site:nav -->
+<header class="site-nav"><div class="site-wrap"><a class="site-brand" href="/">Jay Tulloch</a><nav aria-label="Primary"><a href="/#work-section">Work</a><a class="wide" href="/#playground">Playground</a><a href="/writing" aria-current="page">Writing</a><a href="/#contact">Contact</a></nav></div></header>
+<!-- /site:nav -->
 
   <div class="article-wrap">
     <a href="../writing.html" class="article-back">← All writing</a>
@@ -274,5 +271,8 @@
     fcParas.slice(1).forEach(function(p) { p.remove(); });
   })();
   </script>
+<!-- site:foot -->
+<footer class="site-foot"><div class="site-wrap"><a class="site-next" href="/writing"><b>More writing <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 12.5l9-9M5.5 3.5h7v7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></b><small>Inside the Build</small></a><div class="site-foot-row"><span>© 2026 Jay Tulloch. All rights reserved.</span><nav aria-label="Footer"><a href="/#work-section">Work</a><a href="/#contact">Get in touch</a></nav></div></div></footer>
+<!-- /site:foot -->
 </body>
 </html>

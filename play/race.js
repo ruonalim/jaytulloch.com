@@ -6,6 +6,7 @@ export const powers=['Headphones','Corporate card','Decline all','Annual leave',
 export class Race{
  constructor(emit=()=>{},rng=Math.random){this.emit=emit;this.rand=rng;this.reset()}
  reset(){
+  this.slide=0
   Object.assign(this,{stage:0,coffee:0,avoided:0,smashed:0,hits:0,wins:0,power:'',timer:0,review:false,clean:true})
   Object.assign(this,{x:0,lane:0,lead:100,distance:0,bonus:0,t:0,jump:0,spin:0,cool:0,bounce:0,trip:0,burst:0,crewPace:8.35,coffeeGap:0,v:8.35,items:[],next:14,row:0,over:false,quote:-1,nextTalk:.4,box:0,board:0,route:0});
   for(let i=0;i<3;i++)this.add('spark',0,6+2*i);this.fill()
@@ -46,13 +47,18 @@ export class Race{
   }
  }
  twirl(){
-  if(this.over||this.trip||this.cool)return;
+  const obstacle=this.items.find(a=>a.label&&!a.done&&a.lane===this.lane&&a.z>=this.distance-.45&&a.z-this.distance<this.v*.65+1)
+  if(obstacle?.type==='board'&&!this.over&&!this.trip&&!this.jump&&!this.spin&&!this.slide){
+   this.slide=.94;this.cool=1;this.emit('slide');return
+  }
+  if(this.over||this.trip||this.cool||this.slide)return;
   this.spin=.48;this.cool=.84;this.emit('spin')
  }
  move(step){if(!this.over)this.lane=Math.max(-1,Math.min(1,this.lane+step))}
- leap(){if(this.over||this.trip>.32||this.jump>0)return;this.jump=J;this.emit('jump')}
+ leap(){if(this.over||this.slide||this.trip>.32||this.jump>0)return;this.jump=J;this.emit('jump')}
  update(dt){
   if(this.over)return;
+  this.slide=Math.max(0,this.slide-dt)
   this.timer=Math.max(0,this.timer-dt);if(!this.timer)this.power=''
   const phase=Math.floor(this.distance/80)
   if(phase!==this.stage){
@@ -60,10 +66,6 @@ export class Race{
    this.stage=phase;this.review=false;this.emit('floor',this.clean)
   }
   if(!this.review&&this.distance%80>=43){this.review=true;this.clean=true;this.emit('boss',bosses[phase%8])}
-  if(this.power==='AI agent'){
-   const target=this.items.find(a=>!a.done&&!a.label&&!a.high&&a.z>this.distance+1.1)
-   if(target&&target.z-this.distance<7)this.lane=target.lane
-  }
   this.t+=dt;this.x+=(this.lane*L-this.x)*(1-Math.exp(-13*dt));
   for(const k of ['jump','trip','burst','spin','cool','bounce'])this[k]=Math.max(0,this[k]-dt);
   this.v=(8.35+Math.min(this.distance*.008,4.35))*(this.trip?1-.72*Math.min(this.trip*3.4,1):this.burst?1+.48*Math.min(this.burst*3,1):1);
@@ -94,11 +96,12 @@ export class Race{
    if(item.type==='spark'||item.type==='coffee'){
     if(dx<(this.spin&&item.type==="spark"?1.36:.78)&&gap<.52&&(!item.high||this.air>.52||this.spin)){
      item.done=item.hit=true;
-     if(item.type==='coffee'){this.coffee++;this.lead=Math.min(100,this.lead+10);this.burst=B;this.trip=0;this.emit('coffee',item)}
-     else{this.bonus+=10;this.emit('spark',item)}
+     if(item.type==='coffee'){item.impact=this.t;this.coffee++;this.lead=Math.min(100,this.lead+10);this.burst=B;this.trip=0;this.emit('coffee',item)}
+     else{this.bonus+=this.power==='AI agent'?20:10;this.emit('spark',item)}
     }
    }else if(gap<.49&&dx<(item.type==='box'?.78:.91)){
     item.done=true;
+    if(item.type==='board'&&this.slide>.14){this.avoided++;this.bonus+=30;this.emit('duck',item);continue}
     if(this.power==='Signed off'){item.broken=true;this.bonus+=30;this.emit('smash',item);continue}
     if(this.power==='Appear offline'||this.power==='Headphones'){if(item.type==='board')this.avoided++;continue}
     if(item.type==='box'&&this.air>.38){this.emit('vault',item);
@@ -107,11 +110,15 @@ export class Race{
      }
      continue}
     if(this.trip>.3)continue;
-    this.hits++;this.clean=false;this.trip=S;this.spin=0;this.burst=0;item.hit=true;
+    item.impact=this.t;this.slide=0;this.hits++;this.clean=false;this.trip=S;this.spin=0;this.burst=0;item.hit=true;
     const loss=item.type==='box'?15:20;this.lead=Math.max(1,this.lead-loss);this.emit('hit',item,loss)
    }
   }
-  while(this.items.length&&this.items[0].z<this.distance-8)this.items.shift()
+  while(this.items.length&&this.items[0].z<this.distance-8){
+   const first=this.items[0]
+   if(first.impact!=null&&this.t-first.impact<1.55)break
+   this.items.shift()
+  }
  }
 }
 export class Sound{

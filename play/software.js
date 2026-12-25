@@ -69,5 +69,9 @@ export class Software{
   });
   for(const m of solid)this.draw(m,floor);for(const m of trans)this.draw(m,floor);
   this.lib.finish(fade,motion);this.ctx.putImageData(this.frame,0,0)
+  const c=this.ctx;c.save()
+  const glow=c.createRadialGradient(this.w*.91,this.h*.29,0,this.w*.91,this.h*.29,this.w*.62)
+  glow.addColorStop(0,'rgba(255,174,92,.32)');glow.addColorStop(.6,'rgba(244,97,56,.075)');glow.addColorStop(1,'rgba(255,133,78,0)')
+  c.globalCompositeOperation='screen';c.globalAlpha=1-fade;c.fillStyle=glow;c.fillRect(0,0,this.w,this.h);c.restore()
  }
 }

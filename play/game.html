@@ -14,29 +14,34 @@
 </defs></svg>
 <main><canvas id="world" aria-label="Out of Scope office chase"></canvas><div id="shade"></div>
 <section id="menu"><div id="poster"></div><div class="wash"></div>
-<div id="record"><svg><use href="#trophy"/></svg>Best score <b class="best">0</b></div>
-<div class="brand"><h1>OUT OF<br><em>SCOPE</em></h1><p>Everyone wants a piece of you.</p>
-<div class="switch"><button id="free" aria-pressed="true">Endless</button><button id="daily" aria-pressed="false">Daily challenge</button></div>
-<button class="race" id="start"><svg><use href="#play"/></svg>Start run</button><a class="sub site" href="/" target="_top" onkeydown="event.stopPropagation()">Back to jaytulloch.com</a><a class="sub site" href="/play" target="_top" onkeydown="event.stopPropagation()">Other games</a></div>
-<div class="guide"></div></section>
-<section id="hud" hidden><div class="lead"><div>Your lead <b id="pct">100%</b></div><div class="bar"><div id="fill"></div></div><strong id="score">0</strong><div class="points"><span id="metres"></span> + <i></i> <span id="bonus"></span></div></div>
-<div id="event"></div><div class="guide" id="tips"></div><div id="rush">Coffee rush<div></div></div></section>
+<div id="record"><svg><use href="#trophy"/></svg><span id="bestType">Personal best</span><b class="best">0</b></div>
+<div class="brand"><h1>OUT OF<br><em>SCOPE</em></h1><p>Outrun your coworkers. Keep your lead above zero.</p>
+<div class="switch" role="group" aria-label="Run mode"><button id="free" aria-pressed="true">Endless</button><button id="daily" aria-pressed="false">Daily challenge</button></div>
+<div id="explain"></div><button class="race" id="start"><svg><use href="#play"/></svg>Start run</button><button id="learn">How to play</button></div></section>
+<section id="hud" hidden><div class="lead"><div>Your lead <b id="pct">100%</b></div><div class="bar"><div id="fill"></div></div><div id="liveScore"><span>Score</span><strong id="score">0</strong></div></div>
+<div id="event"></div><div class="guide" id="tips"></div>
+<div id="effects"><div id="perk" hidden><span id="perkTitle"></span><b id="clock"></b><strong id="benefit"></strong><div id="life"></div></div><div id="rush">Coffee · Speed boost<div></div></div></div></section>
 <div id="tools"><button class="round" id="sound" aria-label="Turn sound on"><svg><use href="#mute"/></svg></button><button class="round" id="settings" aria-label="Settings"><svg><use href="#gear"/></svg></button></div>
 <div id="red"></div>
 <section id="ending" hidden><div class="band"><img src="assets/aligned.svg" alt="ALIGNED"></div>
-<div id="results"><div class="counts"><div>Score<b id="last">0</b></div><div>Best score<b class="best">0</b></div></div>
-<button id="replay" class="race"><svg><use href="#play"/></svg>Run it back</button><div class="links"><button class="sub" id="review">Performance review</button><button id="home" class="sub">Main menu</button></div><a class="sub site" href="/" target="_top" onkeydown="event.stopPropagation()">Back to jaytulloch.com</a><a class="sub site" href="/play" target="_top" onkeydown="event.stopPropagation()">Other games</a></div></section>
+<div id="results"><div id="outcome"></div><div class="counts"><div>Score<b id="last">0</b></div><div>Best score<b class="best">0</b></div></div>
+<div id="breakdown"><span id="metres"></span> run <span>+</span> <span id="bonus"></span> bonus points</div>
+<button id="replay" class="race"><svg><use href="#play"/></svg>Run it back</button><div class="links"><button class="sub" id="review">View &amp; share review</button><button id="home" class="sub">Main menu</button></div></div></section>
 <dialog id="report"><canvas id="card" width="1080" height="1350"></canvas><div class="links"><button id="share">Share</button><button id="download">Save PNG</button><button id="back">Close</button></div></dialog>
-<div id="zone" hidden></div>
+<div id="zone" hidden><span id="floorNo"></span><strong id="location"></strong><span id="next"></span><div id="route"></div></div>
 <section id="loading" hidden><div><strong id="loadingText">Loading office</strong><div class="bar"><div id="progress"></div></div><button class="sub" id="retry" hidden>Reload</button></div></section>
 <dialog id="dialog"><button class="round" aria-label="Close" id="close">×</button>
 <div id="pref"><h2 id="heading">Settings</h2>
+<button id="resume" class="race">Resume run</button>
+<button class="row" id="instructions">How to play <span>›</span></button>
 <div class="row">Sound <button id="audio" role="switch" aria-label="Sound" aria-checked="false"></button></div>
 <div class="row">Graphics <div class="choice"><button id="low">Low</button><button id="high">High</button></div></div>
-<h3>How to play</h3><p><span id="help"></span> Spin through archive boxes or land on top to bounce. Each smashed box earns 30 points. Follow the gold trails and dodge whiteboards. Hits cost you lead. At zero, the crowd catches you.</p>
-<p>Coffee gives you a sprint and 10 lead. Diamonds score 10. Collect cyan rings for perks. Finish the last 37 metres of each floor without a hit for 100 points and 7 lead.</p>
-<p>Headphones and Appear Offline protect you. Corporate Card collects diamonds. Annual Leave pauses lead loss. Decline All pushes the crowd back. Signed Off breaks obstacles. AI Agent steers for you.</p>
-<p>Daily challenge gives everyone the same route each UTC day. Best scores stay on this device.</p>
-<div class="row"><button class="sub" id="credits">Assets &amp; licences</button><button id="quit" class="sub">End run</button></div><button id="resume" class="race">Resume</button></div>
+<div class="row"><button class="sub" id="credits">Assets &amp; licences</button><button id="quit" class="sub">Quit to menu</button></div></div>
+<div id="manual" hidden><h2>How to play</h2>
+<p>Keep ahead of the crowd. Your lead drains over time. A hit slows you down and costs lead. At zero, you’re ALIGNED.</p>
+<div id="moves"></div>
+<details><summary>Pickups &amp; boosts</summary><p>Coffee speeds you up and restores 10% lead. Gold diamonds earn 10 points. Cyan rings grant a perk.</p><div id="powers"></div></details>
+<details><summary>Scoring &amp; levels</summary><p>Each metre earns one point. Smash a box or slide under a board for 30. Each level lasts 80 metres. Clear the final 37 metres without a hit for 100 extra points and 7% lead.</p><p>Best scores stay on this device. The daily route resets at midnight UTC.</p></details>
+<button class="sub" id="manualBack">Back</button></div>
 <div id="sources" hidden><h2>Credits</h2><div id="creditText"></div><button id="done" class="sub">Back to settings</button></div>
 </dialog></main><script type="module" src="main.js"></script></body></html>

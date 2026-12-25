@@ -13,7 +13,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png"/>
   <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png"/>
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png"/>
@@ -75,8 +74,6 @@
     .featured-title { font-size: var(--fs-display); font-weight: 800; letter-spacing: -0.03em; line-height: 1.06; margin-bottom: 18px; }
     .featured-excerpt { font-size: var(--fs-body); color: var(--muted); line-height: 1.72; max-width: 640px; font-weight: 400; }
     .featured-arrow { font-size: var(--fs-display); font-weight: 300; color: var(--subtle); line-height: 1; padding-bottom: 4px; }
-    .substack-badge { display: inline-flex; align-items: center; gap: 6px; margin-top: 20px; font-size: var(--fs-body); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--subtle); }
-    .substack-badge::before { content: ''; display: block; width: 14px; height: 14px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2386868B'%3E%3Cpath d='M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z'/%3E%3C/svg%3E") center/contain no-repeat; }
 
     /* Articles grid */
     .articles-section { background: var(--white); }
@@ -208,157 +205,62 @@
     </div>
   </div>
 
-  <!-- Subscribe CTA -->
-  <div class="subscribe-cta">
-    <div class="subscribe-cta-inner">
-      <div>
-        <h2>Inside the<br/>Build.</h2>
-        <p>I've led design at digital banks and super apps. This is what actually happens when you build. Published weekly on Substack.</p>
-      </div>
-      <div class="subscribe-actions">
-        <a class="btn-subscribe" href="https://jaytulloch.substack.com/subscribe" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/></svg>
-          Subscribe on Substack
-        </a>
-        <span class="subscribe-note">Free. No spam. Unsubscribe anytime.</span>
-      </div>
-    </div>
-  </div>
-
   <!-- Footer -->
 
   <script>
     // Mobile nav
 
-    // ─── RSS Parser ───────────────────────────────────────────────────────────
-
-    const FEED_URL = '/api/feed';
-    const CONTENT_NS = 'http://purl.org/rss/1.0/modules/content/';
-
-    function extractExcerpt(contentEncoded, descriptionFallback) {
-      if (!contentEncoded) return descriptionFallback || '';
-      const tmp = document.createElement('div');
-      tmp.innerHTML = contentEncoded;
-      // Remove headings, fact-check blocks, hr elements
-      tmp.querySelectorAll('h1,h2,h3,h4,h5,h6,hr').forEach(el => el.remove());
-      const paras = Array.from(tmp.querySelectorAll('p'));
-      let excerpt = '';
-      for (const p of paras) {
-        const text = p.textContent.trim();
-        // Skip short/boilerplate paragraphs
-        if (text.length < 40) continue;
-        if (/^(fact check|sources:|originally published|claim:|source:)/i.test(text)) continue;
-        excerpt += (excerpt ? ' ' : '') + text;
-        if (excerpt.length >= 200) break;
-      }
-      if (!excerpt) excerpt = descriptionFallback || '';
-      // Trim cleanly at word boundary
-      if (excerpt.length > 240) {
-        excerpt = excerpt.slice(0, 240).replace(/\s+\S*$/, '') + '…';
-      }
-      return excerpt;
-    }
-
+    function esc(t) { const d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
     function formatDate(dateStr) {
-      const d = new Date(dateStr);
-      return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+      return new Date(dateStr).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
     }
-
     function renderArticles(items) {
-      if (!items.length) { renderError(); return; }
-
-      const featured = items[0];
-      const rest = items.slice(1);
-
+      const featured = items[0], rest = items.slice(1);
       const featuredHTML = `
         <div class="featured-wrap">
-          <a class="featured-card" href="${featured.link}" target="_blank" rel="noopener">
+          <a class="featured-card" href="${featured.url}">
             <div class="featured-inner">
               <div class="featured-body">
                 <div class="card-meta">
-                  <span class="tag">Inside the Build</span>
+                  <span class="tag">${esc(featured.topic)}</span>
                   <span class="sep">·</span>
-                  <span class="card-date">${formatDate(featured.pubDate)}</span>
+                  <span class="card-date">${formatDate(featured.date)}</span>
                 </div>
-                <h2 class="featured-title">${featured.title}</h2>
-                <p class="featured-excerpt">${featured.excerpt}</p>
-                <span class="substack-badge">Read on Substack</span>
+                <h2 class="featured-title">${esc(featured.title)}</h2>
+                <p class="featured-excerpt">${esc(featured.excerpt)}</p>
               </div>
               <div class="featured-arrow">→</div>
             </div>
           </a>
         </div>`;
-
       const cardHTML = rest.map(item => `
-        <a class="article-card" href="${item.link}" target="_blank" rel="noopener">
+        <a class="article-card" href="${item.url}">
           <div class="card-meta">
-            <span class="tag">Inside the Build</span>
+            <span class="tag">${esc(item.topic)}</span>
           </div>
-          <h3 class="card-title">${item.title}</h3>
-          <p class="card-excerpt">${item.excerpt}</p>
+          <h3 class="card-title">${esc(item.title)}</h3>
+          <p class="card-excerpt">${esc(item.excerpt)}</p>
           <div class="card-footer">
-            <span class="card-time">${formatDate(item.pubDate)}</span>
+            <span class="card-time">${formatDate(item.date)}</span>
             <span class="card-arrow">→</span>
           </div>
         </a>`).join('');
-
-      const gridHTML = `
+      document.getElementById('content-area').innerHTML = featuredHTML + `
         <div class="articles-section">
           <div class="articles-section-inner">
             <div class="articles-grid">${cardHTML}</div>
           </div>
         </div>`;
-
-      document.getElementById('content-area').innerHTML = featuredHTML + gridHTML;
     }
-
     function renderError() {
       document.getElementById('content-area').innerHTML = `
         <div class="error-state">
           <h3>Couldn't load articles right now.</h3>
-          <p>Read everything on <a href="https://jaytulloch.substack.com" target="_blank" rel="noopener">Substack →</a></p>
+          <p>Please try again in a moment.</p>
         </div>`;
     }
-
-    async function loadFeed() {
-      const tryFetch = async (url) => {
-        const res = await fetch(url);
-        if (!res.ok) throw new Error(res.status);
-        return res.text();
-      };
-
-      let xml;
-      try {
-        xml = await tryFetch(FEED_URL);
-      } catch {
-        renderError();
-        return;
-      }
-
-      let doc;
-      try {
-        doc = new DOMParser().parseFromString(xml, 'application/xml');
-      } catch {
-        renderError();
-        return;
-      }
-
-      const itemEls = doc.querySelectorAll('item');
-      const items = Array.from(itemEls).map(el => {
-        const title = el.querySelector('title')?.textContent || '';
-        const link = el.querySelector('link')?.textContent || '';
-        const description = el.querySelector('description')?.textContent || '';
-        const pubDate = el.querySelector('pubDate')?.textContent || '';
-        const contentEl = el.getElementsByTagNameNS(CONTENT_NS, 'encoded')[0];
-        const contentEncoded = contentEl?.textContent || '';
-        const excerpt = extractExcerpt(contentEncoded, description);
-        return { title, link, description, pubDate, excerpt };
-      });
-
-      renderArticles(items);
-    }
-
-    loadFeed();
+    fetch('/writing/articles.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(items => { if (!items.length) throw new Error('empty'); renderArticles(items); }).catch(renderError);
   </script>
 
 <!-- site:foot -->

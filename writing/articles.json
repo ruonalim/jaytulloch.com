@@ -1,0 +1,266 @@
+[
+ {
+  "title": "Your Design System Is Now Machine Infrastructure. Most Teams Still Document It for Humans.",
+  "url": "/writing/your-design-system-is-now-machine-infrastructure-most-teams-still-document-it-for-humans",
+  "date": "2026-07-27",
+  "topic": "AI & Design",
+  "read": "7 min read",
+  "excerpt": "For fifteen years we built design systems for people. A tidy documentation site. Usage guidelines nobody read past the first heading. A component library one designer updated on a good week. That entire model is now…"
+ },
+ {
+  "title": "MiCA's July Deadline Is a Design Problem, Not a Compliance One. The Onboarding Flow Just Became the Battleground.",
+  "url": "/writing/micas-july-deadline-is-a-design-problem-not-a-compliance-one-the-onboarding-flow-just-became-the-battleground",
+  "date": "2026-06-05",
+  "topic": "Product Strategy",
+  "read": "7 min read",
+  "excerpt": "The MiCA deadline lands on 1 July 2026, and most compliance teams are still treating it like a legal filing. It is not. It is a design deadline. The teams that survive July are the ones who understand that the audit…"
+ },
+ {
+  "title": "Figma Make Just Made the Design File Disposable. Most Teams Are Still Treating It Like the Source of Truth.",
+  "url": "/writing/figma-make-just-made-the-design-file-disposable-most-teams-are-still-treating-it-like-the-source-of-truth",
+  "date": "2026-06-01",
+  "topic": "AI & Design",
+  "read": "7 min read",
+  "excerpt": "Four days ago Figma Make went into closed beta. It connects to your local codebase, edits product through chat, respects your design system via MCP, and opens pull requests without anyone touching a terminal. The Figma…"
+ },
+ {
+  "title": "Design Engineer Is Either the Best Job in Tech or a Headcount Trick. The Title Will Not Tell You Which.",
+  "url": "/writing/design-engineer-is-either-the-best-job-in-tech-or-a-headcount-trick-the-title-will-not-tell-you-which",
+  "date": "2026-05-29",
+  "topic": "Design Leadership",
+  "read": "7 min read",
+  "excerpt": "Half the \"design engineer\" job postings sitting in your feed right now are not design engineering jobs. They are product designer roles where the company quietly cut a frontend engineer headcount and merged the budget.…"
+ },
+ {
+  "title": "Agentic UX Is Failing on the Boring Surfaces. That Is Where It Has to Win.",
+  "url": "/writing/agentic-ux-is-failing-on-the-boring-surfaces-that-is-where-it-has-to-win",
+  "date": "2026-05-22",
+  "topic": "Product Strategy",
+  "read": "6 min read",
+  "excerpt": "Agentic AI demos look magical. Production agentic AI is mostly a mess. And it is failing in the place it has to win, which is the boring stuff."
+ },
+ {
+  "title": "Fractional Design Leadership Just Crossed a Tipping Point. Most Founders Are Buying the Wrong Thing.",
+  "url": "/writing/fractional-design-leadership-just-crossed-a-tipping-point-most-founders-are-buying-the-wrong-thing",
+  "date": "2026-05-20",
+  "topic": "Fractional Work",
+  "read": "7 min read",
+  "excerpt": "Fractional design leadership is no longer a workaround. The model just crossed the tipping point where it stops being clever and starts being the default. And most founders are getting it wrong on the very first call."
+ },
+ {
+  "title": "The Figma Canvas Is Now Open to AI Agents. Most Designers Are Asking the Wrong Question.",
+  "url": "/writing/the-figma-canvas-is-now-open-to-ai-agents-most-designers-are-asking-the-wrong-question",
+  "date": "2026-05-18",
+  "topic": "AI & Design",
+  "read": "7 min read",
+  "excerpt": "The AI can design in Figma now. Not roughly. Not as a separate prototype in a disconnected tool. Directly on your canvas, using your design system, pulling your components, applying your tokens."
+ },
+ {
+  "title": "Generation Just Became Free. Design Taste Just Became the Moat.",
+  "url": "/writing/generation-just-became-free-design-taste-just-became-the-moat",
+  "date": "2026-05-18",
+  "topic": "AI & Design",
+  "read": "7 min read",
+  "excerpt": "Five tools can now generate a passable product screen from one sentence. Figma's stock dropped roughly 7% the day Claude Design launched on 17 April 2026. The story is not that AI replaces designers. The story is that…"
+ },
+ {
+  "title": "Claude Design Just Killed Figma's Moat. The Source of Truth Just Moved, and Most Design Teams Are Looking the Wrong Way.",
+  "url": "/writing/claude-design-just-killed-figmas-moat-the-source-of-truth-just-moved-and-most-design-teams-are-looking-the-wrong-way",
+  "date": "2026-05-18",
+  "topic": "AI & Design",
+  "read": "6 min read",
+  "excerpt": "Three days after Mike Krieger, Anthropic's CPO, stepped down from Figma's board, Anthropic launched Claude Design on 17 April 2026. Figma's stock dropped 7% in a single trading day (DesignRush, April 2026)."
+ },
+ {
+  "title": "The Design Job Market Didn't Just Get Worse. It Split in Two.",
+  "url": "/writing/the-design-job-market-didnt-just-get-worse-it-split-in-two",
+  "date": "2026-05-13",
+  "topic": "Design Leadership",
+  "read": "6 min read",
+  "excerpt": "Product design postings fell 5.5% in April 2026. Design engineering postings rose 14.4% in the same month (Zero To Mastery, April 2026). Those two numbers are not telling a story of a market contracting. They are…"
+ },
+ {
+  "title": "MENA Fintech Just Lost 85% of Its Funding in a Month. The Survivors Will Be Boring.",
+  "url": "/writing/mena-fintech-just-lost-85-of-its-funding-in-a-month-the-survivors-will-be-boring",
+  "date": "2026-05-08",
+  "topic": "Product Strategy",
+  "read": "6 min read",
+  "excerpt": "MENA startup funding fell 85% month-over-month in March 2026. Down to $48.3 million across 17 deals, per Wamda. Sixty-two percent down on March 2025. The weakest reading on record."
+ },
+ {
+  "title": "Lovable 2.0 Doesn't Replace Designers. It Replaces the Junior Designer Pipeline.",
+  "url": "/writing/lovable-2-0-doesnt-replace-designers-it-replaces-the-junior-designer-pipeline",
+  "date": "2026-05-06",
+  "topic": "AI & Design",
+  "read": "7 min read",
+  "excerpt": "Every design leader I know is asking the wrong question about Lovable 2.0."
+ },
+ {
+  "title": "Staff Designer Is the Best Job in Tech Right Now. Most Companies Don't Know How to Hire One.",
+  "url": "/writing/staff-designer-is-the-best-job-in-tech-right-now-most-companies-dont-know-how-to-hire-one",
+  "date": "2026-05-04",
+  "topic": "Design Leadership",
+  "read": "7 min read",
+  "excerpt": "Most product designers I know are still chasing the wrong promotion. They want to manage. They think headcount equals seniority. That mental model is six years out of date."
+ },
+ {
+  "title": "The Hidden Cost of Hiring a Full-Time Design Lead Before You're Ready",
+  "url": "/writing/the-hidden-cost-of-hiring-a-full-time-design-lead-before-youre-ready",
+  "date": "2026-05-01",
+  "topic": "Fractional Work",
+  "read": "6 min read",
+  "excerpt": "Most companies I've watched hire a full-time design director in the last three years didn't need one. They needed a sharp founding designer and adult supervision two days a week...."
+ },
+ {
+  "title": "Why Most Designers Will Never Become Director. And It Has Nothing To Do With Skill.",
+  "url": "/writing/why-most-designers-will-never-become-director-and-it-has-nothing-to-do-with-skill",
+  "date": "2026-04-29",
+  "topic": "Design Leadership",
+  "read": "5 min read",
+  "excerpt": "Here's something most design leaders won't say out loud: if you're a senior designer who hasn't been promoted in two years, stop reviewing your own performance. Review your company's career architecture. The problem is…"
+ },
+ {
+  "title": "Stop Treating Onboarding Like a Funnel. Your Users Aren't Metrics.",
+  "url": "/writing/stop-treating-onboarding-like-a-funnel-your-users-arent-metrics",
+  "date": "2026-04-28",
+  "topic": "Product Strategy",
+  "read": "4 min read",
+  "excerpt": "The average fintech product loses 63% of new users during onboarding. That statistic, from recent 2026 analysis across European markets, represents 5.7 billion euros in wasted..."
+ },
+ {
+  "title": "Neo-banks Didn't Lose to Banks. They Lost to Themselves.",
+  "url": "/writing/neo-banks-didnt-lose-to-banks-they-lost-to-themselves",
+  "date": "2026-04-27",
+  "topic": "Product Strategy",
+  "read": "5 min read",
+  "excerpt": "Only 15% of neo-banks are profitable in 2026. Twenty-seven percent of new users go inactive within their first year. Thirty-nine percent of customers hold accounts at more than..."
+ },
+ {
+  "title": "Google Declared War on Figma. The Wrong People Are Worried.",
+  "url": "/writing/google-declared-war-on-figma-the-wrong-people-are-worried",
+  "date": "2026-04-24",
+  "topic": "AI & Design",
+  "read": "4 min read",
+  "excerpt": "Google relaunched Stitch on March 19th. Multi-screen generation from a single natural language prompt. An AI-native infinite canvas. Voice commands. Direct integrations with Claude, Cursor, and Gemini CLI. Figma's…"
+ },
+ {
+  "title": "Compliance Is Not a Constraint. It Is the Only Differentiator Fintech Has Left.",
+  "url": "/writing/compliance-is-not-a-constraint-it-is-the-only-differentiator-fintech-has-left",
+  "date": "2026-04-22",
+  "topic": "Product Strategy",
+  "read": "5 min read",
+  "excerpt": "Open every consumer fintech app on your phone in dark mode. Gradient cards. AI assistant tiles. Apple Wallet-style transaction lists. Round-up savings. Notification nudges about..."
+ },
+ {
+  "title": "What Running an Agency Taught Me About Director-Level Clarity",
+  "url": "/writing/what-running-an-agency-taught-me-about-director-level-clarity",
+  "date": "2026-04-20",
+  "topic": "Design Leadership",
+  "read": "5 min read",
+  "excerpt": "The best thing I ever did for my director-level work was stop being a director."
+ },
+ {
+  "title": "The AI Hiring Bet That's Already Going Wrong",
+  "url": "/writing/the-ai-hiring-bet-thats-already-going-wrong",
+  "date": "2026-04-17",
+  "topic": "Design Leadership",
+  "read": "4 min read",
+  "excerpt": "Fortune published the numbers last week, and they're worth sitting with. Sixty-six percent of CEOs plan to freeze or cut hiring through the rest of 2026. Since 2025, corporate America has eliminated over 1.17 million…"
+ },
+ {
+  "title": "The Rise of the Super IC: Why the Best Senior Designers Don't Want Your Management Title",
+  "url": "/writing/the-rise-of-the-super-ic-why-the-best-senior-designers-dont-want-your-management-title",
+  "date": "2026-04-15",
+  "topic": "Design Leadership",
+  "read": "5 min read",
+  "excerpt": "Two numbers to start with."
+ },
+ {
+  "title": "The Figma Canvas Is Now Open to AI Agents. Most Design Teams Aren't Ready.",
+  "url": "/writing/the-figma-canvas-is-now-open-to-ai-agents-most-design-teams-arent-ready",
+  "date": "2026-04-13",
+  "topic": "AI & Design",
+  "read": "3 min read",
+  "excerpt": "Figma just gave AI agents write access to your design files. Not read access. Write. Through the Figma MCP server, agents can now create frames, build components, apply your design tokens, and modify live design files…"
+ },
+ {
+  "title": "Your Fintech App Doesn't Have a Design Problem. It Has a Trust Problem.",
+  "url": "/writing/your-fintech-app-doesnt-have-a-design-problem-it-has-a-trust-problem",
+  "date": "2026-04-10",
+  "topic": "Product Strategy",
+  "read": "4 min read",
+  "excerpt": "I have sat in more fintech design reviews than I can count. And the pattern is always the same."
+ },
+ {
+  "title": "Your Design System Isn't a Library Anymore. It's Your AI's Operating Manual.",
+  "url": "/writing/your-design-system-isnt-a-library-anymore-its-your-ais-operating-manual",
+  "date": "2026-04-10",
+  "topic": "AI & Design",
+  "read": "4 min read",
+  "excerpt": "I have spent the last decade building, scaling, and maintaining design systems. Tokens, components, documentation, governance. The whole machine."
+ },
+ {
+  "title": "Vibe Design Is Real. It Won't Replace Designers. It Will Expose Them.",
+  "url": "/writing/vibe-design-is-real-it-wont-replace-designers-it-will-expose-them",
+  "date": "2026-04-08",
+  "topic": "AI & Design",
+  "read": "4 min read",
+  "excerpt": "Last week, Google redesigned Stitch. The pitch: describe a business goal or an emotional direction, and an AI agent builds you high-fidelity UI. They're calling it 'Vibe Design.'..."
+ },
+ {
+  "title": "The Best Design Leaders in 2026 Are Still Designing.",
+  "url": "/writing/the-best-design-leaders-in-2026-are-still-designing",
+  "date": "2026-04-08",
+  "topic": "Design Leadership",
+  "read": "4 min read",
+  "excerpt": "Somewhere in the last decade, we decided that the way to reward great designers was to stop them designing."
+ },
+ {
+  "title": "The AI Design Trap: More Variants, Worse Decisions",
+  "url": "/writing/the-ai-design-trap-more-variants-worse-decisions",
+  "date": "2026-04-08",
+  "topic": "AI & Design",
+  "read": "3 min read",
+  "excerpt": "A study published this week showed that engineering teams using AI-enabled workflows can now test nearly 4x more design options per project than conventional approaches."
+ },
+ {
+  "title": "Agentic UX Is the Next Design Discipline. Most Designers Don't Know It Exists.",
+  "url": "/writing/agentic-ux-is-the-next-design-discipline-most-designers-dont-know-it-exists",
+  "date": "2026-04-06",
+  "topic": "AI & Design",
+  "read": "3 min read",
+  "excerpt": "There is a new user in your product and they will never click a button."
+ },
+ {
+  "title": "The designers who survive AI aren't the ones learning tools fastest",
+  "url": "/writing/the-designers-who-survive-ai-arent-the-ones-learning-tools-fastest",
+  "date": "2026-04-03",
+  "topic": "AI & Design",
+  "read": "2 min read",
+  "excerpt": "73% of designers say AI collaboration will have the biggest impact on their work in 2026. I'd bet less than 10% of them can articulate the core problem their product actually solves."
+ },
+ {
+  "title": "Figma's AI Agents Can Now Design For You. Most Teams Aren't Ready.",
+  "url": "/writing/figmas-ai-agents-can-now-design-for-you-most-teams-arent-ready",
+  "date": "2026-04-03",
+  "topic": "AI & Design",
+  "read": "3 min read",
+  "excerpt": "Yesterday, Figma announced that AI agents can now write directly to your Figma files. Not generate images and paste them in. Not suggest layout options for a human to apply...."
+ },
+ {
+  "title": "The AI Layoff Myth: Why the Best Designers Are About to Become Untouchable",
+  "url": "/writing/the-ai-layoff-myth-why-the-best-designers-are-about-to-become-untouchable",
+  "date": "2026-04-01",
+  "topic": "AI & Design",
+  "read": "3 min read",
+  "excerpt": "Over 45,000 tech workers were laid off in the first quarter of 2026. A solid chunk were in product design. And if you spend any time on LinkedIn right now,..."
+ },
+ {
+  "title": "AI fluency isn't the skill. Knowing when AI is wrong is.",
+  "url": "/writing/ai-fluency-isnt-the-skill-knowing-when-ai-is-wrong-is",
+  "date": "2026-03-23",
+  "topic": "AI & Design",
+  "read": "3 min read",
+  "excerpt": "The industry just caught up to something I've known for seven years. NNGroup's State of UX 2026 landed this week with a headline already circulating across every design Slack: AI..."
+ }
+]

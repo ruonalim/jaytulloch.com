@@ -1,0 +1,58 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Midnight • London & Dubai</title>
+<style>
+@font-face{font-family:T;src:url(headline.woff2)}@font-face{font-family:L;src:url(label.woff2)}
+*{box-sizing:border-box;touch-action:none;user-select:none;-webkit-tap-highlight-color:transparent}
+body{margin:0;color:white;background:#030816;font:16px L,Arial;overflow:hidden;--a:#ffda22;--m:max(4vw,env(safe-area-inset-left),20px)}
+canvas,#shade,section{position:absolute;inset:0;width:100%;height:100%}
+#shade{background:linear-gradient(#01041466,transparent 20%,transparent 65%,#020612cf),linear-gradient(90deg,#010415ab,transparent 58%);pointer-events:none}
+header,footer,aside,article,nav{position:absolute;display:flex;align-items:center;gap:12px}
+header{top:5%;left:var(--m);font:italic 21px T;transform:skew(-6deg)}header i{background:var(--a);width:37px;height:21px;transform:skew(-22deg);clip-path:polygon(0 0,20% 0,20% 100%,30% 100%,30% 0,50% 0,50% 100%,60% 100%,60% 0,100% 0,100% 100%,0 100%)}nav{right:var(--m);top:4%}
+button{font:inherit;cursor:pointer;color:white;background:#060c20bb;border:1px solid #ffffff56;padding:13px 20px;border-radius:5px;text-transform:uppercase;letter-spacing:1px;backdrop-filter:blur(12px)}
+button:hover,button:active,.held{color:var(--a);border-color:var(--a)}.main{background:var(--a);color:#080c16!important;font:italic 22px T;min-width:205px;border:0;transform:skew(-7deg);padding:14px 26px;display:flex;justify-content:space-between;gap:28px}.main:hover{background:white}
+article{left:calc(var(--m) + 1vw);top:48%;transform:translateY(-50%);display:block}
+h1,h2{font:normal min(11vw,17vh) / .98 T;transform:skew(-10deg);margin:0 0 4vh;letter-spacing:-.04em;text-shadow:0 5px 32px #04092366}
+em{color:var(--a);font-style:normal}h1 em{display:block;font-size:1.36em;line-height:1;margin-left:-.06em}
+small,footer,aside{font:14px L;letter-spacing:2px;text-transform:uppercase}footer{bottom:5%;left:var(--m);right:var(--m);justify-content:space-between}footer b{font:22px T;letter-spacing:1px}aside{bottom:5%;right:var(--m)}
+#panel{display:grid;place-items:center;background:#010716a8;backdrop-filter:blur(8px);z-index:4;overflow:auto;touch-action:pan-y}
+#box{width:min(92vw,490px);padding:22px;line-height:1.45;touch-action:pan-y}h2{font-size:clamp(34px,7vh,68px);margin:16px 4px}p{color:#d1d8e7}#box button{margin:4px 5px 4px 0}#box .main{margin-top:18px}.row{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ffffff33;padding:7px 0}
+[hidden]{display:none!important}#race{background:linear-gradient(#040719b3,transparent 23%,transparent 77%,#030716c9)}
+#stats{position:absolute;left:var(--m);top:4%;font:italic 30px T}#stats small{display:block}
+#bar{position:absolute;left:30%;width:40%;top:6%;height:4px;background:#ffffff55}#bar i,#power i{display:block;background:var(--a);height:100%}
+#speed{position:absolute;bottom:5%;right:var(--m);font:italic 64px T}#power{height:7px;background:#ffffff44;transform:skew(-18deg)}#call{position:absolute;top:25%;width:100%;text-align:center;font:italic clamp(26px,5vw,74px) T;text-shadow:0 3px 9px black}
+#touch{display:none;position:absolute;bottom:max(4%,env(safe-area-inset-bottom));left:var(--m);right:var(--m);justify-content:space-between}
+#touch button{padding:0;width:clamp(50px,13vw,76px);height:62px;font-size:16px;background:#070d23ab}#touch button.held{background:#526821}
+@media(pointer:coarse),(max-width:850px){#touch{display:flex}#speed{font-size:36px;bottom:22%;right:4%}#tips{display:none}nav{gap:5px}button{font-size:13px;padding:11px}.main{font-size:18px;padding:11px 17px;min-width:165px}#stats{font-size:21px}small,footer{font-size:11px;letter-spacing:1px}}
+@media(max-aspect-ratio: 4/5){article{top:15%;transform:none}h1{font-size:17vw;margin-bottom:2vh}h1 em{font-size:1.1em}header{font-size:16px;gap:6px}header i{width:25px;height:15px}#bar{top:12%;left:5%;width:90%}#speed{bottom:16%;font-size:32px}footer b{font-size:16px}#touch button{height:56px}#call{top:32%}}
+@media(max-height:500px){#speed{bottom:25%;font-size:28px}footer{bottom:3%}#touch button{height:48px}header{font-size:15px}#box{padding:8px}#panel *{touch-action:pan-y}}
+#hint{position:absolute;bottom:5%;width:100%;text-align:center;color:white;text-shadow:0 2px 6px #000;font-size:clamp(12px,3vw,17px);display:none}
+#chain{position:absolute;top:9px;width:100%;text-align:center;font:14px L;letter-spacing:2px}
+#speed.boosting{color:#8efaff;text-shadow:0 0 22px #00bbff}
+#speed.boosting i{background:#39e9ff}
+@media(pointer:coarse),(max-width:850px){#hint{display:block}#speed{bottom:12%}}
+@media(max-width:520px){#home header{display:none}#home nav{left:4%;justify-content:space-between}#home nav button{padding:10px 8px}}
+#health{position:absolute;left:var(--m);top:calc(4% + 70px);font:13px L;letter-spacing:1px;text-shadow:0 2px 3px black}@media(max-width:850px),(pointer:coarse){#health{top:calc(4% + 47px);font-size:11px}}@media(max-aspect-ratio:4/5){#bar{top:max(15%,110px)}}
+#dock{position:absolute;bottom:max(5vh,env(safe-area-inset-bottom));left:var(--m);right:var(--m);display:flex;align-items:end;gap:2vw}
+#dock label,#route,#ride{font:13px L;letter-spacing:2px;text-transform:uppercase;text-shadow:0 1px 4px black}
+#dock label{display:block;margin-bottom:9px;color:#eef2fa}
+.pair{display:flex;background:#060912bf;border:1px solid #ffffff40;border-radius:7px;padding:4px}
+.pair button{border:0;background:transparent;min-width:8vw}
+.pair [aria-pressed=true]{background:#fff;color:#101319}
+#dock .main{margin-left:auto;min-height:54px;align-items:center}
+article{top:43%}h1{font-size:min(10vw,15vh);margin:12px 0 16px}h1 em{font-size:1.18em}
+#shade{background:linear-gradient(transparent 65%,#020511eb),linear-gradient(90deg,#000717c9,transparent 64%)}
+@media(max-width:760px){#dock{display:grid;grid-template-columns:1fr 1fr;gap:13px;bottom:max(4vh,env(safe-area-inset-bottom))}#dock .main{grid-column:span 2;width:100%;min-height:46px}.pair button{flex:1;padding:9px 4px;font-size:12px}#dock label,#route,#ride{font-size:10px;letter-spacing:1.4px}}
+@media(max-aspect-ratio:4/5){article{top:12%}h1{font-size:min(16vw,8vh);margin:5px 0}h1 em{display:inline;margin-left:.12em;font-size:1em}#shade{background:linear-gradient(#010616aa,transparent 46%,transparent 61%,#010617ef)}}
+@media(max-height:510px) and (orientation:landscape){article{top:42%}h1{font-size:13vh;margin:4px 0}#dock{display:flex;bottom:4%;gap:12px}#dock .main{width:auto;min-height:36px}#dock label{display:none}.pair button{font-size:11px;padding:7px 12px}#ride,#route{font-size:10px}nav button{padding:7px 10px;font-size:11px}}
+</style>
+<canvas></canvas><div id=shade></div>
+<section id=home><header><i></i> JT ARCADE</header><nav><button onclick="tune()">Steering</button><button onclick="garage()">Garage</button><button onclick="records()">Times</button><button onclick="guide()">?</button></nav>
+<article><small id=route></small><h1>MIDNIGHT<em id=city>LDN</em></h1><b id=ride></b></article>
+<div id=dock>
+<div><label>01　CITY</label><div class=pair><button id=ldn onclick="pick(1,bike)">London</button><button id=dxb onclick="pick(0,bike)">Dubai</button></div></div>
+<div><label>02　VEHICLE</label><div class=pair><button id=moto onclick="pick(london,1)">Bike</button><button id=auto onclick="pick(london,0)">Car</button></div></div>
+<button class=main onclick="start()">Start race <span>❯❯</span></button></div>
+<footer hidden><b id=spec></b></footer></section>
+<section id=race hidden><div id=stats></div><div id=health></div><div id=bar><i></i><strong id=chain></strong></div><nav><button onclick="camera()">View</button><button onclick="pause()">Ⅱ</button></nav><div id=call></div><div id=speed><span></span> <small id=units>mph</small><div id=power><i></i></div></div>
+<footer id=tips>← → Steer　 ↓ Brake　 Space Drift　 Shift Boost　 C View</footer>
+<div id=hint>↔ Steer &nbsp; • &nbsp; ↓ Brake &nbsp; • &nbsp; ○ Drift &nbsp; • &nbsp; Press to boost</div></section><section id=panel hidden><div id=box></div></section>
+<script src=model.js></script><script src=body.js></script><script src=touch.js></script><script src=damage.js></script><script src=ldn.js></script><script src=drive.js></script></html>

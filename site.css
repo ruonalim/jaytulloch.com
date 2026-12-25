@@ -126,7 +126,7 @@ html:root, html[data-theme] { --rule: var(--line); --subtle: #6F6C66; --pad: var
 .featured-wrap { background: var(--paper); border: 0; padding: 0 var(--gutter); }
 .featured-card { max-width: 1416px; padding: clamp(28px, 3vw, 48px) 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .featured-card:hover, .article-card:hover { background: none; }
-.tag, .substack-badge, .card-date, .card-time { font-family: var(--mono); font-size: var(--fs-small); font-weight: 400; letter-spacing: 0.01em; text-transform: none; padding: 0; background: none; border: 0; border-radius: 0; color: var(--muted); }
+.tag, .card-date, .card-time { font-family: var(--mono); font-size: var(--fs-small); font-weight: 400; letter-spacing: 0.01em; text-transform: none; padding: 0; background: none; border: 0; border-radius: 0; color: var(--muted); }
 .featured-title { font-size: clamp(2rem, 4.6vw, 4.5rem); font-weight: 600; letter-spacing: -0.052em; line-height: 1; max-width: 18em; text-wrap: balance; transition: color 0.3s ease; }
 .featured-excerpt { font-size: var(--fs-lead); color: var(--ink-2); line-height: 1.4; letter-spacing: -0.012em; margin-bottom: 18px; }
 .featured-arrow { font-size: clamp(2rem, 4vw, 4rem); color: var(--ink); font-weight: 300; }
@@ -149,3 +149,32 @@ html:root, html[data-theme] { --rule: var(--line); --subtle: #6F6C66; --pad: var
 .btn-subscribe:hover { opacity: 1; background: var(--on-night); color: var(--ink); }
 .btn-subscribe svg { fill: currentColor; }
 .subscribe-note { color: rgba(246, 244, 239, 0.5); font-size: 0.875rem; font-weight: 400; }
+
+/* ── Articles ── */
+.article-wrap { max-width: 780px; padding: clamp(120px, 13vw, 200px) var(--gutter) 0; display: flex; flex-direction: column; box-sizing: content-box; }
+.article-back { order: 0; align-self: flex-start; font-size: 0.9375rem; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--muted); margin-bottom: clamp(28px, 4vw, 56px); }
+.article-back:hover { color: var(--hot); }
+.article-title { order: 1; font-size: clamp(2.4rem, 6vw, 4.75rem); font-weight: 600; letter-spacing: -0.052em; line-height: 0.98; margin: 0 0 clamp(18px, 2vw, 28px); padding: 0; border: 0; text-wrap: balance; }
+.article-meta { order: 2; font-size: 0.9375rem; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--muted); gap: 0.5em; margin-bottom: clamp(36px, 5vw, 72px); }
+.article-meta .article-topic { color: inherit; }
+.article-meta .dot { width: auto; height: auto; background: none; border-radius: 0; }
+.article-meta .dot::before { content: "\00B7"; }
+article { order: 3; font-size: 1.1875rem; line-height: 1.62; }
+article p { color: var(--ink-2); margin-bottom: 1.25em; text-wrap: pretty; }
+article h2 { font-size: clamp(1.6rem, 2.8vw, 2.3rem); font-weight: 600; letter-spacing: -0.04em; line-height: 1.08; margin: 2em 0 0.6em; text-wrap: balance; }
+article h3 { font-size: 1.25rem; font-weight: 600; letter-spacing: -0.02em; margin: 1.8em 0 0.5em; }
+article strong { font-weight: 500; color: var(--ink); }
+article a { text-decoration: underline; text-underline-offset: 3px; }
+article a:hover { color: var(--hot); }
+article blockquote { border: 0; padding: 0; margin: 1.6em 0; font-style: normal; color: var(--ink); font-size: clamp(1.4rem, 2.5vw, 2.1rem); line-height: 1.2; letter-spacing: -0.028em; }
+article hr { border: 0; margin: 2.4em 0 0; }
+.article-footer { display: none; }
+.fact-check { margin: clamp(48px, 6vw, 88px) 0 0; background: var(--paper-2); border: 0; padding: clamp(24px, 3vw, 40px); }
+.fact-check :is(.fact-claim, .fact-source, .fact-unsourced, .fact-check-intro, .fact-source-label, .fact-source-arrow, .fact-num, p, span, a) { color: var(--ink-2); border-color: transparent; }
+.fact-check .fact-claim { color: var(--ink); }
+.fact-check-badge { background: none; border: 0; padding: 0; }
+.fact-check-badge svg { display: none; }
+.fact-check .fact-check-badge span { font-size: 1.25rem; font-weight: 600; letter-spacing: -0.02em; text-transform: none; color: var(--ink); }
+.fact-item { border: 0; }
+.fact-check .fact-num { font-family: var(--mono); font-size: var(--fs-small); color: var(--muted); }
+.fact-check .fact-unsourced strong { display: block; color: var(--ink); font-weight: 500; font-size: 1rem; letter-spacing: 0; text-transform: none; margin-bottom: 6px; }

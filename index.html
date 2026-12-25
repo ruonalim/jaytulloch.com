@@ -168,7 +168,9 @@
 
     /* 02 Selected work */
     .project { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); align-items: end; color: inherit; }
-    .project + .project { margin-top: clamp(72px, 9vw, 144px); }
+    .project { background: var(--paper-2); padding: clamp(16px, 2vw, 32px); padding-bottom: clamp(28px, 3.2vw, 52px); }
+    .project + .project { margin-top: clamp(20px, 2.6vw, 44px); }
+    .project .frame { background: var(--paper); }
     .frame { position: relative; overflow: hidden; background: var(--paper-2); }
     .frame video, .frame img { position: absolute; inset: -5% 0; width: 100%; height: 110%; object-fit: cover; transform: translate3d(0, var(--py, 0%), 0) scale(1); transition: scale 1.4s var(--ease); }
     .project:hover .frame video, .project:hover .frame img { scale: 1.025; }
@@ -186,6 +188,7 @@
     .p-a { align-items: start; }
     .p-a .p-head { grid-column: 1 / span 7; }
     .p-a .p-body { grid-column: 9 / -1; }
+    .p-b, .p-c { padding-bottom: clamp(16px, 2vw, 32px); }
     .p-b .p-text { grid-column: 1 / span 4; grid-row: 1; padding-bottom: 4px; }
     .p-b .frame { grid-column: 6 / -1; grid-row: 1; aspect-ratio: 16 / 10.5; }
     .p-c .frame { grid-column: 1 / span 7; aspect-ratio: 16 / 11; }
@@ -331,6 +334,9 @@
       .project { display: flex; flex-direction: column; align-items: stretch; }
       .project .frame { width: 100%; }
       .p-b { flex-direction: column-reverse; }
+      .project, .p-b, .p-c { padding: 12px 12px 28px; }
+      .project > :not(.frame) { padding-inline: 6px; }
+      .project + .project { margin-top: 16px; }
       .project .frame { aspect-ratio: 4 / 3.3; margin-bottom: 22px; }
       .p-a .p-head { margin-bottom: 16px; }
       .p-b .p-text { padding-bottom: 0; }
@@ -546,13 +552,12 @@
         <h2 class="play-title" id="play-h" data-reveal>Playground.</h2>
         <div class="play-intro" data-reveal>
           <p>Some ideas are too interesting to leave in a Figma file.</p>
-          <a class="link" href="https://jaytulloch.substack.com" target="_blank" rel="noopener">Read the build notes on Substack <svg class="ico"><use href="#i-out"/></svg></a>
           <a class="link" href="/play">All experiments <svg class="ico"><use href="#i-next"/></svg></a>
         </div>
       </div>
       <a class="stage" id="stage" href="/out-of-scope" data-reveal="clip">
         <img class="on" src="./media/previews/out-of-scope.jpg" alt="" width="960" height="600" loading="lazy">
-        <img src="./media/previews/flight-27.jpg" alt="" width="960" height="600" loading="lazy">
+        <img src="./media/previews/midnight.jpg" alt="" width="960" height="600" loading="lazy">
         <div class="stage-info" aria-live="polite">
           <h3 class="stage-title" id="stage-title">Out of Scope</h3>
           <p class="stage-desc" id="stage-desc">Outrun the office. Everyone wants a piece of you.</p>
@@ -561,8 +566,7 @@
       </a>
       <div class="tabs" id="tabs">
         <button class="tab" type="button" aria-pressed="true" data-href="/out-of-scope" data-tag="Endless runner" data-title="Out of Scope" data-desc="Outrun the office. Everyone wants a piece of you."><small>01</small>Out of Scope</button>
-        <button class="tab" type="button" aria-pressed="false" data-href="/flight-27/" data-tag="1v1 basketball" data-title="Flight 27" data-desc="One on one against Malik, high above Dubai. First to 11."><small>02</small>Flight 27</button>
-        <span class="tab soon"><small>03</small>Next build in progress</span>
+        <button class="tab" type="button" aria-pressed="false" data-href="/midnight" data-tag="Street racing" data-title="Midnight" data-desc="Street racing through London and Dubai after dark. Bike or car."><small>02</small>Midnight</button>
       </div>
     </div>
   </section>
@@ -574,7 +578,6 @@
         <div class="writing-head">
           <h2 class="display" id="writing-h" data-reveal>Inside <span class="soft">the Build</span>.</h2>
           <div class="writing-links" data-reveal>
-            <a class="link" href="https://jaytulloch.substack.com/subscribe" target="_blank" rel="noopener">Subscribe to the newsletter <svg class="ico"><use href="#i-out"/></svg></a>
             <a class="link" href="./writing">All writing <svg class="ico"><use href="#i-next"/></svg></a>
           </div>
         </div>
@@ -779,30 +782,25 @@
     doc.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu.classList.contains('open')) set(false); });
   })();
 
-  /* ── Writing: latest from the newsletter feed ── */
+  /* ── Writing: latest articles, from /writing/articles.json ── */
   var rows = $('writing-rows');
   function renderWriting(items) {
     rows.textContent = '';
     items.slice(0, 4).forEach(function (it) {
-      var a = doc.createElement('a'); a.className = 'row'; a.href = it.link; a.target = '_blank'; a.rel = 'noopener';
-      var d = new Date(it.pubDate), time = doc.createElement('time'); time.className = 'mono';
+      var a = doc.createElement('a'); a.className = 'row'; a.href = it.url;
+      var d = new Date(it.date), time = doc.createElement('time'); time.className = 'mono';
       time.textContent = isNaN(d) ? '' : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
       var t = doc.createElement('span'); t.className = 'row-title'; t.textContent = it.title;
       a.appendChild(time); a.appendChild(t);
-      a.insertAdjacentHTML('beforeend', '<svg class="ico" aria-hidden="true"><use href="#i-out"/></svg>');
+      a.insertAdjacentHTML('beforeend', '<svg class="ico" aria-hidden="true"><use href="#i-next"/></svg>');
       rows.appendChild(a);
     });
   }
   function writingFailed() {
-    rows.innerHTML = '<p class="rows-note">Couldn\'t load articles right now. Read everything on <a class="link" href="https://jaytulloch.substack.com" target="_blank" rel="noopener">Substack</a>.</p>';
+    rows.innerHTML = '<p class="rows-note">Couldn\'t load articles right now. <a class="link" href="./writing">All writing</a></p>';
   }
   function loadWriting() {
-    fetch('/api/feed').then(function (res) { if (!res.ok) throw new Error(res.status); return res.text(); }).then(function (xml) {
-      var feed = new DOMParser().parseFromString(xml, 'application/xml'), items = [];
-      feed.querySelectorAll('item').forEach(function (el) {
-        var get = function (n) { var x = el.querySelector(n); return x ? x.textContent.trim() : ''; };
-        if (get('title') && get('link')) items.push({ title: get('title'), link: get('link'), pubDate: get('pubDate') });
-      });
+    fetch('/writing/articles.json').then(function (res) { if (!res.ok) throw new Error(res.status); return res.json(); }).then(function (items) {
       if (!items.length) throw new Error('empty');
       renderWriting(items);
     }).catch(writingFailed);
