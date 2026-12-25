@@ -41,7 +41,7 @@
       --night: #0B0B0A; --on-night: #F6F4EF; --hot: #2F4DFF; --hot-soft: #8497FF;
       --sans: "Geist", "Helvetica Neue", Helvetica, Arial, sans-serif;
       --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
-      --fs-hero: clamp(2.5rem, 10.4vw, 9.75rem);
+      --fs-hero: clamp(1.9rem, 8.1vw, 7.4rem);
       --fs-display: clamp(2.5rem, 6.4vw, 6rem);
       --fs-title: clamp(2rem, 4.2vw, 4rem);
       --fs-statement: clamp(1.7rem, 3.5vw, 3.4rem);
@@ -123,12 +123,18 @@
     .hero-title .line > span { display: block; }
     .hero-title .line:first-child > span { font-weight: 300; }
     .hero-foot { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); align-items: end; margin-top: clamp(22px, 3vw, 44px); }
-    .hero-sub { grid-column: 1 / span 5; font-size: var(--fs-lead); line-height: 1.35; letter-spacing: -0.01em; max-width: 26ch; }
+    .hero-sub { grid-column: 1 / span 5; font-size: var(--fs-lead); line-height: 1.35; letter-spacing: -0.01em; max-width: 32ch; }
     .hero-meta { grid-column: 7 / span 4; font-size: 0.9375rem; opacity: 0.86; }
     .hero-toggle { position: absolute; z-index: 2; right: var(--gutter); bottom: calc(clamp(22px, 3.4vw, 44px) + env(safe-area-inset-bottom)); font-family: var(--mono); font-size: var(--fs-small); opacity: calc(0.75 - var(--p) * 1.6); padding: 8px 0 0 12px; transition: opacity 0.3s; }
     .hero-toggle:hover { opacity: 1; }
     .js .hero-title .line > span { transform: translateY(108%); animation: rise 1.25s var(--ease) 0.15s forwards; }
     .js .hero-title .line:nth-child(2) > span { animation-delay: 0.27s; }
+    .js .hero-title .line:nth-child(3) > span { animation-delay: 0.39s; }
+    .hero-cta { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 10px; margin-top: clamp(14px, 1.6vw, 24px); }
+    .hero-btn { display: inline-flex; align-items: center; padding: 13px 20px; background: var(--on-night); color: var(--ink); font-weight: 500; font-size: 0.9375rem; transition: background 0.3s ease, color 0.3s ease, transform 0.3s var(--ease); }
+    .hero-btn.ghost { background: rgba(246, 244, 239, 0.14); color: var(--on-night); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+    .hero-btn:hover { background: var(--hot); color: var(--on-night); }
+    .hero-btn:active { transform: scale(0.98); }
     .js .hero-foot, .js .nav, .js .hero-toggle { animation: fade 1.2s ease 0.75s both; }
     .js .nav { animation-delay: 0.45s; }
     @keyframes rise { to { transform: none; } }
@@ -140,6 +146,7 @@
       .hero-media video { object-fit: contain; object-position: 50% 50%; }
       .hero-scrim { display: none; }
       .hero-inner { position: relative; inset: auto; padding-top: 30px; }
+      .hero-title { font-size: 9.5vw; }
       .hero-foot { grid-template-columns: 1fr; row-gap: 14px; }
       .hero-sub, .hero-meta { grid-column: 1; }
       .hero-toggle { top: calc(60px + 56.25vw - 40px); bottom: auto; right: 10px; padding: 6px 10px; background: rgba(11, 11, 10, 0.55); border-radius: 2px; opacity: calc(1 - var(--p) * 1.6); }
@@ -373,7 +380,7 @@
     <a class="nav-brand" href="#hero">Jay Tulloch</a>
     <nav class="nav-links" aria-label="Primary">
       <a href="#work-section">Work</a>
-      <a href="#about">Experience</a>
+      <a href="#about">About</a>
       <a href="#playground">Playground</a>
       <a href="#writing">Writing</a>
       <a href="#podcast">Podcast</a>
@@ -387,7 +394,7 @@
   <div class="menu-top"><a class="nav-brand" href="#hero">Jay Tulloch</a><button class="nav-menu" id="menu-close" type="button" style="display:block">Close</button></div>
   <nav class="menu-links" aria-label="Sections">
     <a href="#work-section" style="--i:0">Work</a>
-    <a href="#about" style="--i:1">Experience</a>
+    <a href="#about" style="--i:1">About</a>
     <a href="#playground" style="--i:2">Playground</a>
     <a href="#writing" style="--i:3">Writing</a>
     <a href="#podcast" style="--i:4">Podcast</a>
@@ -406,12 +413,14 @@
   <div class="hero-scrim"></div>
   <div class="hero-inner wrap">
     <h1 class="hero-title">
-      <span class="line"><span>Design that moves</span></span>
-      <span class="line"><span>the needle.</span></span>
+      <span class="line"><span>I lead design.</span></span>
+      <span class="line"><span>I build products.</span></span>
+      <span class="line"><span>I explore what's next.</span></span>
     </h1>
     <div class="hero-foot">
-      <p class="hero-sub">18+ years shaping products used by tens of millions of people.</p>
+      <p class="hero-sub">18+ years building digital products, scaling teams and shaping the future of fintech and AI.</p>
       <p class="hero-meta">VP of Product Design, Botim</p>
+      <p class="hero-cta"><a class="hero-btn" href="#work-section" data-magnetic>Explore my work</a><a class="hero-btn ghost" href="#playground">Explore my experiments</a></p>
     </div>
   </div>
   <button class="hero-toggle" id="hero-toggle" type="button" aria-label="Pause background video">Pause</button>
@@ -582,9 +591,10 @@
           </div>
         </div>
         <div class="rows" id="writing-rows" aria-live="polite">
-          <div class="row ghost"><i style="width:4em"></i><i></i></div>
-          <div class="row ghost"><i style="width:4em"></i><i style="width:56%"></i></div>
-          <div class="row ghost"><i style="width:4em"></i><i style="width:64%"></i></div>
+          <a class="row" href="/writing/your-design-system-is-now-machine-infrastructure-most-teams-still-document-it-for-humans"><time class="mono">27 Jul 2026</time><span class="row-title">Your Design System Is Now Machine Infrastructure. Most Teams Still Document It for Humans.</span><svg class="ico" aria-hidden="true"><use href="#i-next"/></svg></a>
+          <a class="row" href="/writing/micas-july-deadline-is-a-design-problem-not-a-compliance-one-the-onboarding-flow-just-became-the-battleground"><time class="mono">5 Jun 2026</time><span class="row-title">MiCA's July Deadline Is a Design Problem, Not a Compliance One. The Onboarding Flow Just Became the Battleground.</span><svg class="ico" aria-hidden="true"><use href="#i-next"/></svg></a>
+          <a class="row" href="/writing/figma-make-just-made-the-design-file-disposable-most-teams-are-still-treating-it-like-the-source-of-truth"><time class="mono">1 Jun 2026</time><span class="row-title">Figma Make Just Made the Design File Disposable. Most Teams Are Still Treating It Like the Source of Truth.</span><svg class="ico" aria-hidden="true"><use href="#i-next"/></svg></a>
+          <a class="row" href="/writing/design-engineer-is-either-the-best-job-in-tech-or-a-headcount-trick-the-title-will-not-tell-you-which"><time class="mono">29 May 2026</time><span class="row-title">Design Engineer Is Either the Best Job in Tech or a Headcount Trick. The Title Will Not Tell You Which.</span><svg class="ico" aria-hidden="true"><use href="#i-next"/></svg></a>
         </div>
       </div>
     </div>
@@ -796,14 +806,11 @@
       rows.appendChild(a);
     });
   }
-  function writingFailed() {
-    rows.innerHTML = '<p class="rows-note">Couldn\'t load articles right now. <a class="link" href="./writing">All writing</a></p>';
-  }
   function loadWriting() {
     fetch('/writing/articles.json').then(function (res) { if (!res.ok) throw new Error(res.status); return res.json(); }).then(function (items) {
       if (!items.length) throw new Error('empty');
       renderWriting(items);
-    }).catch(writingFailed);
+    }).catch(function () {});
   }
   loadWriting();
 
