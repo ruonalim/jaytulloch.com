@@ -161,32 +161,19 @@
   <!-- Vercel Web Analytics -->
   <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
   <script defer src="/_vercel/insights/script.js"></script>
+<!-- site:head -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/site.css">
+<!-- /site:head -->
 </head>
 <body>
+<!-- site:nav -->
+<header class="site-nav"><div class="site-wrap"><a class="site-brand" href="/">Jay Tulloch</a><nav aria-label="Primary"><a href="/#work-section">Work</a><a class="wide" href="/#playground">Playground</a><a href="/writing" aria-current="page">Writing</a><a href="/#contact">Contact</a></nav></div></header>
+<!-- /site:nav -->
 
-  <nav>
-    <a href="./" class="nav-logo">Jay Tulloch</a>
-    <ul class="nav-links">
-      <li><a href="./#about">About</a></li>
-      <li><a href="./#work">Work</a></li>
-      <li><a href="./writing.html" class="active">Writing</a></li>
-      <li><a href="./#podcast">Podcast</a></li>
-      <li><a href="./contact.html">Contact</a></li>
-      <li class="nav-cta"><a href="./contact.html">Let's Talk</a></li>
-    </ul>
-    <button class="nav-hamburger" id="nav-hamburger" aria-label="Menu">
-      <span></span><span></span><span></span>
-    </button>
-  </nav>
 
-  <div class="mobile-drawer" id="mobile-drawer">
-    <button class="drawer-close" id="drawer-close">✕</button>
-    <a href="./#about">About</a>
-    <a href="./#work">Work</a>
-    <a href="./writing.html">Writing</a>
-    <a href="./#podcast">Podcast</a>
-    <a href="./contact.html">Let's Talk</a>
-  </div>
 
   <div class="writing-header">
     <div class="writing-header-inner">
@@ -239,28 +226,9 @@
   </div>
 
   <!-- Footer -->
-  <footer>
-    <div class="footer-top">
-      <div class="footer-cta-col">
-        <div class="footer-cta-head">Let's talk.</div>
-        <a href="./contact.html" class="footer-email-link">Get in touch →</a>
-      </div>
-      <div class="footer-right">
-        <p style="font-size: var(--fs-body); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.35); margin-top: 24px;">Dubai, UAE</p>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <span class="footer-copy">© 2026 Jay Tulloch. All rights reserved.</span>
-      <a href="/play" class="footer-copy">Play a game</a>
-    </div>
-  </footer>
 
   <script>
     // Mobile nav
-    document.getElementById('nav-hamburger').addEventListener('click', () =>
-      document.getElementById('mobile-drawer').classList.add('open'));
-    document.getElementById('drawer-close').addEventListener('click', () =>
-      document.getElementById('mobile-drawer').classList.remove('open'));
 
     // ─── RSS Parser ───────────────────────────────────────────────────────────
 
@@ -393,5 +361,8 @@
     loadFeed();
   </script>
 
+<!-- site:foot -->
+<footer class="site-foot flush"><div class="site-wrap"><a class="site-next" href="/#contact"><small>Contact</small><b>Get in touch <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 12.5l9-9M5.5 3.5h7v7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></b></a><div class="site-foot-row"><span>© 2026 Jay Tulloch. All rights reserved.</span><nav aria-label="Footer"><a href="/#work-section">Work</a><a href="/play">Playground</a></nav></div></div></footer>
+<!-- /site:foot -->
 </body>
 </html>
