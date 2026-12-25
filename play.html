@@ -24,7 +24,7 @@
     .pg-intro { max-width: 24em; padding-bottom: 0.6em; }
     .pg-intro p { font-size: var(--fs-lead); line-height: 1.36; letter-spacing: -0.012em; color: rgba(246, 244, 239, 0.8); }
     .pg-link { display: inline-flex; align-items: baseline; gap: 0.5em; margin-top: 18px; font-size: 0.9375rem; padding-bottom: 3px; background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; }
-    .pg-link:hover { color: var(--hot); }
+    .pg-link:hover { color: var(--hot-soft); }
     .pg-link svg { width: 0.72em; height: 0.72em; }
     .pg-list { margin-top: clamp(40px, 5vw, 80px); display: grid; gap: clamp(20px, 2.4vw, 36px); }
     .pg-stage { position: relative; display: block; aspect-ratio: 2.25; overflow: hidden; background: #1b1b19; }
@@ -36,8 +36,8 @@
     .pg-tag::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--hot); }
     .pg-info h2 { font-size: clamp(2.4rem, 6.4vw, 6.25rem); line-height: 0.92; letter-spacing: -0.06em; font-weight: 600; margin: 0.22em 0 0.2em -0.04em; }
     .pg-info p { font-size: var(--fs-lead); line-height: 1.36; letter-spacing: -0.012em; max-width: 22em; }
-    .pg-go { display: inline-flex; align-items: center; gap: 10px; margin-top: clamp(16px, 2vw, 28px); background: var(--hot); color: var(--ink); font-weight: 500; padding: 13px 18px 13px 16px; border-radius: 2px; transition: background-color 0.3s ease; }
-    .pg-stage:hover .pg-go { background: var(--on-night); }
+    .pg-go { display: inline-flex; align-items: center; gap: 10px; margin-top: clamp(16px, 2vw, 28px); background: var(--hot); color: var(--on-night); font-weight: 500; padding: 13px 18px 13px 16px; border-radius: 2px; transition: background-color 0.3s ease, color 0.3s ease; }
+    .pg-stage:hover .pg-go { background: var(--on-night); color: var(--ink); }
     .pg-go svg { width: 11px; height: 11px; }
     .pg-soon { border-top: 2px solid rgba(246, 244, 239, 0.24); padding: 16px 0 0; color: rgba(246, 244, 239, 0.6); font-size: var(--fs-lead); letter-spacing: -0.015em; }
     .pg-soon small { font-family: var(--mono); font-size: var(--fs-small); margin-right: 1.1em; }
