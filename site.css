@@ -4,7 +4,7 @@ html:root, html[data-theme] {
   --night: #0B0B0A; --on-night: #F6F4EF; --hot: #2F4DFF; --hot-soft: #8497FF;
   --sans: "Geist", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
-  --gutter: clamp(20px, 4.4vw, 72px); --gap: clamp(16px, 2vw, 28px); --section: clamp(88px, 12vw, 192px);
+  --gutter: clamp(20px, 4.4vw, 72px); --gap: clamp(16px, 2vw, 28px); --section: clamp(72px, 9.5vw, 148px);
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
   --fs-lead: clamp(1.15rem, 1.55vw, 1.45rem); --fs-small: 0.8rem;
   /* the names the older page styles already use */
