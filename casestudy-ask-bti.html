@@ -228,6 +228,16 @@
   <script defer src="/_vercel/insights/script.js"></script>
 <style id="type-fixes">
 .cs-gate .cs-gate-input{min-width:0}.cs-gate .cs-gate-btn{flex:none}
+
+    /* Case study closing CTA */
+    .cs-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+    .cs-cta a{display:inline-flex;align-items:center;gap:10px;padding:18px 28px;background:var(--ink,#12141A);color:#fff;border-radius:14px;font-weight:600;font-size:1.0625rem;letter-spacing:-.01em;text-decoration:none;transition:transform .35s cubic-bezier(.2,.9,.3,1.2),background .25s}
+    .cs-cta a:hover{background:var(--hot,#2F4DFF)}
+    .cs-cta a:active{transform:scale(.97)}
+    .cs-cta a.alt{background:transparent;color:var(--ink,#12141A);box-shadow:inset 0 0 0 1.5px var(--ink,#12141A)}
+    .cs-cta a.alt:hover{background:var(--ink,#12141A);color:#fff}
+    .cs-section:last-of-type{padding-bottom:calc(140px + env(safe-area-inset-bottom))}
+    @media(max-width:720px){.cs-cta a{width:100%;justify-content:center}.cs-section:last-of-type{padding-bottom:calc(168px + env(safe-area-inset-bottom))}}
 </style>
 <!-- site:head -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -332,8 +342,8 @@
             <div class="outcome-card"><h4>Coverage</h4><p><strong>34 episodes and 1,831 passages</strong> searchable in one question box.</p></div>
             <div class="outcome-card"><h4>Traceable</h4><p><strong>Every answer cites its guests</strong> and links to the moment in the episode where it was said.</p></div>
             <div class="outcome-card"><h4>Built to learn</h4><p>Questions and feedback are logged so the next round of changes comes from what people actually ask.</p></div>
-            <div class="outcome-card"><h4>Try it</h4><p><a href="https://askbti.com" target="_blank" rel="noopener" style="text-decoration:underline;text-underline-offset:4px"><strong>askbti.com</strong></a></p></div>
           </div>
+          <div class="cs-cta"><a href="https://askbti.com" target="_blank" rel="noopener">Try Ask BTI at askbti.com <span aria-hidden="true">↗</span></a></div>
         </div>
       </div>
     </div>

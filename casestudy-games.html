@@ -228,6 +228,16 @@
   <script defer src="/_vercel/insights/script.js"></script>
 <style id="type-fixes">
 .cs-gate .cs-gate-input{min-width:0}.cs-gate .cs-gate-btn{flex:none}
+
+    /* Case study closing CTA */
+    .cs-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+    .cs-cta a{display:inline-flex;align-items:center;gap:10px;padding:18px 28px;background:var(--ink,#12141A);color:#fff;border-radius:14px;font-weight:600;font-size:1.0625rem;letter-spacing:-.01em;text-decoration:none;transition:transform .35s cubic-bezier(.2,.9,.3,1.2),background .25s}
+    .cs-cta a:hover{background:var(--hot,#2F4DFF)}
+    .cs-cta a:active{transform:scale(.97)}
+    .cs-cta a.alt{background:transparent;color:var(--ink,#12141A);box-shadow:inset 0 0 0 1.5px var(--ink,#12141A)}
+    .cs-cta a.alt:hover{background:var(--ink,#12141A);color:#fff}
+    .cs-section:last-of-type{padding-bottom:calc(140px + env(safe-area-inset-bottom))}
+    @media(max-width:720px){.cs-cta a{width:100%;justify-content:center}.cs-section:last-of-type{padding-bottom:calc(168px + env(safe-area-inset-bottom))}}
 </style>
 <!-- site:head -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -329,11 +339,8 @@
           <p>I shipped two free browser games, both playable on desktop and mobile.</p>
           <p>The most valuable lesson for my work as a design leader was how much closer AI brought design decisions to their consequences. I could form an opinion, implement a change and experience the tradeoffs directly.</p>
           <p>That has influenced how I think about prototyping, the technical confidence of designers and the standard of execution I expect from a working product.</p>
-          <div class="outcomes-grid">
-            <div class="outcome-card"><h4>Play Out of Scope</h4><p><a href="/out-of-scope" style="text-decoration:underline;text-underline-offset:4px"><strong>jaytulloch.com/out-of-scope</strong></a></p></div>
-            <div class="outcome-card"><h4>Play Midnight</h4><p><a href="/midnight" style="text-decoration:underline;text-underline-offset:4px"><strong>jaytulloch.com/midnight</strong></a></p></div>
-            <div class="outcome-card"><h4>Also built with AI</h4><p><a href="/casestudy-ask-bti" style="text-decoration:underline;text-underline-offset:4px"><strong>Ask BTI</strong></a>, an advisor that answers from 34 podcast conversations.</p></div>
-          </div>
+          <div class="cs-cta"><a href="/out-of-scope">Play Out of Scope <span aria-hidden="true">↗</span></a><a class="alt" href="/midnight">Play Midnight <span aria-hidden="true">↗</span></a></div>
+          <p style="margin-top:28px">I also explored this approach with <a href="/casestudy-ask-bti" style="text-decoration:underline;text-underline-offset:4px"><strong>Ask BTI</strong></a>.</p>
         </div>
       </div>
     </div>
