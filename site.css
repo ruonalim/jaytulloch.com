@@ -257,3 +257,10 @@ article hr { border: 0; margin: 2.4em 0 0; }
   html .nf h1 { font-size: clamp(6rem, 12vw, 10rem); line-height: 0.9; letter-spacing: -0.05em; font-weight: 500; margin-left: 0; }
   html .nf p { margin-top: 24px; }
 }
+
+/* ── Monochrome controls ── */
+html:root, html[data-theme] { --hot: #151513; --hot-soft: rgba(246, 244, 239, 0.66); }
+.cs-gate-btn { background: var(--on-night); color: var(--ink); } .cs-gate-btn:hover { background: #fff; color: var(--ink); }
+.article-card:hover .card-title, .featured-card:hover .featured-title, .article-back:hover, article a:hover { color: var(--muted); }
+.site-nav nav .nav-out { display: inline-flex; align-items: baseline; gap: 0.35em; } .site-nav nav .nav-out svg { width: 0.6em; height: 0.6em; }
+@media (max-width: 760px) { .site-nav nav { gap: 16px; font-size: 0.875rem; } }

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#F6F4EF" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png"/>
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png"/>
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/site.css">
+  <title>About · Jay Tulloch</title>
+  <meta name="description" content="Jay Tulloch is VP of Product Design at Botim, with 18 years across banking, fintech and consumer technology. Career, education, AI work and what colleagues say.">
+  <link rel="canonical" href="https://www.jaytulloch.com/about">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    .ab-hero { padding-top: clamp(112px, 15vw, 160px); }
+    .ab-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); }
+    .ab-hero h1 { grid-column: 1 / -1; font-size: clamp(3rem, 14vw, 4rem); font-weight: 500; letter-spacing: -0.045em; line-height: 1.02; margin-bottom: clamp(32px, 5vw, 64px); }
+    .ab-portrait { grid-column: 1 / -1; position: relative; aspect-ratio: 1 / 1; background: var(--paper-2); overflow: hidden; margin-bottom: 24px; }
+    .ab-portrait img { position: absolute; left: 50%; bottom: 0; height: 96%; width: auto; max-width: none; transform: translateX(-50%); }
+    .ab-intro { grid-column: 1 / -1; }
+    .ab-intro p { font-size: 1.375rem; line-height: 1.32; letter-spacing: -0.02em; text-wrap: pretty; }
+    .ab-intro p + p { margin-top: 1em; color: var(--ink-2); }
+    .ab-sec { padding-top: var(--section); }
+    .ab-sec h2 { grid-column: 1 / -1; font-size: clamp(2.25rem, 9vw, 2.75rem); font-weight: 500; letter-spacing: -0.04em; line-height: 1.04; margin-bottom: 24px; }
+    .ab-body { grid-column: 1 / -1; }
+    .ab-list { list-style: none; }
+    .ab-list li { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 2px; padding: 16px 0; border-bottom: 1px solid rgba(21, 21, 19, 0.14); }
+    .ab-list li:first-child { border-top: 1px solid rgba(21, 21, 19, 0.14); }
+    .ab-list time, .ab-list small { font-family: var(--mono); font-size: 0.8125rem; color: var(--muted); }
+    .ab-list b { font-weight: 500; font-size: 1.125rem; letter-spacing: -0.01em; }
+    .ab-list span { color: var(--ink-2); }
+    .ab-note { margin-top: 24px; color: var(--muted); font-size: 0.875rem; max-width: 52ch; }
+    .ab-how { list-style: none; display: grid; gap: 28px; }
+    .ab-how h3 { font-size: 1.125rem; font-weight: 500; letter-spacing: -0.01em; }
+    .ab-how p { margin-top: 6px; color: var(--ink-2); max-width: 56ch; text-wrap: pretty; }
+    .ab-lede { font-size: 1.375rem; line-height: 1.32; letter-spacing: -0.02em; margin-bottom: 40px; max-width: 26em; text-wrap: pretty; }
+    .ab-quote blockquote { font-size: 1.375rem; line-height: 1.32; letter-spacing: -0.02em; text-wrap: pretty; max-width: 30em; }
+    .ab-quotes { display: grid; grid-template-columns: 1fr; gap: 40px; margin-top: 48px; }
+    .ab-quotes blockquote { font-size: 1rem; line-height: 1.55; }
+    .ab-who { display: flex; align-items: center; gap: 12px; margin-top: 20px; }
+    .ab-who img { width: 40px; height: 40px; object-fit: cover; filter: grayscale(1); }
+    .ab-who b { display: block; font-weight: 500; font-size: 0.9375rem; line-height: 1.3; } .ab-who span { display: block; color: var(--muted); font-size: 0.875rem; line-height: 1.3; }
+    .ab-page .site-foot { margin-top: var(--section); }
+    @media (min-width: 821px) {
+      .ab-hero { padding-top: 160px; }
+      .ab-hero h1 { font-size: var(--t-hero); margin-bottom: 64px; }
+      .ab-hero .ab-grid { align-items: end; }
+      .ab-portrait { grid-column: 1 / span 4; aspect-ratio: 4 / 5; margin-bottom: 0; }
+      .ab-intro { grid-column: 6 / -1; }
+      .ab-intro p, .ab-lede, .ab-quote blockquote { font-size: var(--t-intro); }
+      .ab-sec h2 { grid-column: 1 / span 4; font-size: var(--t-display); margin-bottom: 0; }
+      .ab-body { grid-column: 6 / -1; }
+      .ab-list li { grid-template-columns: repeat(7, minmax(0, 1fr)); column-gap: 24px; align-items: baseline; }
+      .ab-list time, .ab-list small { grid-column: 1 / span 2; } .ab-list b { grid-column: 3 / span 2; } .ab-list span { grid-column: 5 / -1; }
+      .ab-list.two b { grid-column: 3 / -1; font-weight: 400; }
+      .ab-how { gap: 32px; }
+      .ab-quotes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 64px; }
+      .ab-quotes > div { display: flex; flex-direction: column; } .ab-quotes .ab-who { margin-top: auto; padding-top: 24px; }
+    }
+  </style>
+</head>
+<body class="ab-page">
+<header class="site-nav"><div class="site-wrap"><a class="site-brand" href="/">Jay Tulloch</a><nav aria-label="Primary"><a href="/#work-section">Work</a><a class="wide" href="/about" aria-current="page">About</a><a class="wide" href="/play">Playground</a><a href="/writing">Writing</a><a class="nav-out" href="/#contact">Contact <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 12.5l9-9M5.5 3.5h7v7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></nav></div></header>
+<main>
+  <section class="ab-hero site-wrap">
+    <div class="ab-grid">
+      <h1>About.</h1>
+      <div class="ab-portrait"><img src="/media/jay-cutout-v2.webp" width="744" height="1062" alt="Jay Tulloch"></div>
+      <div class="ab-intro">
+        <p>I'm Jay, a product design leader with 18 years of experience across banking, fintech and consumer technology. Currently leading design at Botim. Previously at Kraken, Careem and Metro Bank.</p>
+        <p>From front-end engineer to design director and co-founder. I've written production code, presented to exec boards and pushed pixels at 2am. So I can walk into any room and add value immediately.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="ab-sec site-wrap" aria-labelledby="ab-career">
+    <div class="ab-grid">
+      <h2 id="ab-career">Career.</h2>
+      <div class="ab-body">
+        <ol class="ab-list">
+          <li><time>Now</time><b>Botim</b><span>VP of Product Design</span></li>
+          <li><time>2025 – 2026</time><b>Kraken</b><span>Sr. Staff Product Designer</span></li>
+          <li><time>2024 – 2025</time><b>Careem</b><span>Head of Product Design, Pay &amp; Platform</span></li>
+          <li><time>2020 – 2023</time><b>Almosafer</b><span>Director of UX &amp; Product Design</span></li>
+          <li><time>2017 – 2020</time><b>Metro Bank</b><span>Head of Product Design</span></li>
+        </ol>
+        <p class="ab-note">Also designed for Uber, Momondo and Sopra Steria.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="ab-sec site-wrap" aria-labelledby="ab-how">
+    <div class="ab-grid">
+      <h2 id="ab-how">How I work.</h2>
+      <div class="ab-body">
+        <p class="ab-lede">AI runs through my whole workflow. The taste is mine. The throughput is multiplied.</p>
+        <ol class="ab-how">
+          <li><h3>Track record, not theory</h3><p>I've led design at 50M-user super apps, UK retail banks, and neobanks. I know what excellent looks like, and I move fast to close the gap.</p></li>
+          <li><h3>Commercial accountability</h3><p>I tie design decisions to a business rationale. I track metrics, own outcomes, and report in language the board understands.</p></li>
+          <li><h3>Cross-functional leadership</h3><p>I've managed teams of 25, run design sprints, set hiring bars, and partnered with C-suite stakeholders. I operate across the org, not just inside the design team.</p></li>
+          <li><h3>Regulated product experience</h3><p>FinTech, banking, travel. I've shipped in high-compliance, high-stakes environments where trust and clarity aren't optional.</p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="ab-sec site-wrap" aria-labelledby="ab-edu">
+    <div class="ab-grid">
+      <h2 id="ab-edu">Education.</h2>
+      <div class="ab-body">
+        <ol class="ab-list two">
+          <li><small>MBA</small><b>Digital Banking, Cranfield</b></li>
+          <li><small>BSc</small><b>Product Design, Brunel</b></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="ab-sec site-wrap" aria-labelledby="ab-ai">
+    <div class="ab-grid">
+      <h2 id="ab-ai">Building with AI since 2018.</h2>
+      <div class="ab-body">
+        <ol class="ab-list two">
+          <li><time>2018</time><b>UK's first AI in retail banking</b></li>
+          <li><time>2023</time><b>LLM-powered travel search</b></li>
+          <li><time>2024</time><b>AI dineout discovery at Careem</b></li>
+          <li><time>2025</time><b>LLM design ops</b></li>
+          <li><time>2025</time><b>AI quick commerce search</b></li>
+          <li><time>2025</time><b>AI-driven product design workflows</b></li>
+          <li><time>2025</time><b>AI design system automation</b></li>
+        </ol>
+        <p class="ab-note">Seven production AI case studies across fintech, travel, and super apps.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="ab-sec site-wrap" aria-labelledby="ab-said">
+    <div class="ab-grid">
+      <h2 id="ab-said">In their words.</h2>
+      <div class="ab-body">
+        <div class="ab-quote">
+          <blockquote>Few leaders inspire enough confidence to follow them from one company to another. Jay is incredible at making sense of business chaos for his design team.</blockquote>
+          <div class="ab-who"><img src="/media/testimonials/Hakeeb.jpeg" alt="" loading="lazy" width="40" height="40"><div><b>Hakeeb Bashorun</b><span>Lead Product Designer · Careem &amp; Almosafer</span></div></div>
+        </div>
+        <div class="ab-quotes">
+          <div><blockquote>What sets Jay apart is his rare combination of creative vision and practical execution.</blockquote>
+            <div class="ab-who"><img src="/media/testimonials/Sam.jpeg" alt="" loading="lazy" width="40" height="40"><div><b>Sam Rapp</b><span>Sr. Director of Product Design · Careem</span></div></div></div>
+          <div><blockquote>He is a role model for any design team, not only for his professional impact but for the way he leads with empathy and purpose.</blockquote>
+            <div class="ab-who"><img src="/media/testimonials/Samantha.jpeg" alt="" loading="lazy" width="40" height="40"><div><b>Samantha Hamadeh</b><span>Product Marketing Manager · Careem</span></div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site-foot"><div class="site-wrap"><a class="site-next" href="/#contact"><b>Let's talk. <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 12.5l9-9M5.5 3.5h7v7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></b><small>Contact</small></a><div class="site-foot-row"><span>© 2026 Jay Tulloch. All rights reserved.</span><nav aria-label="Footer"><a href="/#work-section">Work</a><a href="/play">Playground</a></nav></div></div></footer>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>

@@ -362,10 +362,66 @@
       .tab { flex: none; scroll-snap-align: start; font-size: 1.0625rem; white-space: nowrap; }
     }
 
+    /* ── Curated homepage: new components (all sizes) ── */
+    :root { --hot: #151513; --hot-soft: rgba(246, 244, 239, 0.66); }
+    main a.link:hover, main button.link:hover { color: var(--muted); }
+    .row:hover .row-title { color: var(--ink); }
+    .ico.down { transform: rotate(90deg); } .ico.up { transform: rotate(-90deg); }
+    .nav-links a { display: inline-flex; align-items: baseline; gap: 0.35em; } .nav-links .ico { width: 0.6em; height: 0.6em; }
+    .hero-btn { gap: 10px; } .hero-btn .ico { width: 0.7em; height: 0.7em; }
+    .hero-btn:hover { background: #fff; color: var(--ink); }
+    .hero-sub { opacity: 0.9; }
+    .figures dd { color: var(--ink-2); } .figures dd span { display: block; color: var(--muted); font-size: 0.8125rem; margin-top: 2px; }
+    .frame video, .frame img { inset: 0; height: 100%; transform: none; }
+    .project { background: none; padding: 0; }
+    .project .frame { background: var(--paper-2); }
+    .p-line { color: var(--muted); margin-top: 4px; }
+    .p-result { display: block; margin-top: 16px; color: var(--ink); }
+    .p-arrow { display: inline-flex; margin-top: 16px; transition: transform 0.5s var(--ease); } .p-arrow .ico { width: 0.9em; height: 0.9em; }
+    .project:hover .p-arrow, .project:focus-visible .p-arrow { transform: translateX(6px); }
+    .about-text .link { margin-top: 24px; }
+    .play-intro { color: rgba(246, 244, 239, 0.8); font-size: var(--fs-lead); line-height: 1.4; max-width: none; padding: 0; }
+    .stage:hover .stage-go { background: #fff; color: var(--ink); }
+    button.tab:hover, .tab[aria-pressed="true"] { border-color: var(--on-night); }
+    .writing-head { grid-column: 1 / -1; } .rows-wrap { grid-column: 1 / -1; }
+    .row .ico { opacity: 1; transform: none; color: var(--muted); transition: transform 0.5s var(--ease), color 0.3s ease; }
+    .row:hover { padding-left: 0; } .row:hover .ico { transform: translate(3px, -3px); color: var(--ink); }
+    .rows-all { margin-top: 24px; font-size: 0.9375rem; }
+    .pod-text { grid-column: 1 / -1; }
+    .pod-desc { margin-top: 0; color: var(--ink-2); font-size: var(--fs-lead); line-height: 1.4; max-width: 30ch; }
+    .pod-links, .contact-links { display: flex; flex-wrap: wrap; gap: 12px 32px; margin-top: 24px; }
+    .pod-text .link { display: inline-flex; width: auto; margin-top: 0; font-size: 0.9375rem; }
+    .contact { padding-top: var(--section); }
+    .contact-title { display: block; }
+    .contact-links { grid-column: 1 / -1; font-size: 1.0625rem; }
+    .footer-row { align-items: baseline; }
+    @media (max-width: 820px) {
+      .hero-title { font-size: 9.5vw; }
+      .figures { row-gap: 32px; } .figures dt { font-size: clamp(2.25rem, 10.5vw, 2.75rem); }
+      .intro { padding-top: 48px; }
+      .project { padding: 0; } .project > :not(.frame) { padding-inline: 0; }
+      .project + .project { margin-top: 48px; }
+      .project .frame { aspect-ratio: 16 / 11; margin-bottom: 16px; }
+      .p-title { font-size: 1.75rem; }
+      .p-arrow { display: none; }
+      .portrait { aspect-ratio: 1 / 1; margin-bottom: 24px; }
+      .about-bio { font-size: 1.375rem; line-height: 1.3; }
+      .play-intro { margin-top: 12px; }
+      .rows { margin-top: 24px; }
+      .pod-text { margin-top: 0; }
+      .contact-title { font-size: clamp(3rem, 14vw, 4rem); line-height: 1; letter-spacing: -0.045em; font-weight: 500; margin-left: 0; }
+      .footer-row { flex-direction: row; margin-top: 64px; }
+      .contact-links a, .pod-links a, .rows-all, .about-text .link { padding-block: 6px; }
+      .hero-title { margin-left: 0; }
+      .nav-brand { padding-block: 10px; } .footer-row .link { padding-block: 10px; } .hero-toggle { padding: 12px 10px; }
+    }
+
+    @media (min-width: 560px) and (max-width: 820px) { .portrait { aspect-ratio: 16 / 10; } .about-bio { max-width: 28em; } }
+
     /* ── Desktop system: 12 columns, 1280 max, 24px gutters, 8px spacing ── */
     @media (min-width: 821px) {
       :root { --gutter: clamp(48px, 5vw, 80px); --gap: 24px; --section: clamp(80px, 8vw, 120px);
-        --fs-hero: clamp(3.5rem, 4.6vw, 4.5rem); --fs-display: clamp(2.5rem, 3.2vw, 3rem); --fs-title: clamp(1.75rem, 2.3vw, 2.25rem); --fs-stat: clamp(2.5rem, 3.2vw, 3rem);
+        --fs-hero: clamp(4rem, 5.6vw, 5.5rem); --fs-display: clamp(2.5rem, 3.6vw, 3.5rem); --fs-title: clamp(1.75rem, 2.3vw, 2.25rem);
         --fs-statement: clamp(1.5rem, 1.9vw, 1.75rem); --fs-lead: 1.125rem; --fs-body: 1.0625rem; --fs-small: 0.8125rem; }
       .wrap { max-width: calc(1280px + 2 * var(--gutter)); }
       .nav-links { font-size: 0.875rem; gap: 32px; } .nav-brand { font-size: 0.9375rem; } .nav-row { height: 64px; }
@@ -373,85 +429,54 @@
 
       .hero-scrim { background: linear-gradient(90deg, rgba(11,11,10,0.7) 0%, rgba(11,11,10,0.36) 48%, rgba(11,11,10,0.16) 100%), linear-gradient(0deg, rgba(11,11,10,0.84) 0%, rgba(11,11,10,0.18) 50%, rgba(11,11,10,0.5) 100%); }
       .hero-inner { padding-bottom: 64px; }
-      .hero-role { margin-bottom: 24px; }
       .hero-title { line-height: 1.02; letter-spacing: -0.04em; font-weight: 500; margin-left: -0.03em; }
       .hero-foot { margin-top: 32px; row-gap: 32px; }
-      .hero-sub { grid-column: 1 / span 5; font-size: 1.125rem; line-height: 1.45; letter-spacing: -0.005em; max-width: 36ch; }
-      .hero-cta { grid-column: 1 / -1; margin-top: 0; gap: 8px; }
+      .hero-sub { grid-column: 1 / span 6; font-size: 1.125rem; line-height: 1.45; letter-spacing: -0.005em; max-width: none; }
+      .hero-cta { grid-column: 1 / -1; margin-top: 0; }
       .hero-btn { padding: 12px 20px; font-size: 0.875rem; }
       .hero-toggle { bottom: 64px; right: max(var(--gutter), calc((100vw - 1280px) / 2)); }
 
-      .intro { padding-top: 96px; } .intro + .section { padding-top: var(--section); }
-      .statement { grid-column: 6 / -1; max-width: none; line-height: 1.28; letter-spacing: -0.022em; }
-      .teams { grid-column: 1 / span 3; grid-row: 1; align-self: start; margin-top: 8px; font-size: 0.9375rem; line-height: 1.55; letter-spacing: 0; }
-      .teams span { display: block; margin-bottom: 8px; font-size: 0.8125rem; }
-      .figures { grid-column: 6 / -1; margin-top: 56px; }
-      .figures dt { font-size: var(--fs-stat); letter-spacing: -0.04em; } .figures dd { font-size: 0.875rem; margin-top: 8px; }
+      .intro { padding-top: 80px; } .intro + .section { padding-top: var(--section); }
+      .figures { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 24px; margin-top: 0; }
+      .figures dt { font-size: var(--fs-display); letter-spacing: -0.04em; } .figures dd { font-size: 0.9375rem; margin-top: 8px; max-width: none; }
 
-      .work-title { margin-bottom: 40px; }
-      .project { margin-inline: -24px; padding: 24px; grid-template-rows: 1fr auto; align-items: end; }
-      .p-b, .p-c { padding-bottom: 24px; }
-      .project + .project { margin-top: 24px; }
-      .project .frame { grid-column: 6 / -1; grid-row: 1 / span 2; aspect-ratio: 16 / 10; margin: 0; }
-      .p-a .p-head { grid-column: 1 / span 4; grid-row: 1; align-self: end; }
-      .p-a .p-body { grid-column: 1 / span 4; grid-row: 2; margin-top: 24px; }
-      .p-b .p-text, .p-c .p-text { grid-column: 1 / span 4; grid-row: 1 / span 2; align-self: end; padding-bottom: 0; }
+      .work-title { margin-bottom: 48px; }
+      .project { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: end; margin-inline: 0; }
+      .project + .project { margin-top: 64px; }
+      .project .frame { grid-column: 6 / -1; grid-row: 1; aspect-ratio: 16 / 10; margin: 0; }
+      .project .p-text { grid-column: 1 / span 4; grid-row: 1; align-self: end; padding: 0; }
       .p-title { font-size: var(--fs-title); letter-spacing: -0.035em; font-weight: 500; line-height: 1.1; }
-      .p-meta { font-size: 0.8125rem; margin-top: 12px; } .p-text .p-meta { margin-bottom: 24px; }
-      .p-desc { font-size: 1rem; line-height: 1.55; max-width: 38ch; }
-      .p-result { margin-top: 24px; gap: 12px; } .p-result b { font-size: 2.25rem; letter-spacing: -0.04em; } .p-result span { font-size: 0.875rem; }
-      .p-cta { margin-top: 24px; font-size: 0.875rem; }
+      .p-line, .p-result { font-size: 1.0625rem; line-height: 1.5; }
+      .p-arrow { margin-top: 24px; }
 
       .about { align-items: end; }
       .portrait { grid-column: 1 / span 4; } .about-text { grid-column: 6 / -1; }
-      .about-role { margin-top: 12px; }
-      .about-bio { margin-top: 32px; font-size: var(--fs-statement); line-height: 1.3; letter-spacing: -0.02em; max-width: 30em; }
-      .facts { margin-top: 48px; } .facts dt, .pod-stats dt { font-size: 1.75rem; letter-spacing: -0.035em; } .facts dd, .pod-stats dd { font-size: 0.875rem; }
-      .about-ai { margin-top: 32px; font-size: 1rem; }
-      .sub { margin-top: var(--section); }
-
-      .ledger-title { grid-column: 1 / span 4; font-size: var(--fs-display); font-weight: 500; letter-spacing: -0.04em; line-height: 1.04; }
-      .ledger, .ledger-foot { grid-column: 6 / -1; }
-      .ledger { --line: var(--rule); }
-      .ledger li { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); column-gap: 24px; padding: 12px 0; font-size: 1.125rem; letter-spacing: -0.01em; }
-      .ledger li:first-child { border-top: 1px solid var(--line); }
-      .ledger time { grid-column: 1; grid-row: 1; } .ledger li span { grid-column: 2 / -1; grid-row: 1; }
-      .ledger-foot { margin-top: 24px; font-size: 0.875rem; }
-
-      .quotes-title { grid-column: 1 / span 4; margin-bottom: 0; }
-      .quote-lead, .quotes { grid-column: 6 / -1; }
-      .quote-lead blockquote { font-size: var(--fs-statement); line-height: 1.3; letter-spacing: -0.02em; max-width: 30em; }
-      .quotes { margin-top: 64px; column-gap: 24px; }
-      .quote { display: flex; flex-direction: column; } .quote blockquote { font-size: 1rem; line-height: 1.55; }
-      .quote .who { margin-top: auto; padding-top: 24px; }
+      .about-bio { margin-top: 0; font-size: var(--fs-statement); line-height: 1.32; letter-spacing: -0.02em; max-width: 26em; }
+      .about-text .link { margin-top: 32px; font-size: 0.9375rem; }
 
       .play { margin-top: var(--section); padding-top: var(--section); padding-bottom: var(--section); }
       .play-top { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); align-items: end; }
       .play-title { grid-column: 1 / span 5; font-size: var(--fs-display); line-height: 1.04; letter-spacing: -0.04em; font-weight: 500; margin-left: 0; }
-      .play-intro { grid-column: 6 / span 5; padding-bottom: 0; max-width: none; }
-      .play-intro .link { margin-top: 16px; font-size: 0.875rem; }
+      .play-intro { grid-column: 6 / -1; padding-bottom: 0.35em; }
       .stage { margin-top: 48px; }
       .stage-info { left: 40px; bottom: 40px; width: min(26em, 56%); }
       .stage-title { font-size: 2.5rem; letter-spacing: -0.04em; font-weight: 500; line-height: 1.04; margin: 0 0 12px; }
       .stage-go { margin-top: 24px; border-radius: 0; padding: 12px 20px; font-size: 0.875rem; }
       .tabs { margin-top: 16px; } .tab { font-size: 1rem; }
 
-      .writing-head { grid-column: 1 / span 4; } .writing-links { margin-top: 24px; font-size: 0.875rem; }
-      .rows { grid-column: 6 / -1; align-self: start; }
+      .writing-head { grid-column: 1 / span 4; }
+      .rows-wrap { grid-column: 6 / -1; }
       .row { grid-template-columns: repeat(7, minmax(0, 1fr)); column-gap: 24px; padding: 20px 0; }
       .row time { grid-column: 1 / span 2; } .row-title { grid-column: 3 / span 4; text-wrap: pretty; font-size: 1.125rem; font-weight: 500; letter-spacing: -0.015em; line-height: 1.35; } .row .ico { grid-column: 7; justify-self: end; }
-      .ledger time { grid-column: 1 / span 2; } .ledger li span { grid-column: 3 / -1; }
+      .rows-all { margin-top: 32px; }
 
-      .pod-title { margin-bottom: 40px; }
-      .pod-text { grid-column: 1 / span 4; grid-row: 2; align-self: start; } .pod-media { grid-column: 6 / -1; grid-row: 2; }
-      .pod-desc { margin-top: 0; font-size: 1rem; } .pod-stats { margin-top: 32px; }
-      .pod-text .link { margin-top: 24px; font-size: 0.875rem; } .pod-askbox .link { margin-top: 16px; } .pod-askbox p { font-size: 1rem; }
+      .pod-title { grid-column: 1 / span 5; margin-bottom: 0; }
+      .pod-text { grid-column: 6 / -1; align-self: end; }
+      .pod-desc { font-size: var(--fs-statement); line-height: 1.32; letter-spacing: -0.02em; color: var(--ink); max-width: 22em; }
+      .pod-links { margin-top: 32px; }
 
-      .contact-title { font-size: var(--fs-hero); line-height: 1.02; letter-spacing: -0.04em; font-weight: 500; margin-left: 0; }
-      .contact-left { grid-column: 1 / span 4; margin-top: 64px; } .contact-list { grid-column: 6 / -1; margin-top: 64px; }
-      .contact-left p { font-size: 1.125rem; line-height: 1.5; } .copy { margin-top: 24px; font-size: 1rem; }
-      .contact-list a { grid-template-columns: repeat(7, minmax(0, 1fr)); column-gap: 24px; padding: 16px 0; }
-      .contact-list a > :nth-child(1) { grid-column: 1 / span 2; } .contact-list a > :nth-child(2) { grid-column: 3 / span 4; } .contact-list a > :nth-child(3) { grid-column: 7; justify-self: end; }
+      .contact-title { grid-column: 1 / span 5; font-size: var(--fs-hero); line-height: 1.02; letter-spacing: -0.04em; font-weight: 500; margin-left: 0; }
+      .contact-links { grid-column: 6 / -1; align-self: end; margin-top: 0; padding-bottom: 0.6em; }
       .footer-row { margin-top: 96px; font-size: 0.8125rem; }
     }
   </style>
@@ -468,11 +493,10 @@
     <a class="nav-brand" href="#hero">Jay Tulloch</a>
     <nav class="nav-links" aria-label="Primary">
       <a href="#work-section">Work</a>
-      <a href="#about">About</a>
+      <a href="/about">About</a>
       <a href="#playground">Playground</a>
       <a href="#writing">Writing</a>
-      <a href="#podcast">Podcast</a>
-      <a href="#contact">Contact</a>
+      <a href="#contact">Contact <svg class="ico" aria-hidden="true"><use href="#i-out"/></svg></a>
     </nav>
     <button class="nav-menu" id="menu-open" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
   </div>
@@ -482,11 +506,10 @@
   <div class="menu-top"><a class="nav-brand" href="#hero">Jay Tulloch</a><button class="nav-menu" id="menu-close" type="button" style="display:block">Close</button></div>
   <nav class="menu-links" aria-label="Sections">
     <a href="#work-section" style="--i:0">Work</a>
-    <a href="#about" style="--i:1">About</a>
+    <a href="/about" style="--i:1">About</a>
     <a href="#playground" style="--i:2">Playground</a>
     <a href="#writing" style="--i:3">Writing</a>
-    <a href="#podcast" style="--i:4">Podcast</a>
-    <a href="#contact" style="--i:5">Contact</a>
+    <a href="#contact" style="--i:4">Contact</a>
   </nav>
   <span></span>
 </div>
@@ -500,15 +523,14 @@
   </div>
   <div class="hero-scrim"></div>
   <div class="hero-inner wrap">
-    <p class="hero-role">VP of Product Design, Botim</p>
     <h1 class="hero-title">
       <span class="line"><span>I lead design.</span></span>
       <span class="line"><span>I build products.</span></span>
       <span class="line"><span>I explore what's next.</span></span>
     </h1>
     <div class="hero-foot">
-      <p class="hero-sub">18+ years building digital products, scaling teams and shaping the future of fintech and AI.</p>
-      <p class="hero-cta"><a class="hero-btn" href="#work-section" data-magnetic>Explore my work</a><a class="hero-btn ghost" href="#playground">Explore my experiments</a></p>
+      <p class="hero-sub">VP of Product Design at Botim. Based in Dubai.</p>
+      <p class="hero-cta"><a class="hero-btn" href="#work-section">Explore my work <svg class="ico down" aria-hidden="true"><use href="#i-next"/></svg></a></p>
     </div>
   </div>
   <button class="hero-toggle" id="hero-toggle" type="button" aria-label="Pause background video">Pause</button>
@@ -517,18 +539,14 @@
 <main id="main">
 
   <!-- 01 Introduction -->
-  <section class="section intro" id="thesis" aria-label="Introduction">
+  <section class="section intro" id="thesis" aria-label="In numbers">
     <div class="wrap">
-      <div class="grid">
-        <p class="statement" data-words>I've spent 18 years designing products, building teams and helping businesses grow. <em>Today, I lead product design at Botim.</em></p>
-        <dl class="figures" id="metrics">
-          <div data-reveal style="--i:0"><dt data-count>80M+</dt><dd>people reached</dd></div>
-          <div data-reveal style="--i:1"><dt data-count>$7M</dt><dd>transaction volume</dd></div>
-          <div data-reveal style="--i:2"><dt data-count>150%</dt><dd>subscription growth</dd></div>
-          <div data-reveal style="--i:3"><dt data-count>25+</dt><dd>people led</dd></div>
-        </dl>
-        <p class="teams" id="brands" data-reveal><span>Teams I've designed for:</span> Careem, Uber, Kraken, Metro Bank, Almosafer, Momondo, Sopra Steria.</p>
-      </div>
+      <dl class="figures" id="metrics">
+        <div data-reveal style="--i:0"><dt data-count>80M+</dt><dd>People reached</dd></div>
+        <div data-reveal style="--i:1"><dt data-count>$7M</dt><dd>Transaction volume <span>Kraken neobank, first eight weeks</span></dd></div>
+        <div data-reveal style="--i:2"><dt data-count>150%</dt><dd>Subscription growth <span>Careem Plus, first quarter</span></dd></div>
+        <div data-reveal style="--i:3"><dt data-count>25+</dt><dd>People led</dd></div>
+      </dl>
     </div>
   </section>
 
@@ -537,106 +555,52 @@
     <div class="wrap">
       <h2 class="display work-title" id="work-h" data-reveal>Selected <span class="soft">work.</span></h2>
 
-      <a class="project p-a" id="work" href="./casestudy-neobank.html">
-        <div class="frame" data-reveal="clip" data-parallax>
+      <a class="project" id="work" href="./casestudy-neobank.html">
+        <div class="frame" data-reveal="clip">
           <img src="./media/previews/kraken-wide-1200.jpg" srcset="./media/previews/kraken-wide-1200.jpg 1200w, ./media/previews/kraken-wide-2400.jpg 2400w" sizes="(max-width: 820px) 100vw, 92vw" width="2400" height="1560" alt="Krak neobank app: accounts, vault and card screens" loading="lazy">
         </div>
-        <div class="p-head" data-reveal>
-          <h3 class="p-title">From P2P to Neobank</h3>
-          <p class="p-meta">Kraken · Sr. Staff Product Designer · 0→1 across 5 markets · 2025</p>
-        </div>
-        <div class="p-body" data-reveal style="--i:1">
-          <p class="p-desc">A top 10 global crypto exchange wanted to move beyond trading and build a bank for a new generation of wealth builders. Blank canvas to global launch.</p>
-          <p class="p-result"><b>30K+</b><span>card orders at launch</span></p>
-          <span class="link p-cta">Read the case study <svg class="ico"><use href="#i-next"/></svg></span>
+        <div class="p-text" data-reveal>
+          <h3 class="p-title">Kraken</h3>
+          <p class="p-line">Building a global neobank</p>
+          <p class="p-result">30K+ card orders at launch</p>
+          <span class="p-arrow"><svg class="ico" aria-hidden="true"><use href="#i-next"/></svg></span>
         </div>
       </a>
-
-      <a class="project p-b" href="./casestudy-careem-plus.html">
-        <div class="p-text" data-reveal>
-          <h3 class="p-title">Careem Plus: Subscription Growth</h3>
-          <p class="p-meta">Careem (Uber) · Head of Design, Platform · Super app · 2024</p>
-          <p class="p-desc">Subscriptions were in freefall. Churn was climbing. Most customers didn't even know Careem Plus existed. Not a rebrand. A complete behavioural shift.</p>
-          <p class="p-result"><b>96%</b><span>subscriber retention</span></p>
-          <span class="link p-cta">Read the case study <svg class="ico"><use href="#i-next"/></svg></span>
-        </div>
-        <div class="frame" data-reveal="clip" data-parallax>
+      <a class="project" href="./casestudy-careem-plus.html">
+        <div class="frame" data-reveal="clip">
           <video muted loop playsinline preload="none" poster="./media/previews/careem-plus.jpg" data-src="./media/previews/careem-plus.mp4" aria-label="Careem Plus screens"></video>
         </div>
+        <div class="p-text" data-reveal>
+          <h3 class="p-title">Careem Plus</h3>
+          <p class="p-line">Scaling a subscription business</p>
+          <p class="p-result">150% subscription growth</p>
+          <span class="p-arrow"><svg class="ico" aria-hidden="true"><use href="#i-next"/></svg></span>
+        </div>
       </a>
-
-      <a class="project p-c" href="./casestudy-metro.html">
-        <div class="frame" data-reveal="clip" data-parallax>
+      <a class="project" href="./casestudy-metro.html">
+        <div class="frame" data-reveal="clip">
           <video muted loop playsinline preload="none" poster="./media/previews/metro-screens.jpg" data-src="./media/previews/metro.mp4" aria-label="Metro Bank app screens"></video>
         </div>
-        <div class="p-text" data-reveal style="--i:1">
-          <h3 class="p-title">UK's First AI in Retail Banking</h3>
-          <p class="p-meta">Metro Bank · Head of Product Design · 2M+ customers · 2018</p>
-          <p class="p-desc">Predictive insights that analysed spending patterns and nudged better financial behaviour, shifting the average customer balance from negative to positive.</p>
-          <p class="p-result"><b>300%</b><span>increase in app retention</span></p>
-          <span class="link p-cta">Read the case study <svg class="ico"><use href="#i-next"/></svg></span>
+        <div class="p-text" data-reveal>
+          <h3 class="p-title">Metro Bank</h3>
+          <p class="p-line">Bringing AI to everyday banking</p>
+          <p class="p-result">300% increase in app retention</p>
+          <span class="p-arrow"><svg class="ico" aria-hidden="true"><use href="#i-next"/></svg></span>
         </div>
       </a>
     </div>
   </section>
 
   <!-- 03 Experience and leadership impact -->
-  <section class="section" id="about" aria-labelledby="about-h">
+  <section class="section" id="about" aria-label="About">
     <div class="wrap">
       <div class="grid about">
         <div class="portrait" data-reveal="clip">
           <img src="./media/jay-cutout-v2.webp" width="744" height="1062" alt="Jay Tulloch" loading="lazy">
         </div>
         <div class="about-text">
-          <h2 class="display" id="about-h" data-reveal>Jay Tulloch.</h2>
-          <p class="about-role mono" data-reveal>VP of Product Design at Botim</p>
-          <p class="about-bio" data-reveal>From front-end engineer to design director and co-founder. I've written production code, presented to exec boards and pushed pixels at 2am. So I can walk into any room and add value immediately.</p>
-          <dl class="facts" data-reveal>
-            <div><dt>18+</dt><dd>Years in design and technology</dd></div>
-            <div><dt>MBA</dt><dd>Digital Banking, Cranfield</dd></div>
-            <div><dt>BSc</dt><dd>Product Design, Brunel</dd></div>
-          </dl>
-          <p class="about-ai" data-reveal>AI runs through my whole workflow. The taste is mine. The throughput is multiplied.</p>
-        </div>
-      </div>
-
-      <div class="sub" id="ai">
-        <div class="grid">
-          <h3 class="ledger-title" data-reveal>Building with AI <span>since 2018.</span></h3>
-          <ol class="ledger" data-reveal>
-            <li><span>UK's first AI in retail banking</span><time>2018</time></li>
-            <li><span>LLM-powered travel search</span><time>2023</time></li>
-            <li><span>AI dineout discovery at Careem</span><time>2024</time></li>
-            <li><span>LLM design ops</span><time>2025</time></li>
-            <li><span>AI quick commerce search</span><time>2025</time></li>
-            <li><span>AI-driven product design workflows</span><time>2025</time></li>
-            <li><span>AI design system automation</span><time>2025</time></li>
-          </ol>
-          <p class="ledger-foot" data-reveal>Seven production AI case studies across fintech, travel, and super apps.</p>
-        </div>
-      </div>
-
-      <div class="sub" id="testimonials">
-        <div class="grid">
-          <h3 class="display quotes-title" data-reveal>Don't take <span class="soft">my word for it.</span></h3>
-          <a class="quote-lead" href="https://www.linkedin.com/in/jaytulloch/" target="_blank" rel="noopener" data-reveal>
-            <blockquote>Few leaders inspire enough confidence to follow them from one company to another. Jay is incredible at making sense of business chaos for his design team.</blockquote>
-            <div class="who"><img src="./media/testimonials/Hakeeb.jpeg" alt="" loading="lazy" width="40" height="40"><div><b>Hakeeb Bashorun</b><span>Lead Product Designer · Careem &amp; Almosafer</span></div></div>
-          </a>
-          <div class="quotes">
-            <a class="quote" href="https://www.linkedin.com/in/jaytulloch/" target="_blank" rel="noopener" data-reveal style="--i:0">
-              <blockquote>What sets Jay apart is his rare combination of creative vision and practical execution.</blockquote>
-              <div class="who"><img src="./media/testimonials/Sam.jpeg" alt="" loading="lazy" width="40" height="40"><div><b>Sam Rapp</b><span>Sr. Director of Product Design · Careem</span></div></div>
-            </a>
-            <a class="quote" href="https://www.linkedin.com/in/jaytulloch/" target="_blank" rel="noopener" data-reveal style="--i:1">
-              <blockquote>He is a role model for any design team, not only for his professional impact but for the way he leads with empathy and purpose.</blockquote>
-              <div class="who"><img src="./media/testimonials/Samantha.jpeg" alt="" loading="lazy" width="40" height="40"><div><b>Samantha Hamadeh</b><span>Product Marketing Manager · Careem</span></div></div>
-            </a>
-            <a class="quote" href="https://www.linkedin.com/in/jaytulloch/" target="_blank" rel="noopener" data-reveal style="--i:2">
-              <blockquote>If you get the chance to work with him, take it. You won't just improve, you'll level up.</blockquote>
-              <div class="who"><img src="./media/testimonials/Khusan.jpeg" alt="" loading="lazy" width="40" height="40"><div><b>Khussan Djabbarov</b><span>Product Designer · Careem</span></div></div>
-            </a>
-          </div>
+          <p class="about-bio" data-reveal>I'm Jay, a product design leader with 18 years of experience across banking, fintech and consumer technology. Currently leading design at Botim. Previously at Kraken, Careem and Metro Bank.</p>
+          <a class="link" href="/about" data-reveal>More about me <svg class="ico" aria-hidden="true"><use href="#i-out"/></svg></a>
         </div>
       </div>
     </div>
@@ -647,10 +611,7 @@
     <div class="wrap">
       <div class="play-top">
         <h2 class="play-title" id="play-h" data-reveal>Playground.</h2>
-        <div class="play-intro" data-reveal>
-          <p>Games and tools I build with AI, to see what's possible.</p>
-          <a class="link" href="/play">All experiments <svg class="ico"><use href="#i-next"/></svg></a>
-        </div>
+        <p class="play-intro" data-reveal>Things I build for the fun of it.</p>
       </div>
       <a class="stage" id="stage" href="/out-of-scope" data-reveal="clip">
         <img class="on" src="./media/previews/out-of-scope.jpg" alt="" width="960" height="600" loading="lazy">
@@ -659,7 +620,7 @@
         <div class="stage-info" aria-live="polite">
           <h3 class="stage-title" id="stage-title">Out of Scope</h3>
           <p class="stage-desc" id="stage-desc">Outrun the office. Everyone wants a piece of you.</p>
-          <span class="stage-go" data-magnetic><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1v10l9-5z" fill="currentColor"/></svg><span id="stage-go">Play now</span></span>
+          <span class="stage-go"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1v10l9-5z" fill="currentColor"/></svg><span id="stage-go">Play now</span></span>
         </div>
       </a>
       <div class="tabs" id="tabs">
@@ -674,17 +635,14 @@
   <section class="section" id="writing" aria-labelledby="writing-h">
     <div class="wrap">
       <div class="grid">
-        <div class="writing-head">
-          <h2 class="display" id="writing-h" data-reveal>Inside <span class="soft">the Build</span>.</h2>
-          <div class="writing-links" data-reveal>
-            <a class="link" href="./writing">All writing <svg class="ico"><use href="#i-next"/></svg></a>
+        <h2 class="display writing-head" id="writing-h" data-reveal>Writing.</h2>
+        <div class="rows-wrap">
+          <div class="rows" id="writing-rows" aria-live="polite">
+          <a class="row" href="/writing/your-design-system-is-now-machine-infrastructure-most-teams-still-document-it-for-humans"><time class="mono">27 Jul 2026</time><span class="row-title">Your Design System Is Now Machine Infrastructure. Most Teams Still Document It for Humans.</span><svg class="ico" aria-hidden="true"><use href="#i-out"/></svg></a>
+          <a class="row" href="/writing/micas-july-deadline-is-a-design-problem-not-a-compliance-one-the-onboarding-flow-just-became-the-battleground"><time class="mono">5 Jun 2026</time><span class="row-title">MiCA's July Deadline Is a Design Problem, Not a Compliance One. The Onboarding Flow Just Became the Battleground.</span><svg class="ico" aria-hidden="true"><use href="#i-out"/></svg></a>
+          <a class="row" href="/writing/figma-make-just-made-the-design-file-disposable-most-teams-are-still-treating-it-like-the-source-of-truth"><time class="mono">1 Jun 2026</time><span class="row-title">Figma Make Just Made the Design File Disposable. Most Teams Are Still Treating It Like the Source of Truth.</span><svg class="ico" aria-hidden="true"><use href="#i-out"/></svg></a>
           </div>
-        </div>
-        <div class="rows" id="writing-rows" aria-live="polite">
-          <a class="row" href="/writing/your-design-system-is-now-machine-infrastructure-most-teams-still-document-it-for-humans"><time class="mono">27 Jul 2026</time><span class="row-title">Your Design System Is Now Machine Infrastructure. Most Teams Still Document It for Humans.</span><svg class="ico" aria-hidden="true"><use href="#i-next"/></svg></a>
-          <a class="row" href="/writing/micas-july-deadline-is-a-design-problem-not-a-compliance-one-the-onboarding-flow-just-became-the-battleground"><time class="mono">5 Jun 2026</time><span class="row-title">MiCA's July Deadline Is a Design Problem, Not a Compliance One. The Onboarding Flow Just Became the Battleground.</span><svg class="ico" aria-hidden="true"><use href="#i-next"/></svg></a>
-          <a class="row" href="/writing/figma-make-just-made-the-design-file-disposable-most-teams-are-still-treating-it-like-the-source-of-truth"><time class="mono">1 Jun 2026</time><span class="row-title">Figma Make Just Made the Design File Disposable. Most Teams Are Still Treating It Like the Source of Truth.</span><svg class="ico" aria-hidden="true"><use href="#i-next"/></svg></a>
-          <a class="row" href="/writing/design-engineer-is-either-the-best-job-in-tech-or-a-headcount-trick-the-title-will-not-tell-you-which"><time class="mono">29 May 2026</time><span class="row-title">Design Engineer Is Either the Best Job in Tech or a Headcount Trick. The Title Will Not Tell You Which.</span><svg class="ico" aria-hidden="true"><use href="#i-next"/></svg></a>
+          <a class="link rows-all" href="./writing" data-reveal>All writing <svg class="ico" aria-hidden="true"><use href="#i-out"/></svg></a>
         </div>
       </div>
     </div>
@@ -695,22 +653,11 @@
     <div class="wrap">
       <div class="grid">
         <h2 class="display pod-title" id="pod-h" data-reveal>Beyond <span class="soft">the Interface</span>.</h2>
-        <div class="pod-media" id="pod-media" data-reveal="clip">
-          <button id="pod-play" type="button" aria-label="Play the latest episode">
-            <img src="./media/podcast-poster.jpg" alt="" width="1280" height="720" loading="lazy">
-            <span class="pod-play" data-magnetic><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1v10l9-5z" fill="currentColor"/></svg>Play the latest episode</span>
-          </button>
-        </div>
-        <div class="pod-text">
-          <p class="pod-desc" data-reveal>Conversations with product leaders building things that matter. No theory. Real decisions, real tradeoffs, real results.</p>
-          <dl class="pod-stats" data-reveal>
-            <div><dt>50+</dt><dd>Episodes</dd></div>
-            <div><dt>Global</dt><dd>Guests</dd></div>
-          </dl>
-          <a class="link" href="https://www.beyond-the-interface.com/" target="_blank" rel="noopener" data-reveal>Listen to all episodes <svg class="ico"><use href="#i-out"/></svg></a>
-          <div class="pod-askbox" data-reveal>
-            <p><b>Ask BTI.</b> An AI advisor built on the podcast. Advice from real conversations with design and product leaders.</p>
-            <a class="link" href="https://askbti.com" target="_blank" rel="noopener">Ask the show a question <svg class="ico"><use href="#i-out"/></svg></a>
+        <div class="pod-text" data-reveal>
+          <p class="pod-desc">Conversations with the people shaping design and technology.</p>
+          <div class="pod-links">
+            <a class="link" href="https://www.beyond-the-interface.com/" target="_blank" rel="noopener">Listen to the podcast <svg class="ico" aria-hidden="true"><use href="#i-out"/></svg></a>
+            <a class="link" href="https://askbti.com" target="_blank" rel="noopener">Ask BTI <svg class="ico" aria-hidden="true"><use href="#i-out"/></svg></a>
           </div>
         </div>
       </div>
@@ -718,25 +665,18 @@
   </section>
 
   <!-- 07 Contact -->
-  <section class="section contact" id="contact" aria-labelledby="contact-h">
+  <section class="contact" id="contact" aria-labelledby="contact-h">
     <div class="wrap">
       <div class="grid">
-        <h2 class="contact-title" id="contact-h" data-reveal>Get in touch <svg aria-hidden="true" data-magnetic><use href="#i-out"/></svg></h2>
-        <div class="contact-left" data-reveal>
-          <p>Always happy to talk product, design leadership and the podcast. Based in Dubai.</p>
-          <button class="link copy" id="copy-email" type="button" data-magnetic>Copy email address <svg class="ico"><use href="#i-out"/></svg></button>
-          <span class="copy-out mono" id="copy-out" role="status"></span>
+        <h2 class="contact-title" id="contact-h" data-reveal>Let's talk.</h2>
+        <div class="contact-links" data-reveal>
+          <a class="link" id="email-link" href="#contact">Email <svg class="ico" aria-hidden="true"><use href="#i-out"/></svg></a>
+          <a class="link" href="https://www.linkedin.com/in/jaytulloch" target="_blank" rel="noopener">LinkedIn <svg class="ico" aria-hidden="true"><use href="#i-out"/></svg></a>
         </div>
-        <ul class="contact-list" data-reveal>
-          <li><a href="https://www.linkedin.com/in/jaytulloch" target="_blank" rel="noopener"><span class="mono">LinkedIn</span><span>linkedin.com/in/jaytulloch</span><svg class="ico"><use href="#i-out"/></svg></a></li>
-          <li><a href="https://x.com/mrjaytulloch" target="_blank" rel="noopener"><span class="mono">X / Twitter</span><span>@mrjaytulloch</span><svg class="ico"><use href="#i-out"/></svg></a></li>
-          <li><a href="https://youtube.com/@beyondtheinterface" target="_blank" rel="noopener"><span class="mono">YouTube</span><span>@beyondtheinterface</span><svg class="ico"><use href="#i-out"/></svg></a></li>
-          <li><a href="https://www.beyond-the-interface.com/" target="_blank" rel="noopener"><span class="mono">Podcast</span><span>Beyond the Interface</span><svg class="ico"><use href="#i-out"/></svg></a></li>
-        </ul>
       </div>
       <footer class="footer-row">
-        <span>© 2026 Jay Tulloch. All rights reserved.</span>
-        <nav aria-label="Footer"><a class="link" href="/play">Play a game</a><a class="link" href="#hero">Back to top</a></nav>
+        <span>Jay Tulloch © 2026</span>
+        <a class="link" href="#hero">Back to top <svg class="ico up" aria-hidden="true"><use href="#i-next"/></svg></a>
       </footer>
     </div>
   </section>
@@ -771,10 +711,6 @@
     nav.classList.toggle('is-hidden', hide);
     if (theme) theme.setAttribute('content', solid ? '#F6F4EF' : '#0B0B0A');
     lastY = y;
-    if (!reduce) for (var i = 0; i < live.length; i++) {
-      var r = live[i].getBoundingClientRect(), t = (r.top + r.height / 2 - vh / 2) / (vh / 2 + r.height / 2);
-      live[i].style.setProperty('--py', (Math.max(-1, Math.min(1, t)) * -3.2).toFixed(2) + '%');
-    }
   }
   window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }, { passive: true });
   window.addEventListener('resize', frame);
@@ -793,7 +729,7 @@
       });
       frame();
     }, { rootMargin: '10% 0px' });
-    doc.querySelectorAll('[data-parallax]').forEach(function (el) { loops.observe(el); });
+    doc.querySelectorAll('.project .frame').forEach(function (el) { loops.observe(el); });
 
     var links = doc.querySelectorAll('.nav-links a');
     var spy = new IntersectionObserver(function (es) {
@@ -843,19 +779,6 @@
     doc.querySelectorAll('[data-count]').forEach(function (el) { counter.observe(el); });
   }
 
-  /* ── Desktop: calls to action lean toward the cursor ── */
-  if (!reduce && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    doc.querySelectorAll('[data-magnetic]').forEach(function (el) {
-      var host = el.closest('a, button') || el;
-      host.addEventListener('pointermove', function (e) {
-        var r = el.getBoundingClientRect(), dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
-        var pull = Math.max(0, 1 - Math.hypot(dx, dy) / 220);
-        el.style.transform = 'translate(' + (dx * 0.22 * pull).toFixed(1) + 'px,' + (dy * 0.22 * pull).toFixed(1) + 'px)';
-      });
-      host.addEventListener('pointerleave', function () { el.style.transform = ''; });
-    });
-  }
-
   /* ── Menu (small screens) ── */
   (function () {
     var menu = $('menu'), open = $('menu-open'), close = $('menu-close');
@@ -870,13 +793,13 @@
   var rows = $('writing-rows');
   function renderWriting(items) {
     rows.textContent = '';
-    items.slice(0, 4).forEach(function (it) {
+    items.slice(0, 3).forEach(function (it) {
       var a = doc.createElement('a'); a.className = 'row'; a.href = it.url;
       var d = new Date(it.date), time = doc.createElement('time'); time.className = 'mono';
       time.textContent = isNaN(d) ? '' : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
       var t = doc.createElement('span'); t.className = 'row-title'; t.textContent = it.title;
       a.appendChild(time); a.appendChild(t);
-      a.insertAdjacentHTML('beforeend', '<svg class="ico" aria-hidden="true"><use href="#i-next"/></svg>');
+      a.insertAdjacentHTML('beforeend', '<svg class="ico" aria-hidden="true"><use href="#i-out"/></svg>');
       rows.appendChild(a);
     });
   }
@@ -901,29 +824,8 @@
     });
   })();
 
-  /* ── Podcast: load the player only when asked ── */
-  (function () {
-    var btn = $('pod-play'), host = $('pod-media');
-    btn.addEventListener('click', function () {
-      var f = doc.createElement('iframe');
-      f.src = 'https://www.youtube.com/embed/ojBxx_muPW8?start=540&autoplay=1&controls=1&rel=0&modestbranding=1&color=white';
-      f.title = 'Beyond the Interface Podcast';
-      f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
-      f.setAttribute('allowfullscreen', '');
-      host.replaceChild(f, btn);
-    });
-  })();
-
-  /* ── Copy email ── */
-  (function () {
-    var btn = $('copy-email'), out = $('copy-out'), timer;
-    btn.addEventListener('click', function () {
-      var addr = atob('bXJAamF5dHVsbG9jaC5jb20=');
-      var done = function (msg) { out.textContent = msg; clearTimeout(timer); timer = setTimeout(function () { out.textContent = ''; }, 6000); };
-      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(addr).then(function () { done('Copied to your clipboard.'); }, function () { done(addr); });
-      else done(addr);
-    });
-  })();
+  /* ── Email link: address assembled at runtime ── */
+  (function () { var a = $('email-link'); if (a) a.href = 'mailto:' + atob('bXJAamF5dHVsbG9jaC5jb20='); })();
 })();
 </script>
 </body>
