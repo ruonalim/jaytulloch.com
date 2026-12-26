@@ -1,0 +1,23 @@
+/* One navigation on every page: same links, same Menu button and overlay on small screens. */
+(function () {
+  var bar = document.querySelector('header.site-nav'); if (!bar) return;
+  var L = [['/#work-section', 'Work'], ['/about', 'About'], ['/books', 'Books'], ['/writing', 'Writing'], ['/contact', 'Contact']];
+  var p = location.pathname.replace(/\/$/, '').replace(/\.html$/, '');
+  function cur(h) { return h !== '/#work-section' && (p === h || (h === '/writing' && p.indexOf('/writing/') === 0)); }
+  var nav = bar.querySelector('nav'); if (!nav) return;
+  nav.setAttribute('aria-label', 'Primary');
+  nav.innerHTML = L.map(function (l) { return '<a href="' + l[0] + '"' + (cur(l[0]) ? ' aria-current="page"' : '') + '>' + l[1] + '</a>'; }).join('');
+  var wrap = bar.querySelector('.site-wrap');
+  var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'site-menu-btn'; btn.textContent = 'Menu';
+  btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', 'site-menu'); wrap.appendChild(btn);
+  var m = document.createElement('div'); m.id = 'site-menu'; m.className = 'site-menu'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-label', 'Menu');
+  m.innerHTML = '<div class="site-menu-top"><a class="site-brand" href="/">Jay Tulloch</a><button type="button" class="site-menu-btn" style="display:block">Close</button></div><nav class="site-menu-links" aria-label="Sections">' +
+    L.map(function (l, i) { return '<a href="' + l[0] + '" style="--i:' + i + '">' + l[1] + '</a>'; }).join('') + '</nav><span></span>';
+  document.body.appendChild(m);
+  var close = m.querySelector('button');
+  function set(on) { m.classList.toggle('open', on); btn.setAttribute('aria-expanded', on ? 'true' : 'false'); document.body.style.overflow = on ? 'hidden' : ''; (on ? close : btn).focus(); }
+  btn.addEventListener('click', function () { set(true); });
+  close.addEventListener('click', function () { set(false); });
+  m.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && m.classList.contains('open')) set(false); });
+})();

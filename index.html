@@ -894,7 +894,7 @@
       var a = doc.createElement('a'); a.className = 'row'; a.href = it.url;
       var d = new Date(it.date), time = doc.createElement('time'); time.className = 'mono';
       time.textContent = isNaN(d) ? '' : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
-      var t = doc.createElement('span'); t.className = 'row-title'; t.textContent = it.title;
+      var t = doc.createElement('span'); t.className = 'row-title'; t.textContent = (it.title || '').split(/(?<=[a-z0-9])\. /)[0].replace(/\.$/, '');
       a.appendChild(time); a.appendChild(t);
       a.insertAdjacentHTML('beforeend', '<svg class="ico" aria-hidden="true"><use href="#i-out"/></svg>');
       rows.appendChild(a);
