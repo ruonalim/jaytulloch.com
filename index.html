@@ -269,7 +269,12 @@
     .pod-stats dd { color: var(--muted); font-size: 0.9375rem; margin-top: 8px; }
     .pod-text .link { margin-top: clamp(24px, 3vw, 44px); font-size: 0.9375rem; }
     .pod-text .link { display: flex; width: fit-content; }
-    .pod-text .pod-ask { margin-top: 14px; }
+    .pod-title { grid-column: 1 / -1; margin-bottom: clamp(20px, 3vw, 40px); }
+    .pod-askbox { margin-top: clamp(24px, 3vw, 32px); padding-top: 24px; border-top: 1px solid var(--rule); max-width: 38ch; }
+    .pod-askbox p { color: var(--ink-2); } .pod-askbox b { font-weight: 500; color: var(--ink); }
+    .pod-askbox .link { margin-top: 16px; }
+    .hero-role { font-size: 0.875rem; opacity: 0.86; margin-bottom: 14px; }
+    .js .hero-role { animation: fade 1.2s ease 0.3s both; }
 
     /* 04 Playground: the one dark room in the house */
     .play { background: var(--night); color: var(--on-night); margin-top: var(--section); padding-top: clamp(64px, 8vw, 128px); padding-bottom: clamp(64px, 8vw, 128px); --line: rgba(246, 244, 239, 0.2); --muted: rgba(246, 244, 239, 0.62); }
@@ -357,37 +362,97 @@
       .tab { flex: none; scroll-snap-align: start; font-size: 1.0625rem; white-space: nowrap; }
     }
 
-    /* ── Desktop refinement: quieter scale, one content column (col 5) ── */
+    /* ── Desktop system: 12 columns, 1280 max, 24px gutters, 8px spacing ── */
     @media (min-width: 821px) {
-      :root { --fs-hero: clamp(2.6rem, 5.4vw, 5.25rem); --fs-display: clamp(2rem, 3.5vw, 3.375rem); --fs-title: clamp(1.6rem, 2.5vw, 2.375rem); --fs-statement: clamp(1.4rem, 2.2vw, 2.125rem); --fs-lead: clamp(1.05rem, 1.2vw, 1.1875rem); --section: clamp(72px, 8.5vw, 132px); --pad: clamp(16px, 2vw, 28px); }
-      .wrap { max-width: 1360px; }
-      .hero-title { line-height: 1; letter-spacing: -0.045em; font-weight: 500; margin-left: -0.03em; }
-      .display { font-weight: 500; letter-spacing: -0.045em; line-height: 1; }
-      .hero-sub { grid-column: 1 / span 4; } .hero-meta { grid-column: 5 / span 4; }
-      .statement, .teams, .figures { grid-column: 5 / -1; }
-      .figures dt { font-size: clamp(2rem, 3.3vw, 3.125rem); letter-spacing: -0.045em; }
-      .project { margin-inline: calc(var(--pad) * -1); padding: var(--pad); padding-bottom: calc(var(--pad) * 1.5); }
-      .p-b, .p-c { padding-bottom: var(--pad); }
-      .p-title { font-size: clamp(1.5rem, 2.2vw, 2.125rem); letter-spacing: -0.04em; font-weight: 500; line-height: 1.06; }
-      .p-result b { font-size: clamp(1.9rem, 2.8vw, 2.75rem); letter-spacing: -0.045em; }
-      .p-a .p-head { grid-column: 1 / span 4; } .p-a .p-body { grid-column: 5 / span 6; }
-      .p-b .p-text, .p-c .p-text { grid-column: 1 / span 4; grid-row: 1; align-self: end; }
-      .p-b .frame, .p-c .frame { grid-column: 5 / -1; grid-row: 1; aspect-ratio: 16 / 10.5; }
-      .about { align-items: start; }
-      .portrait { grid-column: 1 / span 3; } .about-text { grid-column: 5 / -1; }
-      .about-bio { font-size: clamp(1.15rem, 1.55vw, 1.5rem); line-height: 1.3; }
-      .facts dt, .pod-stats dt { font-size: clamp(1.5rem, 2vw, 1.875rem); }
-      .ledger-title { grid-column: 1 / span 4; font-weight: 500; letter-spacing: -0.04em; line-height: 1.04; } .ledger, .ledger-foot { grid-column: 5 / -1; }
-      .quotes-title { grid-column: 1 / span 4; margin-bottom: 0; } .quote-lead, .quotes { grid-column: 5 / -1; }
-      .writing-head { grid-column: 1 / span 4; } .rows { grid-column: 5 / -1; align-self: start; }
-      .pod-text { grid-column: 1 / span 4; grid-row: 1; align-self: start; } .pod-media { grid-column: 5 / -1; grid-row: 1; }
+      :root { --gutter: clamp(48px, 5vw, 80px); --gap: 24px; --section: clamp(80px, 8vw, 120px);
+        --fs-hero: clamp(3.5rem, 4.6vw, 4.5rem); --fs-display: clamp(2.5rem, 3.2vw, 3rem); --fs-title: clamp(1.75rem, 2.3vw, 2.25rem); --fs-stat: clamp(2.5rem, 3.2vw, 3rem);
+        --fs-statement: clamp(1.5rem, 1.9vw, 1.75rem); --fs-lead: 1.125rem; --fs-body: 1.0625rem; --fs-small: 0.8125rem; }
+      .wrap { max-width: calc(1280px + 2 * var(--gutter)); }
+      .nav-links { font-size: 0.875rem; gap: 32px; } .nav-brand { font-size: 0.9375rem; } .nav-row { height: 64px; }
+      .display { font-weight: 500; letter-spacing: -0.04em; line-height: 1.04; }
+
+      .hero-scrim { background: linear-gradient(90deg, rgba(11,11,10,0.7) 0%, rgba(11,11,10,0.36) 48%, rgba(11,11,10,0.16) 100%), linear-gradient(0deg, rgba(11,11,10,0.84) 0%, rgba(11,11,10,0.18) 50%, rgba(11,11,10,0.5) 100%); }
+      .hero-inner { padding-bottom: 64px; }
+      .hero-role { margin-bottom: 24px; }
+      .hero-title { line-height: 1.02; letter-spacing: -0.04em; font-weight: 500; margin-left: -0.03em; }
+      .hero-foot { margin-top: 32px; row-gap: 32px; }
+      .hero-sub { grid-column: 1 / span 5; font-size: 1.125rem; line-height: 1.45; letter-spacing: -0.005em; max-width: 36ch; }
+      .hero-cta { grid-column: 1 / -1; margin-top: 0; gap: 8px; }
+      .hero-btn { padding: 12px 20px; font-size: 0.875rem; }
+      .hero-toggle { bottom: 64px; right: max(var(--gutter), calc((100vw - 1280px) / 2)); }
+
+      .intro { padding-top: 96px; } .intro + .section { padding-top: var(--section); }
+      .statement { grid-column: 6 / -1; max-width: none; line-height: 1.28; letter-spacing: -0.022em; }
+      .teams { grid-column: 1 / span 3; grid-row: 1; align-self: start; margin-top: 8px; font-size: 0.9375rem; line-height: 1.55; letter-spacing: 0; }
+      .teams span { display: block; margin-bottom: 8px; font-size: 0.8125rem; }
+      .figures { grid-column: 6 / -1; margin-top: 56px; }
+      .figures dt { font-size: var(--fs-stat); letter-spacing: -0.04em; } .figures dd { font-size: 0.875rem; margin-top: 8px; }
+
+      .work-title { margin-bottom: 40px; }
+      .project { margin-inline: -24px; padding: 24px; grid-template-rows: 1fr auto; align-items: end; }
+      .p-b, .p-c { padding-bottom: 24px; }
+      .project + .project { margin-top: 24px; }
+      .project .frame { grid-column: 6 / -1; grid-row: 1 / span 2; aspect-ratio: 16 / 10; margin: 0; }
+      .p-a .p-head { grid-column: 1 / span 4; grid-row: 1; align-self: end; }
+      .p-a .p-body { grid-column: 1 / span 4; grid-row: 2; margin-top: 24px; }
+      .p-b .p-text, .p-c .p-text { grid-column: 1 / span 4; grid-row: 1 / span 2; align-self: end; padding-bottom: 0; }
+      .p-title { font-size: var(--fs-title); letter-spacing: -0.035em; font-weight: 500; line-height: 1.1; }
+      .p-meta { font-size: 0.8125rem; margin-top: 12px; } .p-text .p-meta { margin-bottom: 24px; }
+      .p-desc { font-size: 1rem; line-height: 1.55; max-width: 38ch; }
+      .p-result { margin-top: 24px; gap: 12px; } .p-result b { font-size: 2.25rem; letter-spacing: -0.04em; } .p-result span { font-size: 0.875rem; }
+      .p-cta { margin-top: 24px; font-size: 0.875rem; }
+
+      .about { align-items: end; }
+      .portrait { grid-column: 1 / span 4; } .about-text { grid-column: 6 / -1; }
+      .about-role { margin-top: 12px; }
+      .about-bio { margin-top: 32px; font-size: var(--fs-statement); line-height: 1.3; letter-spacing: -0.02em; max-width: 30em; }
+      .facts { margin-top: 48px; } .facts dt, .pod-stats dt { font-size: 1.75rem; letter-spacing: -0.035em; } .facts dd, .pod-stats dd { font-size: 0.875rem; }
+      .about-ai { margin-top: 32px; font-size: 1rem; }
+      .sub { margin-top: var(--section); }
+
+      .ledger-title { grid-column: 1 / span 4; font-size: var(--fs-display); font-weight: 500; letter-spacing: -0.04em; line-height: 1.04; }
+      .ledger, .ledger-foot { grid-column: 6 / -1; }
+      .ledger { --line: var(--rule); }
+      .ledger li { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); column-gap: 24px; padding: 12px 0; font-size: 1.125rem; letter-spacing: -0.01em; }
+      .ledger li:first-child { border-top: 1px solid var(--line); }
+      .ledger time { grid-column: 1; grid-row: 1; } .ledger li span { grid-column: 2 / -1; grid-row: 1; }
+      .ledger-foot { margin-top: 24px; font-size: 0.875rem; }
+
+      .quotes-title { grid-column: 1 / span 4; margin-bottom: 0; }
+      .quote-lead, .quotes { grid-column: 6 / -1; }
+      .quote-lead blockquote { font-size: var(--fs-statement); line-height: 1.3; letter-spacing: -0.02em; max-width: 30em; }
+      .quotes { margin-top: 64px; column-gap: 24px; }
+      .quote { display: flex; flex-direction: column; } .quote blockquote { font-size: 1rem; line-height: 1.55; }
+      .quote .who { margin-top: auto; padding-top: 24px; }
+
+      .play { margin-top: var(--section); padding-top: var(--section); padding-bottom: var(--section); }
       .play-top { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); align-items: end; }
-      .play-title { grid-column: 1 / span 4; font-size: var(--fs-display); line-height: 1; letter-spacing: -0.045em; font-weight: 500; margin-left: 0; }
-      .play-intro { grid-column: 5 / span 5; padding-bottom: 0; max-width: none; }
-      .stage-title { font-size: clamp(1.9rem, 3vw, 2.875rem); letter-spacing: -0.04em; font-weight: 500; line-height: 1; }
-      .stage-info { width: min(26em, 56%); }
-      .contact-title { font-size: var(--fs-hero); line-height: 1; letter-spacing: -0.045em; font-weight: 500; margin-left: 0; }
-      .contact-left { grid-column: 1 / span 4; } .contact-list { grid-column: 5 / -1; }
+      .play-title { grid-column: 1 / span 5; font-size: var(--fs-display); line-height: 1.04; letter-spacing: -0.04em; font-weight: 500; margin-left: 0; }
+      .play-intro { grid-column: 6 / span 5; padding-bottom: 0; max-width: none; }
+      .play-intro .link { margin-top: 16px; font-size: 0.875rem; }
+      .stage { margin-top: 48px; }
+      .stage-info { left: 40px; bottom: 40px; width: min(26em, 56%); }
+      .stage-title { font-size: 2.5rem; letter-spacing: -0.04em; font-weight: 500; line-height: 1.04; margin: 0 0 12px; }
+      .stage-go { margin-top: 24px; border-radius: 0; padding: 12px 20px; font-size: 0.875rem; }
+      .tabs { margin-top: 16px; } .tab { font-size: 1rem; }
+
+      .writing-head { grid-column: 1 / span 4; } .writing-links { margin-top: 24px; font-size: 0.875rem; }
+      .rows { grid-column: 6 / -1; align-self: start; }
+      .row { grid-template-columns: repeat(7, minmax(0, 1fr)); column-gap: 24px; padding: 20px 0; }
+      .row time { grid-column: 1 / span 2; } .row-title { grid-column: 3 / span 4; text-wrap: pretty; font-size: 1.125rem; font-weight: 500; letter-spacing: -0.015em; line-height: 1.35; } .row .ico { grid-column: 7; justify-self: end; }
+      .ledger time { grid-column: 1 / span 2; } .ledger li span { grid-column: 3 / -1; }
+
+      .pod-title { margin-bottom: 40px; }
+      .pod-text { grid-column: 1 / span 4; grid-row: 2; align-self: start; } .pod-media { grid-column: 6 / -1; grid-row: 2; }
+      .pod-desc { margin-top: 0; font-size: 1rem; } .pod-stats { margin-top: 32px; }
+      .pod-text .link { margin-top: 24px; font-size: 0.875rem; } .pod-askbox .link { margin-top: 16px; } .pod-askbox p { font-size: 1rem; }
+
+      .contact-title { font-size: var(--fs-hero); line-height: 1.02; letter-spacing: -0.04em; font-weight: 500; margin-left: 0; }
+      .contact-left { grid-column: 1 / span 4; margin-top: 64px; } .contact-list { grid-column: 6 / -1; margin-top: 64px; }
+      .contact-left p { font-size: 1.125rem; line-height: 1.5; } .copy { margin-top: 24px; font-size: 1rem; }
+      .contact-list a { grid-template-columns: repeat(7, minmax(0, 1fr)); column-gap: 24px; padding: 16px 0; }
+      .contact-list a > :nth-child(1) { grid-column: 1 / span 2; } .contact-list a > :nth-child(2) { grid-column: 3 / span 4; } .contact-list a > :nth-child(3) { grid-column: 7; justify-self: end; }
+      .footer-row { margin-top: 96px; font-size: 0.8125rem; }
     }
   </style>
 </head>
@@ -435,6 +500,7 @@
   </div>
   <div class="hero-scrim"></div>
   <div class="hero-inner wrap">
+    <p class="hero-role">VP of Product Design, Botim</p>
     <h1 class="hero-title">
       <span class="line"><span>I lead design.</span></span>
       <span class="line"><span>I build products.</span></span>
@@ -442,7 +508,6 @@
     </h1>
     <div class="hero-foot">
       <p class="hero-sub">18+ years building digital products, scaling teams and shaping the future of fintech and AI.</p>
-      <p class="hero-meta">VP of Product Design, Botim</p>
       <p class="hero-cta"><a class="hero-btn" href="#work-section" data-magnetic>Explore my work</a><a class="hero-btn ghost" href="#playground">Explore my experiments</a></p>
     </div>
   </div>
@@ -629,6 +694,7 @@
   <section class="section" id="podcast" aria-labelledby="pod-h">
     <div class="wrap">
       <div class="grid">
+        <h2 class="display pod-title" id="pod-h" data-reveal>Beyond <span class="soft">the Interface</span>.</h2>
         <div class="pod-media" id="pod-media" data-reveal="clip">
           <button id="pod-play" type="button" aria-label="Play the latest episode">
             <img src="./media/podcast-poster.jpg" alt="" width="1280" height="720" loading="lazy">
@@ -636,14 +702,16 @@
           </button>
         </div>
         <div class="pod-text">
-          <h2 class="display" id="pod-h" data-reveal>Beyond <span class="soft">the Interface</span>.</h2>
           <p class="pod-desc" data-reveal>Conversations with product leaders building things that matter. No theory. Real decisions, real tradeoffs, real results.</p>
           <dl class="pod-stats" data-reveal>
             <div><dt>50+</dt><dd>Episodes</dd></div>
             <div><dt>Global</dt><dd>Guests</dd></div>
           </dl>
           <a class="link" href="https://www.beyond-the-interface.com/" target="_blank" rel="noopener" data-reveal>Listen to all episodes <svg class="ico"><use href="#i-out"/></svg></a>
-          <a class="link pod-ask" href="https://askbti.com" target="_blank" rel="noopener" data-reveal>Ask the show a question <svg class="ico"><use href="#i-out"/></svg></a>
+          <div class="pod-askbox" data-reveal>
+            <p><b>Ask BTI.</b> An AI advisor built on the podcast. Advice from real conversations with design and product leaders.</p>
+            <a class="link" href="https://askbti.com" target="_blank" rel="noopener">Ask the show a question <svg class="ico"><use href="#i-out"/></svg></a>
+          </div>
         </div>
       </div>
     </div>

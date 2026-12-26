@@ -178,3 +178,82 @@ article hr { border: 0; margin: 2.4em 0 0; }
 .fact-item { border: 0; }
 .fact-check .fact-num { font-family: var(--mono); font-size: var(--fs-small); color: var(--muted); }
 .fact-check .fact-unsourced strong { display: block; color: var(--ink); font-weight: 500; font-size: 1rem; letter-spacing: 0; text-transform: none; margin-bottom: 6px; }
+
+/* ── Desktop system: 12 columns, 1280 max, 24px gutters, 8px spacing ── */
+@media (min-width: 821px) {
+  html:root, html[data-theme] { --gutter: clamp(48px, 5vw, 80px); --gap: 24px; --section: clamp(80px, 8vw, 120px);
+    --t-hero: clamp(3.5rem, 4.6vw, 4.5rem); --t-display: clamp(2.5rem, 3.2vw, 3rem); --t-title: clamp(1.75rem, 2.3vw, 2.25rem); --t-intro: clamp(1.5rem, 1.9vw, 1.75rem);
+    --fs-lead: 1.125rem; --fs-small: 0.8125rem; --col: calc((100% + 24px) / 12); }
+  .site-wrap { max-width: calc(1280px + 2 * var(--gutter)); }
+  .site-nav .site-wrap { height: 64px; }
+  .site-nav nav { font-size: 0.875rem; gap: 32px; } .site-brand { font-size: 0.9375rem; }
+  .site-next b { font-size: var(--t-hero); font-weight: 500; letter-spacing: -0.04em; line-height: 1.02; margin-left: 0; }
+  .site-next small { font-size: 0.875rem; margin-top: 16px; }
+  .site-foot-row { font-size: 0.8125rem; margin-top: 96px; }
+
+  /* case studies */
+  .cs-hero { padding-top: 160px; padding-bottom: 48px; }
+  .cs-hero-inner, .metrics-banner-inner, .cs-section-inner, .writing-header-inner, .featured-card { max-width: 1280px; }
+  .cs-ba-wrap { max-width: 1280px; }
+  .cs-title { font-size: var(--t-hero); font-weight: 500; letter-spacing: -0.04em; line-height: 1.04; margin: 0 0 40px; max-width: 14em; }
+  .cs-desc { font-size: var(--t-intro); line-height: 1.3; letter-spacing: -0.02em; max-width: none; margin: 0 0 64px calc(var(--col) * 5); }
+  .cs-meta { gap: 24px; } .cs-meta-value { font-size: 1rem; }
+  .metrics-banner { padding-top: 64px; } .metrics-banner-inner { gap: 24px; }
+  .metric-value { font-size: var(--t-display); letter-spacing: -0.04em; margin-bottom: 8px; } .metric-label { font-size: 0.875rem; }
+  .two-col { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; }
+  .two-col > :first-child { grid-column: 1 / span 4; } .two-col > :last-child { grid-column: 6 / -1; }
+  .col-heading { font-size: var(--t-display); font-weight: 500; letter-spacing: -0.04em; line-height: 1.04; }
+  .col-body p { font-size: 1.0625rem; } .col-body > p:first-child { font-size: 1.25rem; line-height: 1.45; letter-spacing: -0.012em; }
+  .col-body .highlight-block p, .highlight-block p { font-size: var(--t-intro); line-height: 1.3; letter-spacing: -0.02em; }
+  .krak-video-inline, .krak-showcase, .krak-video-feature, .cs-video-feature { padding: 64px var(--gutter); }
+
+  /* writing index */
+  .writing-header { padding-top: 160px; padding-bottom: 48px; }
+  .writing-header h1 { font-size: var(--t-hero); font-weight: 500; letter-spacing: -0.04em; line-height: 1.04; margin-left: 0; }
+  .writing-header-inner { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: end; }
+  .writing-header h1 { grid-column: 1 / span 5; } .writing-header-sub { grid-column: 6 / span 5; max-width: 30em; padding-bottom: 0.3em; }
+  .featured-card { padding: 32px 0; }
+  .featured-title { font-size: var(--t-title); font-weight: 500; letter-spacing: -0.035em; line-height: 1.1; max-width: 22em; }
+  .featured-excerpt { font-size: 1.0625rem; line-height: 1.55; letter-spacing: 0; max-width: 60ch; }
+  .featured-arrow { font-size: 1.5rem; }
+  .articles-section-inner { max-width: calc(1280px + 2 * var(--gutter)); }
+  .article-card .card-title { font-size: 1.25rem; letter-spacing: -0.02em; line-height: 1.25; }
+  .article-card .card-excerpt { font-size: 0.9375rem; line-height: 1.55; }
+
+  /* articles */
+  .article-wrap { padding-top: 144px; }
+  .article-title { font-size: var(--t-display); font-weight: 500; letter-spacing: -0.04em; line-height: 1.06; }
+  .article-meta { font-size: 0.8125rem; margin-bottom: 48px; }
+  article { font-size: 1.125rem; line-height: 1.65; }
+  article h2 { font-size: 1.75rem; font-weight: 500; letter-spacing: -0.03em; line-height: 1.15; }
+  article h3 { font-weight: 500; }
+  article blockquote { font-size: 1.5rem; line-height: 1.3; letter-spacing: -0.02em; }
+
+  /* playground page */
+  html .pg-top { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: end; padding-top: 160px; }
+  html .pg h1 { grid-column: 1 / span 5; font-size: var(--t-hero); line-height: 1.02; letter-spacing: -0.04em; font-weight: 500; margin-left: 0; }
+  html .pg-intro { grid-column: 6 / span 5; max-width: none; padding-bottom: 0; }
+  html .pg-link { margin-top: 16px; font-size: 0.875rem; }
+  html .pg-list { margin-top: 48px; gap: 24px; }
+  html .pg-info { left: 40px; bottom: 40px; width: min(26em, 56%); }
+  html .pg-info h2 { font-size: 2.5rem; line-height: 1.04; letter-spacing: -0.04em; font-weight: 500; margin: 0 0 12px; }
+  html .pg-go { margin-top: 24px; border-radius: 0; padding: 12px 20px; font-size: 0.875rem; }
+  html .pg .site-foot { margin-top: var(--section); }
+
+  /* contact page */
+  html .ct-hero { padding-top: 160px; }
+  html .ct-hero h1 { font-size: var(--t-hero); line-height: 1.02; letter-spacing: -0.04em; font-weight: 500; margin-left: 0; }
+  html .ct-grid { margin-top: 64px; column-gap: 24px; }
+  html .ct-left { grid-column: 1 / span 4; } html .ct-video { grid-column: 6 / -1; }
+  html .ct-lead { font-size: 1.125rem; line-height: 1.5; letter-spacing: -0.005em; }
+  html .ct-links { margin-top: 32px; } html .ct-links a, html .ct-links button { padding: 16px 0; }
+  html .ct-two { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 64px 24px; } html .ct-two > :first-child { grid-column: 1 / span 4; } html .ct-two > :last-child { grid-column: 6 / -1; }
+  html .ct-two h2, html .ct-wyg h2 { font-size: var(--t-display); font-weight: 500; letter-spacing: -0.04em; line-height: 1.04; }
+  html .ct-wyg { column-gap: 24px; } html .ct-wyg h2 { grid-column: 1 / span 4; } html .ct-wyg ol { grid-column: 6 / -1; gap: 32px; }
+  html .ct-end b { font-size: var(--t-hero); line-height: 1.02; letter-spacing: -0.04em; font-weight: 500; margin-left: 0; }
+  html .ct-end p { margin-top: 16px; } html .ct-actions { margin-top: 32px; font-size: 1rem; }
+
+  /* 404 */
+  html .nf h1 { font-size: clamp(6rem, 12vw, 10rem); line-height: 0.9; letter-spacing: -0.05em; font-weight: 500; margin-left: 0; }
+  html .nf p { margin-top: 24px; }
+}
