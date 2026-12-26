@@ -505,6 +505,29 @@
       .p-title { font-size: clamp(1.75rem, 2.6vw, 2.5rem) !important; }
       .section { padding-block: clamp(80px, 8vw, 120px); }
     }
+  
+    /* Grounding pass: tighter rhythm, work as a three-up grid, aligned edges, no floating blocks */
+    @media (min-width: 900px) {
+      .section { padding-block: clamp(56px, 6vw, 88px) !important; }
+      .intro { padding-top: 56px !important; } .intro + .section { padding-top: 0 !important; }
+      .ticker { padding-top: 48px; padding-bottom: 8px; }
+      #work-section .wrap { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 24px; row-gap: 0; }
+      #work-section .work-title { grid-column: 1 / -1 !important; }
+      #work-section .project { display: flex !important; flex-direction: column; align-items: stretch; margin: 0 !important; }
+      #work-section .project + .project { margin-top: 0 !important; }
+      #work-section .project .frame { order: 1; width: 100%; aspect-ratio: 4 / 3 !important; margin: 0 0 20px !important; }
+      #work-section .project .p-text { order: 2; padding: 0 !important; align-self: stretch !important; grid-column: auto !important; }
+      #work-section .p-title { font-size: 1.5rem !important; }
+      #work-section .p-arrow { margin-top: 12px; display: inline-block; }
+      #about .about { align-items: start !important; gap: 0 clamp(32px, 5vw, 80px); }
+      #about .portrait { grid-column: 1 / span 3 !important; }
+      #about .about-text { grid-column: 5 / span 7 !important; padding-top: 0; }
+      #about .about-bio { font-size: clamp(1.375rem, 2vw, 1.75rem) !important; max-width: 28em; }
+      #podcast .pod-desc { max-width: 28em; }
+      .play { margin-top: 0 !important; padding-block: clamp(56px, 6vw, 88px) !important; }
+      .footer-row { margin-top: 56px !important; }
+    }
+    @media (max-width: 899px) { .section { padding-block: 56px !important; } .project + .project { margin-top: 40px; } }
   </style>
 </head>
 <body>
