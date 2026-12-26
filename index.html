@@ -535,6 +535,9 @@
     .hero-ticker .tk-track { animation-duration: 56s; }
     @media (min-width: 900px) { .hero-inner { padding-bottom: 112px !important; } .hero-toggle { bottom: 88px !important; } }
     @media (max-width: 899px) { .hero-ticker { position: relative; background: none; padding-block: 28px 20px; } }
+  
+    .hero-role { font-size: clamp(0.9375rem, 1.1vw, 1.0625rem); color: rgba(248,249,251,0.78); margin-bottom: clamp(14px, 1.6vw, 22px); letter-spacing: -0.005em; }
+    .hero-foot { margin-top: clamp(24px, 2.6vw, 36px) !important; }
   </style>
 </head>
 <body>
@@ -579,13 +582,13 @@
   </div>
   <div class="hero-scrim"></div>
   <div class="hero-inner wrap">
+    <p class="hero-role">VP of Product Design at Botim, Dubai</p>
     <h1 class="hero-title">
       <span class="line"><span>I lead design.</span></span>
       <span class="line"><span>I build products.</span></span>
       <span class="line"><span>I explore what's next.</span></span>
     </h1>
     <div class="hero-foot">
-      <p class="hero-sub">VP of Product Design at Botim. Based in Dubai.</p>
       <p class="hero-cta"><a class="hero-btn" href="#work-section">Explore my work <svg class="ico down" aria-hidden="true"><use href="#i-next"/></svg></a></p>
     </div>
   </div>
