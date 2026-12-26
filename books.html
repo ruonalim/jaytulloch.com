@@ -55,6 +55,19 @@
     .bk .cv { border-radius: 12px; box-shadow: 0 1px 2px rgba(18,20,26,.08), 0 8px 24px rgba(18,20,26,.10); transition: transform .35s cubic-bezier(.34,1.56,.64,1), box-shadow .35s; }
     .bk:hover .cv { transform: translateY(-4px); box-shadow: 0 2px 4px rgba(18,20,26,.08), 0 16px 36px rgba(18,20,26,.14); }
     .bk:active .cv { transform: scale(.97); }
+
+    dialog { border-radius: 28px; }
+    dialog[open] { animation: dlgIn .6s var(--spring-lin) both; transform-origin: var(--ox, 50%) var(--oy, 50%); }
+    dialog[open]::backdrop { animation: bdIn .35s ease both; }
+    dialog.closing { animation: dlgOut .22s ease both !important; } dialog.closing::backdrop { animation: bdOut .22s ease both !important; }
+    @keyframes dlgIn { from { opacity: 0; transform: scale(.55); } to { opacity: 1; transform: none; } }
+    @keyframes dlgOut { to { opacity: 0; transform: scale(.9); } }
+    @keyframes bdIn { from { opacity: 0; } } @keyframes bdOut { to { opacity: 0; } }
+    @media (max-width: 640px) { dialog { margin: auto 0 0; width: 100%; max-width: none; border-radius: 28px 28px 0 0; }
+      dialog[open] { animation: sheetUp .7s var(--spring-lin) both; } dialog.closing { animation: sheetDown .24s ease both !important; }
+      @keyframes sheetUp { from { transform: translateY(100%); } to { transform: none; } } @keyframes sheetDown { to { transform: translateY(100%); } } }
+    .bk-tabs { position: relative; } .bk-tabs .ind { position: absolute; left: 0; bottom: 0; height: 2px; background: var(--ink); border-radius: 1px; transition: transform .6s var(--spring-lin), width .6s var(--spring-lin); }
+    .bk-tabs button[aria-pressed="true"] { text-decoration: none !important; }
 </style>
 </head>
 <body class="bk-page">
@@ -84,8 +97,6 @@
     document.getElementById('d-img').src = '/media/books/' + b.cv + '.webp'; document.getElementById('d-t').textContent = b.t; document.getElementById('d-a').textContent = b.a + (b.y ? ', ' + b.y : '');
     document.getElementById('d-d').textContent = b.d || ''; document.getElementById('d-s').textContent = b.s || ''; if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
   }
-  document.getElementById('d-close').onclick = function () { dlg.close(); };
-  dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
   function render() {
     list.innerHTML = ''; cats.innerHTML = '';
     document.querySelectorAll('.bk-tabs button').forEach(function (x) { x.setAttribute('aria-pressed', x.dataset.tab === tab); });
@@ -102,6 +113,19 @@
   }
   document.querySelectorAll('.bk-tabs button').forEach(function (x) { x.onclick = function () { tab = x.dataset.tab; cat = 'all'; render(); }; });
   fetch('/media/books/books.json').then(function (r) { return r.json(); }).then(function (j) { B = j; render(); });
+
+  /* motion: dialog springs out of the tapped cover, closes softly; tab underline slides */
+  (function () {
+    var oOpen = open;
+    document.addEventListener('click', function (e) { var k = e.target.closest('.bk'); if (k) { var r = k.getBoundingClientRect(); dlg.style.setProperty('--ox', (r.left + r.width / 2) + 'px'); dlg.style.setProperty('--oy', (r.top + r.height / 2) + 'px'); } }, true);
+    function soft() { if (!dlg.open) return; dlg.classList.add('closing'); setTimeout(function () { dlg.classList.remove('closing'); dlg.close(); }, 200); }
+    document.getElementById('d-close').onclick = soft;
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) soft(); });
+    dlg.addEventListener('cancel', function (e) { e.preventDefault(); soft(); });
+    var tabs = document.querySelector('.bk-tabs'), ind = document.createElement('i'); ind.className = 'ind'; tabs.appendChild(ind);
+    function place() { var on = tabs.querySelector('[aria-pressed="true"]'); if (!on) return; ind.style.width = on.offsetWidth + 'px'; ind.style.transform = 'translateX(' + on.offsetLeft + 'px)'; }
+    tabs.addEventListener('click', function () { setTimeout(place, 0); }); addEventListener('resize', place); setTimeout(place, 50); (document.fonts && document.fonts.ready || Promise.resolve()).then(place);
+  })();
 })();
 </script>
 <script defer src="/_vercel/insights/script.js"></script>

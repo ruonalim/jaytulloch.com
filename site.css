@@ -299,3 +299,19 @@ a.project:active { transform: scale(.985); }
 .site-cta { position: fixed; left: 16px; right: 16px; bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 80; display: none; align-items: center; justify-content: center; height: 54px; border-radius: var(--r-btn); background: var(--ink); color: var(--paper); font-weight: 600; font-size: 1rem; letter-spacing: -.01em; box-shadow: 0 10px 30px rgba(18,20,26,.28); transform: translateY(140%); transition: transform .5s var(--spring); }
 .site-cta.show { transform: none; }
 @media (max-width: 820px) { .site-cta { display: flex; } body { padding-bottom: 0; } }
+
+
+/* ── Motion: springs, shared transitions (Family and Airbnb) ── */
+:root { --spring-lin: linear(0, .009, .035 2.1%, .141 4.4%, .723 12.9%, .938 16.7%, 1.017 19.4%, 1.077 22.4%, 1.121 25.8%, 1.126 27.4%, 1.119 29.2%, 1.07 33.6%, 1.026 38.3%, 1.007 42.9%, .998 48.5%, 1 62%, 1); }
+::view-transition-old(root) { animation: vtOut .28s cubic-bezier(.4, 0, 1, 1) both; }
+::view-transition-new(root) { animation: vtIn .7s var(--spring-lin) both; }
+@keyframes vtOut { to { opacity: 0; transform: scale(.97); filter: blur(6px); } }
+@keyframes vtIn { from { opacity: 0; transform: translateY(28px) scale(1.01); filter: blur(6px); } }
+/* menu opens as a sheet dropping from the top, links spring in */
+.site-menu, .menu { clip-path: inset(0 0 100% 0 round 0 0 32px 32px); opacity: 1 !important; transition: clip-path .6s var(--spring-lin), visibility 0s .6s !important; }
+.site-menu.open, .menu.open { clip-path: inset(0 0 0 0 round 0 0 0 0); transition: clip-path .7s var(--spring-lin), visibility 0s !important; }
+.site-menu-links a, .menu-links a { transform: translateY(40px) !important; transition: opacity .5s ease, transform .8s var(--spring-lin) !important; transition-delay: calc(var(--i) * 55ms + 120ms) !important; }
+.site-menu.open .site-menu-links a, .menu.open .menu-links a { transform: none !important; }
+/* floating bar springs on */
+.site-cta { transition: transform .7s var(--spring-lin) !important; }
+@media (prefers-reduced-motion: reduce) { .site-menu, .menu { transition: none !important; } ::view-transition-old(root), ::view-transition-new(root) { animation: none; } }
