@@ -48,7 +48,14 @@
     dialog p { margin-top: 20px; color: var(--ink-2); text-wrap: pretty; }
     dialog .d-x { margin-top: 28px; text-decoration: underline; text-underline-offset: 6px; }
     .bk-page .site-foot { margin-top: var(--section); }
-  </style>
+  
+    /* BTI-style shelf: one grid, soft covers, title and author beneath */
+    .bk-cats, .bk-group h2 { display: none !important; }
+    .bk-group + .bk-group .bk-grid { margin-top: clamp(40px, 5vw, 56px); }
+    .bk .cv { border-radius: 12px; box-shadow: 0 1px 2px rgba(18,20,26,.08), 0 8px 24px rgba(18,20,26,.10); transition: transform .35s cubic-bezier(.34,1.56,.64,1), box-shadow .35s; }
+    .bk:hover .cv { transform: translateY(-4px); box-shadow: 0 2px 4px rgba(18,20,26,.08), 0 16px 36px rgba(18,20,26,.14); }
+    .bk:active .cv { transform: scale(.97); }
+</style>
 </head>
 <body class="bk-page">
 <a class="skip" href="#main" style="position:absolute;left:-999px">Skip to content</a>
@@ -70,7 +77,7 @@
   function card(b) {
     var el = document.createElement('button'); el.type = 'button'; el.className = 'bk';
     var cv = document.createElement('div'); cv.className = 'cv'; var i = document.createElement('img'); i.loading = 'lazy'; i.alt = ''; i.src = '/media/books/' + b.cv + '.webp'; i.onerror = function () { i.remove(); cv.style.cssText = 'display:flex;align-items:flex-end;padding:12px;font-size:0.8125rem;line-height:1.25'; cv.textContent = b.t; }; cv.appendChild(i);
-    var t = document.createElement('b'); t.textContent = b.t; var a = document.createElement('span'); a.textContent = b.a + (b.y ? ', ' + b.y : '');
+    var t = document.createElement('b'); t.textContent = b.t; var a = document.createElement('span'); a.textContent = b.a + (b.y ? ' \u00b7 ' + b.y : '');
     el.append(cv, t, a); el.onclick = function () { open(b); }; return el;
   }
   function open(b) {
@@ -82,7 +89,7 @@
   function render() {
     list.innerHTML = ''; cats.innerHTML = '';
     document.querySelectorAll('.bk-tabs button').forEach(function (x) { x.setAttribute('aria-pressed', x.dataset.tab === tab); });
-    document.getElementById('sub').textContent = tab === 'jay' ? 'The books on my shelf, grouped by what they help with.' : 'Written by guests of the Beyond the Interface podcast.';
+    document.getElementById('sub').textContent = tab === 'jay' ? 'The books I read to lead better.' : 'Written by guests of the Beyond the Interface podcast.';
     if (tab === 'club') { var g = document.createElement('div'); g.className = 'bk-grid'; B.show.forEach(function (b) { g.appendChild(card(b)); }); list.appendChild(g); return; }
     [{ id: 'all', name: 'All' }].concat(B.cats).forEach(function (c) {
       var x = document.createElement('button'); x.type = 'button'; x.textContent = c.name; x.setAttribute('aria-pressed', cat === c.id); x.onclick = function () { cat = c.id; render(); }; cats.appendChild(x);

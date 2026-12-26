@@ -1,0 +1,19 @@
+/* ── Interaction layer: Airbnb and Family app feel ──
+   big radii, springy press states, soft sheets, one floating action bar */
+:root { --r-btn: 14px; --r-card: 22px; --spring: cubic-bezier(0.34, 1.56, 0.64, 1); }
+.btn-subscribe, .stage-go, .pod-play, .hero-cta, .hero-btn, .hero .btn, a.btn, button.btn { border-radius: var(--r-btn) !important; }
+a, button { -webkit-tap-highlight-color: transparent; }
+.btn-subscribe, .stage-go, .pod-play, .hero-cta, .hero-btn, a.btn, button.btn, .site-menu-btn, .site-cta { transition: transform .3s var(--spring), background-color .2s, opacity .2s; }
+.btn-subscribe:active, .stage-go:active, .pod-play:active, .hero-cta:active, .hero-btn:active, a.btn:active, button.btn:active, .site-cta:active { transform: scale(.96); }
+.project, .project-frame, .cs-frame, .frame, figure.cs-fig, .cs-img, .cs-shot { border-radius: var(--r-card); overflow: hidden; }
+.project { transition: transform .45s var(--spring); }
+a.project:active { transform: scale(.985); }
+@media (hover: hover) { a.project:hover { transform: translateY(-4px); } }
+.cs-gate-card { border-radius: 24px !important; }
+.cs-gate-card button, .cs-gate-card input { border-radius: var(--r-btn) !important; }
+.site-menu { border-radius: 0; }
+.site-menu-links a:active { transform: scale(.98); opacity: .7; }
+/* floating action bar, bottom of phone screens */
+.site-cta { position: fixed; left: 16px; right: 16px; bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 80; display: none; align-items: center; justify-content: center; height: 54px; border-radius: var(--r-btn); background: var(--ink); color: var(--paper); font-weight: 600; font-size: 1rem; letter-spacing: -.01em; box-shadow: 0 10px 30px rgba(18,20,26,.28); transform: translateY(140%); transition: transform .5s var(--spring); }
+.site-cta.show { transform: none; }
+@media (max-width: 820px) { .site-cta { display: flex; } body { padding-bottom: 0; } }

@@ -21,3 +21,11 @@
   m.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && m.classList.contains('open')) set(false); });
 })();
+
+/* floating "Let's talk" bar on phones, after the first screen, hidden on the contact page and while the menu is open */
+(function () {
+  if (/\/contact$/.test(location.pathname.replace(/\.html$/, '')) || document.querySelector('#cs-gate')) return;
+  var a = document.createElement('a'); a.className = 'site-cta'; a.href = '/contact'; a.textContent = "Let\u2019s talk"; document.body.appendChild(a);
+  function upd() { var open = document.querySelector('.site-menu.open, .menu.open'); a.classList.toggle('show', scrollY > innerHeight * 0.8 && !open && (innerHeight + scrollY) < document.documentElement.scrollHeight - 160); }
+  addEventListener('scroll', upd, { passive: true }); upd();
+})();

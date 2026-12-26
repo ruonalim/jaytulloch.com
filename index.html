@@ -563,7 +563,17 @@
       #podcast .pod-desc { margin-top: 0; }
     }
     @media (max-width: 899px) { #podcast { padding-block: 40px !important; } #podcast .pod-desc { margin-top: 12px; } }
+
+    .books-strip .bk { display: block; aspect-ratio: auto; background: none; border-radius: 0; overflow: visible; }
+    .books-strip .cv { display: block; aspect-ratio: 2/3; border-radius: 12px; overflow: hidden; background: var(--paper-2); box-shadow: 0 1px 2px rgba(18,20,26,.08), 0 8px 24px rgba(18,20,26,.10); transition: transform .35s cubic-bezier(.34,1.56,.64,1); }
+    .books-strip .bk:hover .cv { transform: translateY(-4px); } .books-strip .bk:active .cv { transform: scale(.97); }
+    .books-strip b { display: block; margin-top: 12px; font-weight: 500; font-size: .9rem; line-height: 1.25; }
+    .books-strip em { display: block; font-style: normal; margin-top: 2px; color: var(--muted); font-size: .8125rem; }
+    /* stats: company underneath, stronger numerals */
+    .figures dt { font-weight: 600; letter-spacing: -.045em; }
+    .figures dd span { display: block; margin-top: 6px; font-family: var(--mono); font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; color: var(--ink); opacity: .6; }
 </style>
+<link rel="stylesheet" href="/interact.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -630,8 +640,8 @@
     <div class="wrap">
       <dl class="figures" id="metrics">
         <div><dt>80M+</dt><dd>People reached</dd></div>
-        <div><dt>$7M</dt><dd>Transaction volume <span>Kraken neobank, first eight weeks</span></dd></div>
-        <div><dt>150%</dt><dd>Subscription growth <span>Careem Plus, first quarter</span></dd></div>
+        <div><dt>$7M</dt><dd>Transaction volume <span>Kraken</span></dd></div>
+        <div><dt>150%</dt><dd>Subscription growth <span>Careem</span></dd></div>
         <div><dt>25+</dt><dd>People led</dd></div>
       </dl>
     </div>
@@ -722,8 +732,8 @@
     <section class="section" id="books" aria-labelledby="books-h">
     <div class="wrap">
       <h2 class="display" id="books-h">Books.</h2>
-      <p class="books-intro">What I read to lead better. Fifty-plus books on design, product and leadership.</p>
-      <div class="books-strip"><a href="/books" class="bk"><img src="/media/books/14625676.webp" alt="Design That Scales by Dan Mall" loading="lazy" width="160" height="240"></a><a href="/books" class="bk"><img src="/media/books/8253809.webp" alt="Articulating Design Decisions by Tom Greever" loading="lazy" width="160" height="240"></a><a href="/books" class="bk"><img src="/media/books/8954388.webp" alt="Discussing Design by Adam Connor and Aaron Irizarry" loading="lazy" width="160" height="240"></a><a href="/books" class="bk"><img src="/media/books/x-couldwell.webp" alt="Laying the Foundations by Andrew Couldwell" loading="lazy" width="160" height="240"></a><a href="/books" class="bk"><img src="/media/books/7730689.webp" alt="Work for Money, Design for Love by David Airey" loading="lazy" width="160" height="240"></a><a href="/books" class="bk"><img src="/media/books/14712317.webp" alt="Innovation by Design by Thomas Lockwood and Edgar Papke" loading="lazy" width="160" height="240"></a></div>
+      <p class="books-intro">The books I read to lead better.</p>
+      <div class="books-strip"><a href="/books" class="bk"><span class="cv"><img src="/media/books/14625676.webp" alt="" loading="lazy" width="160" height="240"></span><b>Design That Scales</b><em>Dan Mall</em></a><a href="/books" class="bk"><span class="cv"><img src="/media/books/8253809.webp" alt="" loading="lazy" width="160" height="240"></span><b>Articulating Design Decisions</b><em>Tom Greever</em></a><a href="/books" class="bk"><span class="cv"><img src="/media/books/8954388.webp" alt="" loading="lazy" width="160" height="240"></span><b>Discussing Design</b><em>Adam Connor and Aaron Irizarry</em></a><a href="/books" class="bk"><span class="cv"><img src="/media/books/x-couldwell.webp" alt="" loading="lazy" width="160" height="240"></span><b>Laying the Foundations</b><em>Andrew Couldwell</em></a><a href="/books" class="bk"><span class="cv"><img src="/media/books/7730689.webp" alt="" loading="lazy" width="160" height="240"></span><b>Work for Money, Design for Love</b><em>David Airey</em></a><a href="/books" class="bk"><span class="cv"><img src="/media/books/14712317.webp" alt="" loading="lazy" width="160" height="240"></span><b>Innovation by Design</b><em>Thomas Lockwood and Edgar Papke</em></a></div>
       <a class="link" href="/books">See the shelf <svg class="ico" aria-hidden="true"><use href="#i-out"/></svg></a>
     </div>
   </section>
@@ -925,5 +935,6 @@
   (function () { var a = $('email-link'); if (a) a.href = 'mailto:' + atob('bXJAamF5dHVsbG9jaC5jb20='); })();
 })();
 </script>
+<script src="/site-menu.js" defer></script>
 </body>
 </html>
