@@ -287,7 +287,8 @@ html:root, html[data-theme] { --hot: #151513; --hot-soft: rgba(248, 249, 251, 0.
 a, button { -webkit-tap-highlight-color: transparent; }
 .btn-subscribe, .stage-go, .pod-play, .hero-cta, .hero-btn, a.btn, button.btn, .site-menu-btn, .site-cta { transition: transform .3s var(--spring), background-color .2s, opacity .2s; }
 .btn-subscribe:active, .stage-go:active, .pod-play:active, .hero-cta:active, .hero-btn:active, a.btn:active, button.btn:active, .site-cta:active { transform: scale(.96); }
-.project, .project-frame, .cs-frame, .frame, figure.cs-fig, .cs-img, .cs-shot { border-radius: var(--r-card); overflow: hidden; }
+.project .frame, .project-frame, .cs-frame, figure.cs-fig, .cs-img, .cs-shot { border-radius: var(--r-card); overflow: hidden; }
+.project, .project .p-text { overflow: visible; }
 .project { transition: transform .45s var(--spring); }
 a.project:active { transform: scale(.985); }
 @media (hover: hover) { a.project:hover { transform: translateY(-4px); } }
