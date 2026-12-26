@@ -1,0 +1,515 @@
+{
+ "cats": [
+  {
+   "id": "design",
+   "name": "Design craft",
+   "ask": "What makes a design system succeed?"
+  },
+  {
+   "id": "product",
+   "name": "Product",
+   "ask": "How do I earn a seat at the table with product and engineering?"
+  },
+  {
+   "id": "lead",
+   "name": "Leadership",
+   "ask": "How should I build and lead a design team?"
+  },
+  {
+   "id": "strategy",
+   "name": "Strategy and AI",
+   "ask": "How do I learn how the business makes money?"
+  },
+  {
+   "id": "cx",
+   "name": "Research and CX",
+   "ask": "How do I make the case for research?"
+  },
+  {
+   "id": "mind",
+   "name": "Money and mindset",
+   "ask": "How do I move from senior designer to design lead?"
+  }
+ ],
+ "jay": [
+  {
+   "t": "Design That Scales",
+   "a": "Dan Mall",
+   "c": "design",
+   "d": "Building a design system practice that holds up as a company grows.",
+   "cv": 14625676,
+   "s": "Dan Mall explains how to build a design system practice that lasts as a company grows. The book is less about component libraries and more about people and process: how designers and engineers collaborate, how to get buy-in, how to evolve the system over time, and how to keep it useful rather than a rulebook nobody follows."
+  },
+  {
+   "t": "Articulating Design Decisions",
+   "a": "Tom Greever",
+   "c": "design",
+   "d": "How to explain and defend design choices to stakeholders.",
+   "cv": 8253809,
+   "s": "Tom Greever teaches designers how to explain the reasoning behind their work to stakeholders. He covers understanding what the stakeholder cares about, listening before defending, using a few reliable techniques to frame decisions, and staying calm when feedback is poor. The aim is fewer arguments about taste and more conversations about the user and the business."
+  },
+  {
+   "t": "Discussing Design",
+   "a": "Adam Connor and Aaron Irizarry",
+   "c": "design",
+   "d": "How to give and receive better design critique.",
+   "cv": 8954388,
+   "s": "Adam Connor and Aaron Irizarry show how to give and receive useful critique. They separate critique from opinion, explain how to ask good questions, set the goals the work should be judged against, and run sessions that make the work better. The book includes strategies for teams, difficult conversations and critique at different stages."
+  },
+  {
+   "t": "Laying the Foundations",
+   "a": "Andrew Couldwell",
+   "c": "design",
+   "d": "A guide to building design systems from the foundations up.",
+   "cv": "x-couldwell",
+   "s": "Andrew Couldwell's guide to design systems starts from first principles. It covers colour, typography, spacing, layout, and the logic that links them, so a system is built on clear foundations rather than a pile of components. It is a practical starting point for designers who want consistency that scales."
+  },
+  {
+   "t": "Work for Money, Design for Love",
+   "a": "David Airey",
+   "c": "design",
+   "d": "Answers to common questions about starting and running a design business.",
+   "cv": 7730689,
+   "s": "David Airey answers the questions designers ask when they start or run their own studio. Topics include finding clients, pricing, contracts, building a reputation, handling difficult clients, and keeping the work enjoyable. It is a frank, practical guide to making a living from design without losing what drew you to it."
+  },
+  {
+   "t": "Innovation by Design",
+   "a": "Thomas Lockwood and Edgar Papke",
+   "c": "design",
+   "d": "How design thinking drives innovation inside organisations.",
+   "cv": 14712317,
+   "s": "Thomas Lockwood and Edgar Papke explore how design thinking helps organisations innovate. Through case studies and expert contributions they show how to put people at the centre, prototype early, and build a culture where design informs strategy. It is aimed at leaders who want design to shape the business, not just decorate it."
+  },
+  {
+   "t": "Design Thinking",
+   "a": "Thomas Lockwood",
+   "c": "design",
+   "d": "Integrating innovation, customer experience and brand value.",
+   "cv": 13069996,
+   "s": "Thomas Lockwood edits a collection that links design thinking to innovation, customer experience and brand value. Contributors explain how to apply design methods across a company, how to measure their effect, and how to connect creative work to business results, with examples from organisations that did it."
+  },
+  {
+   "t": "The Creative Act",
+   "a": "Rick Rubin",
+   "c": "design",
+   "d": "Reflections on creativity and the habits behind making good work.",
+   "cv": 13316390,
+   "s": "Rick Rubin offers a series of short reflections on creativity as a way of being rather than a technique. He writes about paying attention, working with intuition, handling doubt, and knowing when something is finished. The book is more a collection of ideas to return to than a step-by-step method."
+  },
+  {
+   "t": "LiftOff!",
+   "a": "Chris Avore and Russ Unger",
+   "c": "design",
+   "d": "How to launch teams and projects so they start well.",
+   "cv": 10213391,
+   "s": "Chris Avore and Russ Unger show how to launch design teams, projects and relationships well. They cover setting expectations, defining roles, agreeing how the team works, and the first conversations that shape trust. The idea is that a strong start prevents many later problems."
+  },
+  {
+   "t": "The User Experience Team of One",
+   "a": "Leah Buley",
+   "c": "design",
+   "d": "How to do strong UX work when you are the only one.",
+   "cv": 13221920,
+   "s": "Leah Buley's guide for people who are the only UX practitioner in an organisation. It shows how to choose lightweight methods, make the most of limited time, win support from colleagues, and build a reputation for useful work. It is practical, with a toolkit of research and design methods sized for one person."
+  },
+  {
+   "t": "Inspired",
+   "a": "Marty Cagan",
+   "c": "product",
+   "d": "How to create tech products customers love.",
+   "s": "Marty Cagan describes how strong product companies discover and build products customers love. He covers the roles in a product team, how to find a solution that is valuable, usable, feasible and viable, and how to work with engineering and design as equals. It argues against feature factories and for empowered teams solving real problems."
+  },
+  {
+   "t": "Empowered",
+   "a": "Marty Cagan and Chris Jones",
+   "c": "product",
+   "d": "How to build teams that deliver extraordinary products.",
+   "cv": 10847862,
+   "s": "Marty Cagan and Chris Jones look at how leaders create product teams that deliver. They explain the shift from teams that execute orders to teams trusted with problems to solve, and what product leaders must do to make that safe: set clear objectives, coach, hire well, and build a culture where teams can take responsibility."
+  },
+  {
+   "t": "Transformed",
+   "a": "Marty Cagan",
+   "c": "product",
+   "d": "Moving a company to the product operating model.",
+   "cv": 15102388,
+   "s": "Marty Cagan explains how companies move to a modern product operating model. He describes what changes in how teams are organised, how decisions are made, and how leadership works, and he draws on examples of companies that made the shift and the mistakes that held others back."
+  },
+  {
+   "t": "The Lean Startup",
+   "a": "Eric Ries",
+   "c": "product",
+   "d": "Building products through fast experiments and validated learning.",
+   "cv": 7104760,
+   "s": "Eric Ries presents a method for building products under uncertainty. The core loop is build, measure, learn: turn ideas into a minimum viable product, test with real customers, and use evidence to decide whether to persevere or pivot. It encourages small experiments and measuring real progress instead of vanity numbers."
+  },
+  {
+   "t": "Continuous Discovery Habits",
+   "a": "Teresa Torres",
+   "c": "product",
+   "d": "Weekly customer touchpoints that shape product decisions.",
+   "cv": 11136152,
+   "s": "Teresa Torres lays out a weekly practice for product teams. They interview customers regularly, map opportunities, and test ideas with small experiments, so decisions stay connected to real needs. The book introduces the opportunity solution tree as a way to link outcomes, opportunities and solutions."
+  },
+  {
+   "t": "Working Backwards",
+   "a": "Colin Bryar and Bill Carr",
+   "c": "product",
+   "d": "Insights and stories from inside Amazon's product process.",
+   "cv": 10297403,
+   "s": "Colin Bryar and Bill Carr, two long-time Amazon executives, describe how Amazon builds products. They explain mechanisms such as the press release and FAQ written before building, the six-page narrative memo, and the focus on working back from the customer, with stories from products such as Kindle and Prime."
+  },
+  {
+   "t": "Build",
+   "a": "Tony Fadell",
+   "c": "product",
+   "d": "An unorthodox guide to making things worth making.",
+   "cv": 12742378,
+   "s": "Tony Fadell shares lessons from building products and companies, including the iPod and the Nest thermostat. He writes about managing yourself, managing others and managing a product, covering topics like career choices, finding good ideas, working with difficult people, and when to walk away."
+  },
+  {
+   "t": "Fall in Love with the Problem, Not the Solution",
+   "a": "Uri Levine",
+   "c": "product",
+   "d": "Lessons on building a business around a real problem.",
+   "cv": 13206314,
+   "s": "Uri Levine, co-founder of Waze, argues that successful businesses start with a real problem worth solving, not an attachment to a particular idea. He shares lessons from his startups on learning from failure, dealing with change, and staying flexible about the solution while staying committed to the problem."
+  },
+  {
+   "t": "Trustworthy Online Controlled Experiments",
+   "a": "Ron Kohavi, Diane Tang and Ya Xu",
+   "c": "product",
+   "d": "A practical guide to A/B testing.",
+   "cv": 15265018,
+   "s": "Ron Kohavi, Diane Tang and Ya Xu give a practical guide to A/B testing, drawing on experience at large tech companies. It covers designing experiments, choosing metrics, avoiding common pitfalls, and building a culture and platform for running them at scale, so decisions are based on trustworthy evidence."
+  },
+  {
+   "t": "The Making of a Manager",
+   "a": "Julie Zhuo",
+   "c": "lead",
+   "d": "What to do when everyone looks to you for answers.",
+   "cv": 8805106,
+   "s": "Julie Zhuo, a former Facebook design executive, writes for new managers. She covers what a manager's job really is, how to run one-on-ones, give feedback, build a team, handle conflict and grow as a leader, using plain language and personal stories. It focuses on becoming effective in the role, not having all the answers."
+  },
+  {
+   "t": "Multipliers",
+   "a": "Liz Wiseman",
+   "c": "lead",
+   "d": "How the best leaders make everyone smarter.",
+   "cv": 9265081,
+   "s": "Liz Wiseman contrasts leaders who amplify the intelligence of the people around them with those who diminish it. She describes the habits of each type, shows how well-meaning managers can become diminishers, and offers practical steps to draw out the best thinking from a team."
+  },
+  {
+   "t": "Radical Candor",
+   "a": "Kim Scott",
+   "c": "lead",
+   "d": "Caring personally while challenging directly.",
+   "cv": 8088432,
+   "s": "Kim Scott offers a framework for management based on caring personally while challenging directly. She contrasts it with ruinous empathy, obnoxious aggression and manipulative insincerity, and gives advice on giving feedback, building trust, and creating a team that does great work."
+  },
+  {
+   "t": "Trillion Dollar Coach",
+   "a": "Eric Schmidt, Jonathan Rosenberg and Alan Eagle",
+   "c": "lead",
+   "d": "The leadership playbook of Bill Campbell.",
+   "cv": 8797805,
+   "s": "Eric Schmidt, Jonathan Rosenberg and Alan Eagle describe the leadership approach of Bill Campbell, coach to leaders at Google, Apple and others. Principles include putting people first, building a strong team, creating community, and being honest and supportive, illustrated with stories from the people he coached."
+  },
+  {
+   "t": "The First 90 Days",
+   "a": "Michael D. Watkins",
+   "c": "lead",
+   "d": "Proven strategies for getting up to speed in a new role.",
+   "cv": 863960,
+   "s": "Michael D. Watkins gives a framework for starting a new leadership role. It covers preparing for the transition, learning fast, securing early wins, aligning goals and building a team and alliances. The book is built around the idea that the first three months strongly shape long-term success."
+  },
+  {
+   "t": "Your Next Move",
+   "a": "Michael D. Watkins",
+   "c": "lead",
+   "d": "The leader's guide to navigating major career transitions.",
+   "cv": 9417485,
+   "s": "Michael D. Watkins extends his transition work to the big moves in a leader's career, such as a promotion, a new company or a move into a broader role. He offers guidance on preparing, picking up the new context, building relationships and avoiding the traps that come with each type of change."
+  },
+  {
+   "t": "Making Things Special",
+   "a": "Hillel Cooperman and Jenny Lam",
+   "c": "lead",
+   "d": "Tech design leadership from the trenches.",
+   "cv": 10649725,
+   "s": "Hillel Cooperman and Jenny Lam share lessons on leading design teams in technology, based on their own experience. The book looks at how to build a team, work with other functions, set a vision, and keep a focus on craft and quality while meeting the demands of a business."
+  },
+  {
+   "t": "Principles: Life and Work",
+   "a": "Ray Dalio",
+   "c": "lead",
+   "d": "A radical approach to decisions and building a team culture.",
+   "cv": 8315355,
+   "s": "Ray Dalio sets out the principles he developed from running Bridgewater. Part one is his life story, part two covers life principles such as embracing reality and learning from mistakes, and part three covers work principles on building a culture of radical honesty, thoughtful disagreement and decisions made through believability."
+  },
+  {
+   "t": "The Diary of a CEO",
+   "a": "Steven Bartlett",
+   "c": "lead",
+   "d": "Laws of business and life from the host of the podcast.",
+   "cv": 15208285,
+   "s": "Steven Bartlett shares lessons on business and life that grew out of his experience as an entrepreneur and podcast host. The book is organised as a set of laws covering topics such as mindset, work, relationships and communication, with stories from his career and from guests on his show."
+  },
+  {
+   "t": "Amp It Up",
+   "a": "Frank Slootman",
+   "c": "lead",
+   "d": "Leading, hiring, competing and winning in a world of change.",
+   "cv": 12406562,
+   "s": "Frank Slootman, the CEO who led companies such as Data Domain, ServiceNow and Snowflake, writes about leading with urgency and high standards. He covers hiring, setting the pace, focus, and the expectation of intensity, arguing that leaders should raise the level of performance and not tolerate complacency."
+  },
+  {
+   "t": "Blue Ocean Strategy",
+   "a": "W. Chan Kim and Renee Mauborgne",
+   "c": "strategy",
+   "d": "How to create uncontested market space.",
+   "s": "W. Chan Kim and Renee Mauborgne argue that companies should stop competing in crowded markets, the red oceans, and instead create new demand in uncontested space. They offer tools such as the strategy canvas and the four actions framework to help teams reconstruct market boundaries and make competition irrelevant."
+  },
+  {
+   "t": "Start with Why",
+   "a": "Simon Sinek",
+   "c": "strategy",
+   "d": "How great leaders inspire action.",
+   "cv": 6395237,
+   "s": "Simon Sinek argues that the most inspiring leaders and organisations start with why they do what they do, before explaining how and what. He introduces the golden circle and shows how clarity of purpose builds loyalty, aligns teams and sets companies apart."
+  },
+  {
+   "t": "Genesis",
+   "a": "Henry Kissinger, Craig Mundie and Eric Schmidt",
+   "c": "strategy",
+   "d": "Artificial intelligence, hope and the human spirit.",
+   "cv": 14805568,
+   "s": "Henry Kissinger, Craig Mundie and Eric Schmidt consider how artificial intelligence will change human society. They look at how AI affects knowledge, power, security and what it means to be human, and argue that we need to think about the ethical and practical choices as systems become more capable."
+  },
+  {
+   "t": "Scary Smart",
+   "a": "Mo Gawdat",
+   "c": "strategy",
+   "d": "The future of artificial intelligence and how to shape it.",
+   "cv": 14564986,
+   "s": "Mo Gawdat, a former Google X executive, argues that AI will soon be smarter than humans and that how we behave today shapes what it becomes. He describes the risks and the opportunities and proposes that people should treat AI like a child they are raising, setting good examples through their own conduct."
+  },
+  {
+   "t": "Measuring the User Experience",
+   "a": "Tom Tullis and Bill Albert",
+   "c": "cx",
+   "d": "Collecting, analysing and presenting UX metrics.",
+   "cv": 10262965,
+   "s": "Tom Tullis and Bill Albert present a practical guide to UX metrics. They explain how to choose measures of performance, issues, self-reported satisfaction and behaviour, collect the data, analyse it and present it so it influences decisions. It is a reference for making user experience measurable."
+  },
+  {
+   "t": "Quantifying the User Experience",
+   "a": "Jeff Sauro and James R. Lewis",
+   "c": "cx",
+   "d": "Practical statistics for user research.",
+   "cv": 8712258,
+   "s": "Jeff Sauro and James Lewis explain the statistics used in user research in plain terms. They cover sample sizes, confidence intervals, comparing designs, and how to interpret results from usability tests and surveys, so researchers can make sound claims with small samples."
+  },
+  {
+   "t": "Measuring Customer Experience",
+   "a": "Phil Klaus",
+   "c": "cx",
+   "d": "How to measure customer experience in a way that drives decisions.",
+   "cv": 14331805,
+   "s": "Phil Klaus explains how to measure customer experience in a way that links to business outcomes. The book looks at the limits of common metrics, offers an approach to understanding the customer journey and its impact, and shows how to use measurement to guide decisions and investment."
+  },
+  {
+   "t": "100 Practical Ways to Improve Customer Experience",
+   "a": "Martin Newman and Malcolm McDonald",
+   "c": "cx",
+   "d": "Concrete actions for better customer experience.",
+   "cv": "x-newman",
+   "s": "Martin Newman and Malcolm McDonald provide a collection of concrete actions that organisations can take to improve customer experience. The tips cover areas such as culture, data, journeys, digital channels and service, with the goal of giving readers ideas they can apply straight away."
+  },
+  {
+   "t": "The Forever Transaction",
+   "a": "Robbie Kellman Baxter",
+   "c": "cx",
+   "d": "How to build a subscription model customers never want to leave.",
+   "cv": 10302987,
+   "s": "Robbie Kellman Baxter explains how to build a membership or subscription business that customers keep. She describes how to design the offer, pricing, onboarding and the relationship so that members gain value over time and have little reason to leave."
+  },
+  {
+   "t": "Atomic Habits",
+   "a": "James Clear",
+   "c": "mind",
+   "d": "Tiny changes that compound into remarkable results.",
+   "cv": 12539702,
+   "s": "James Clear shows how small changes compound over time. He sets out a four-step model of cue, craving, response and reward, and gives practical strategies to build good habits and break bad ones, including making habits obvious, attractive, easy and satisfying, and focusing on identity."
+  },
+  {
+   "t": "Millionaire Teacher",
+   "a": "Andrew Hallam",
+   "c": "mind",
+   "d": "The nine rules of wealth you should have learned in school.",
+   "s": "Andrew Hallam, a school teacher who built wealth through simple investing, shares nine rules about money. They include spending less than you earn, avoiding debt, investing in low-cost index funds and staying disciplined through market ups and downs, explained in plain language.",
+   "cv": 13165691
+  },
+  {
+   "t": "Millionaire Expat",
+   "a": "Andrew Hallam",
+   "c": "mind",
+   "d": "How to build wealth while living overseas.",
+   "cv": "x-hallam",
+   "s": "Andrew Hallam explains how people who live and work abroad can build wealth. The book covers the financial issues expats face, such as taxes, currency and retirement, and sets out a straightforward approach to saving and investing in low-cost index funds, regardless of where you live."
+  },
+  {
+   "t": "Happy Sexy Millionaire",
+   "a": "Steven Bartlett",
+   "c": "mind",
+   "d": "Steven Bartlett on building wealth and a good life.",
+   "cv": 12440455,
+   "s": "Steven Bartlett draws on his experience building businesses and talking to successful people to write about wealth and a good life. He shares ideas on mindset, money, relationships and priorities, aiming to help readers think differently about what success means and how to pursue it."
+  },
+  {
+   "t": "The 4-Hour Work Week",
+   "a": "Tim Ferriss",
+   "c": "mind",
+   "d": "Escaping the 9 to 5 and designing a lifestyle you want.",
+   "cv": 539652,
+   "s": "Tim Ferriss argues that you can escape the traditional career path by redesigning work and life. He introduces ideas such as defining your goals, eliminating low-value tasks, automating and outsourcing, and building income that does not depend on your time, so you can spend more of it on what you want."
+  },
+  {
+   "t": "Tools of Titans",
+   "a": "Tim Ferriss",
+   "c": "mind",
+   "d": "Tactics, routines and habits of billionaires and world-class performers.",
+   "cv": 7902475,
+   "s": "Tim Ferriss collects tactics, routines and advice from the people he has interviewed on his podcast. The book is split into healthy, wealthy and wise, and gives short profiles and takeaways from athletes, investors, artists and thinkers that readers can try for themselves."
+  },
+  {
+   "t": "Think Like a Monk",
+   "a": "Jay Shetty",
+   "c": "mind",
+   "d": "Training your mind for peace and purpose every day.",
+   "cv": 10355397,
+   "s": "Jay Shetty draws on his time as a monk to offer practical ways to live with more peace and purpose. He covers letting go of negativity, building routines, understanding your values, practising gratitude and serving others, with exercises readers can use in everyday life."
+  },
+  {
+   "t": "Crushing It!",
+   "a": "Gary Vaynerchuk",
+   "c": "mind",
+   "d": "How great entrepreneurs build their business and influence.",
+   "cv": 8815124,
+   "s": "Gary Vaynerchuk shares stories from entrepreneurs who built businesses and personal brands on social media. He gives advice on finding your passion, creating content on the right platforms, being consistent and patient, and turning attention into a business."
+  },
+  {
+   "t": "Jab, Jab, Jab, Right Hook",
+   "a": "Gary Vaynerchuk",
+   "c": "mind",
+   "d": "How to tell your story in a noisy social world.",
+   "cv": 11955993,
+   "s": "Gary Vaynerchuk explains how to tell your story on social platforms. The idea is to give value several times, the jabs, before making an ask, the right hook, and to tailor content to each platform's culture instead of repeating the same message everywhere."
+  },
+  {
+   "t": "Mastery",
+   "a": "Robert Greene",
+   "c": "mind",
+   "d": "A short guide to mastering a craft.",
+   "cv": 7561012,
+   "s": "Robert Greene explores how people reach the highest level in their field. He describes stages of apprenticeship, finding a mentor, developing social intelligence and creative breakthroughs, and draws on the stories of historical figures to show that mastery comes from deep, sustained practice."
+  },
+  {
+   "t": "The 48 Laws of Power",
+   "a": "Robert Greene",
+   "c": "mind",
+   "d": "A condensed guide to power dynamics.",
+   "cv": 6424160,
+   "s": "Robert Greene distils lessons from history and philosophy into 48 laws about gaining and keeping power. Each law is illustrated with stories of people who followed or ignored it. The book is often read as a study of how power dynamics work in organisations and relationships, and it is best read critically."
+  },
+  {
+   "t": "Meditations",
+   "a": "Marcus Aurelius",
+   "c": "mind",
+   "d": "Private notes on stoic practice and self-command.",
+   "cv": 211529,
+   "s": "A set of private notes written by the Roman emperor Marcus Aurelius as guidance for himself. They return to Stoic ideas such as focusing on what is in your control, accepting what is not, acting with duty and justice, and remembering that life is short. It is a classic on self-command."
+  },
+  {
+   "t": "The Success Principles Workbook",
+   "a": "Jack Canfield",
+   "c": "mind",
+   "d": "An action plan to get from where you are to where you want to be.",
+   "cv": 10213650,
+   "s": "Jack Canfield's companion to The Success Principles, a hands-on workbook that helps readers apply its ideas. Through exercises and prompts it guides you to clarify goals, take responsibility, build habits and plan action, so you move from where you are to where you want to be."
+  },
+  {
+   "t": "The Psychology of Wealth",
+   "a": "Napoleon Hill",
+   "c": "mind",
+   "d": "Napoleon Hill's principles on wealth and mindset.",
+   "s": "A collection of Napoleon Hill's writings on money and mindset. It brings together his principles about belief, desire, persistence and purposeful action as the base for building wealth, with material from his best-known works and extra pieces added by the editors."
+  }
+ ],
+ "show": [
+  {
+   "t": "Think First",
+   "a": "Joe Natoli",
+   "c": "show",
+   "d": "A guide to UX strategy: research, stakeholder questions, requirements and avoiding scope creep.",
+   "y": 2015,
+   "g": 1,
+   "ask": "",
+   "cv": 11474387,
+   "s": "Joe Natoli argues that good UX starts before any screen is drawn. He shows how to ask better questions of stakeholders, uncover real requirements, and gather just enough research to make confident decisions. The book gives practical ways to define the problem, set scope, and push back on scope creep, so teams build the right thing instead of rushing to design."
+  },
+  {
+   "t": "Get Into UX",
+   "a": "Vy Alechnavicius",
+   "c": "show",
+   "d": "A guide to landing your first UX job.",
+   "y": 2021,
+   "g": 1,
+   "ask": "",
+   "cv": 12392631,
+   "s": "A practical guide for anyone trying to land a first UX role. It explains what the job involves, which skills employers look for, how to learn them, and how to build a portfolio that shows your thinking and not only the final screens. It also covers applying, interviewing, and what to expect in the first months on the job."
+  },
+  {
+   "t": "Today Is the Perfect Day to Improve Customer Experiences!",
+   "a": "Lisa D. Dance",
+   "c": "show",
+   "d": "Illustrated true stories of customer experiences gone wrong, and how to put them right.",
+   "y": null,
+   "g": 1,
+   "ask": "",
+   "s": "An illustrated collection of short, true customer experience stories, mostly where things went wrong. Each one points to a simple lesson about listening, empathy and follow-through. It is a light read that makes the case that small, human improvements to everyday interactions change how customers feel about a company."
+  },
+  {
+   "t": "Practical Empathy",
+   "a": "Indi Young",
+   "c": "show",
+   "d": "A people-centred approach to understanding how users reason, so teams can decide and collaborate better.",
+   "y": 2015,
+   "g": 1,
+   "ask": "",
+   "cv": 10439633,
+   "s": "Indi Young shows how to understand people by listening to how they reason and what matters to them, rather than studying what they click. The book covers listening sessions, building a picture of someone's thinking, and using it to help teams make better decisions and work together. Empathy is treated as a skill you practise, not a feeling."
+  },
+  {
+   "t": "Mental Models",
+   "a": "Indi Young",
+   "c": "show",
+   "d": "Tools for uncovering why people do what they do, and designing strategy around it.",
+   "y": 2008,
+   "g": 1,
+   "ask": "",
+   "cv": 5193199,
+   "s": "Indi Young explains how to map the thinking behind people's behaviour, so products and strategy rest on why people act, not only what they do. The method turns interviews into a diagram of the person's thoughts, reactions and guiding principles, which teams can then compare against what they offer to find gaps and opportunities."
+  },
+  {
+   "t": "How to Hear YES More Often",
+   "a": "Leopold Ajami and co-authors",
+   "c": "show",
+   "d": "A multi-author guide to influence and ethical persuasion in business.",
+   "y": 2024,
+   "g": 1,
+   "ask": "",
+   "s": "A multi-author guide to influence and ethical persuasion in business. Each contributor shares frameworks and stories on building trust, understanding what the other side needs, communicating clearly, and making a request people can say yes to. The focus is on persuading without manipulation, so relationships stay intact."
+  }
+ ]
+}

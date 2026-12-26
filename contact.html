@@ -52,6 +52,22 @@
       .ct-two { grid-template-columns: 1fr; }
       .ct-wyg h2 { position: static; margin-bottom: 36px; }
     }
+  
+    /* Calm rewrite: titles above, top-aligned, grids not columns */
+    .ct-hero { padding-top: clamp(112px, 14vw, 160px) !important; }
+    .ct-hero h1 { margin-bottom: 20px !important; }
+    .ct-lead { margin-bottom: 8px; max-width: 34ch; }
+    @media (min-width: 821px) {
+      .ct-grid { align-items: start !important; }
+      .ct-left { align-self: start !important; padding-top: 0 !important; }
+      .ct-video { align-self: start !important; }
+      .ct-video video { aspect-ratio: 4 / 3; object-fit: cover; width: 100%; max-height: 520px; }
+      .ct-two { gap: clamp(32px, 5vw, 80px) !important; }
+      .ct-wyg { display: block !important; }
+      .ct-wyg h2 { margin-bottom: clamp(28px, 3vw, 44px) !important; max-width: 16em; }
+      .ct-wyg ol { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px clamp(24px, 3vw, 48px); list-style: none; padding: 0; }
+    }
+    .ct-sec { padding-top: clamp(64px, 7vw, 104px) !important; }
   </style>
   <script defer src="/_vercel/insights/script.js"></script>
 </head>
