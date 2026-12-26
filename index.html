@@ -545,6 +545,24 @@
     .books-strip .bk { display: block; aspect-ratio: 2/3; background: var(--paper-2); overflow: hidden; border-radius: 6px; }
     .books-strip img { width: 100%; height: 100%; object-fit: cover; display: block; }
     @media (max-width: 720px) { .books-strip { grid-template-columns: repeat(3, 1fr); } .books-strip .bk:nth-child(n+4) { display: none; } }
+
+    /* Review pass: balanced mobile headline, tighter About, slimmer podcast */
+    @media (max-width: 720px) {
+      .hero-title { text-wrap: balance; }
+      .hero-title .line, .hero-title .line > span { display: inline !important; overflow: visible; margin: 0; padding: 0; }
+      .js .hero-title .line > span { transform: none !important; opacity: 0; animation: fadeup 1s var(--ease) .15s forwards !important; }
+      @keyframes fadeup { from { opacity: 0; } to { opacity: 1; } }
+    }
+    @media (min-width: 900px) {
+      #about .about { align-items: center !important; gap: 0 clamp(24px, 3vw, 48px) !important; }
+      #about .portrait { grid-column: 1 / span 4 !important; }
+      #about .about-text { grid-column: 5 / -1 !important; align-self: center; }
+      #podcast { padding-block: clamp(40px, 5vw, 72px) !important; }
+      #podcast .grid { align-items: center; }
+      #podcast .pod-text { align-self: center; }
+      #podcast .pod-desc { margin-top: 0; }
+    }
+    @media (max-width: 899px) { #podcast { padding-block: 40px !important; } #podcast .pod-desc { margin-top: 12px; } }
 </style>
 </head>
 <body>
@@ -717,9 +735,9 @@
         <h2 class="display writing-head" id="writing-h">Writing.</h2>
         <div class="rows-wrap">
           <div class="rows" id="writing-rows" aria-live="polite">
-          <a class="row" href="/writing/your-design-system-is-now-machine-infrastructure-most-teams-still-document-it-for-humans"><time class="mono">27 Jul 2026</time><span class="row-title">Your Design System Is Now Machine Infrastructure. Most Teams Still Document It for Humans.</span><svg class="ico" aria-hidden="true"><use href="#i-out"/></svg></a>
-          <a class="row" href="/writing/micas-july-deadline-is-a-design-problem-not-a-compliance-one-the-onboarding-flow-just-became-the-battleground"><time class="mono">5 Jun 2026</time><span class="row-title">MiCA's July Deadline Is a Design Problem, Not a Compliance One. The Onboarding Flow Just Became the Battleground.</span><svg class="ico" aria-hidden="true"><use href="#i-out"/></svg></a>
-          <a class="row" href="/writing/figma-make-just-made-the-design-file-disposable-most-teams-are-still-treating-it-like-the-source-of-truth"><time class="mono">1 Jun 2026</time><span class="row-title">Figma Make Just Made the Design File Disposable. Most Teams Are Still Treating It Like the Source of Truth.</span><svg class="ico" aria-hidden="true"><use href="#i-out"/></svg></a>
+          <a class="row" href="/writing/your-design-system-is-now-machine-infrastructure-most-teams-still-document-it-for-humans"><time class="mono">27 Jul 2026</time><span class="row-title">Your Design System Is Now Machine Infrastructure</span><svg class="ico" aria-hidden="true"><use href="#i-out"/></svg></a>
+          <a class="row" href="/writing/micas-july-deadline-is-a-design-problem-not-a-compliance-one-the-onboarding-flow-just-became-the-battleground"><time class="mono">5 Jun 2026</time><span class="row-title">MiCA's July Deadline Is a Design Problem</span><svg class="ico" aria-hidden="true"><use href="#i-out"/></svg></a>
+          <a class="row" href="/writing/figma-make-just-made-the-design-file-disposable-most-teams-are-still-treating-it-like-the-source-of-truth"><time class="mono">1 Jun 2026</time><span class="row-title">Figma Make Just Made the Design File Disposable</span><svg class="ico" aria-hidden="true"><use href="#i-out"/></svg></a>
           </div>
           <a class="link rows-all" href="./writing" data-reveal>All writing <svg class="ico" aria-hidden="true"><use href="#i-out"/></svg></a>
         </div>
