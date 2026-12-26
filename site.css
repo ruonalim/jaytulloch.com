@@ -145,7 +145,7 @@ html:root, html[data-theme] { --rule: var(--line); --subtle: #6F6C66; --pad: var
 .subscribe-cta-inner { max-width: 1416px; align-items: end; }
 .subscribe-cta h2 { font-size: clamp(3rem, 9vw, 8.5rem); font-weight: 600; letter-spacing: -0.06em; line-height: 0.9; margin: 0 0 0.3em -0.04em; }
 .subscribe-cta p { color: rgba(248, 249, 251, 0.76); font-size: var(--fs-lead); line-height: 1.36; letter-spacing: -0.012em; }
-.btn-subscribe { background: var(--hot); color: var(--on-night); border-radius: 2px; font-weight: 500; font-family: var(--sans); }
+.btn-subscribe { background: var(--hot); color: var(--on-night); border-radius: 10px; font-weight: 500; font-family: var(--sans); }
 .btn-subscribe:hover { opacity: 1; background: var(--on-night); color: var(--ink); }
 .btn-subscribe svg { fill: currentColor; }
 .subscribe-note { color: rgba(248, 249, 251, 0.5); font-size: 0.875rem; font-weight: 400; }
@@ -264,3 +264,7 @@ html:root, html[data-theme] { --hot: #151513; --hot-soft: rgba(248, 249, 251, 0.
 .article-card:hover .card-title, .featured-card:hover .featured-title, .article-back:hover, article a:hover { color: var(--muted); }
 .site-nav nav .nav-out { display: inline-flex; align-items: baseline; gap: 0.35em; } .site-nav nav .nav-out svg { width: 0.6em; height: 0.6em; }
 @media (max-width: 760px) { .site-nav nav { gap: 16px; font-size: 0.875rem; } }
+
+/* Partner-page aesthetic */
+.btn-subscribe,.stage-go,.pod-play{border-radius:10px !important;}
+.hero-title,h1{font-weight:700;letter-spacing:-.035em;}
