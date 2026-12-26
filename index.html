@@ -584,7 +584,7 @@
     .ai-desc { display: block; margin-top: 6px; color: var(--ink-2); max-width: 36ch; font-size: .9375rem; }
     .ai-card { transition: transform .45s var(--spring, cubic-bezier(.34,1.56,.64,1)); } .ai-card:active { transform: scale(.985); }
     @media (hover: hover) { .ai-card:hover { transform: translateY(-4px); } }
-    @media (max-width: 820px) { .ai-grid { grid-template-columns: 1fr; } .ai-img { aspect-ratio: 16/10; } }
+    @media (max-width: 820px) { .ai-grid { grid-template-columns: 1fr; row-gap: 72px; } .ai-img { aspect-ratio: 16/10; } }
 
     /* One vertical rhythm for every home section */
     :root { --rhythm: clamp(72px, 8vw, 120px); }
