@@ -356,6 +356,39 @@
       .tabs::-webkit-scrollbar { display: none; }
       .tab { flex: none; scroll-snap-align: start; font-size: 1.0625rem; white-space: nowrap; }
     }
+
+    /* ── Desktop refinement: quieter scale, one content column (col 5) ── */
+    @media (min-width: 821px) {
+      :root { --fs-hero: clamp(2.6rem, 5.4vw, 5.25rem); --fs-display: clamp(2rem, 3.5vw, 3.375rem); --fs-title: clamp(1.6rem, 2.5vw, 2.375rem); --fs-statement: clamp(1.4rem, 2.2vw, 2.125rem); --fs-lead: clamp(1.05rem, 1.2vw, 1.1875rem); --section: clamp(72px, 8.5vw, 132px); --pad: clamp(16px, 2vw, 28px); }
+      .wrap { max-width: 1360px; }
+      .hero-title { line-height: 1; letter-spacing: -0.045em; font-weight: 500; margin-left: -0.03em; }
+      .display { font-weight: 500; letter-spacing: -0.045em; line-height: 1; }
+      .hero-sub { grid-column: 1 / span 4; } .hero-meta { grid-column: 5 / span 4; }
+      .statement, .teams, .figures { grid-column: 5 / -1; }
+      .figures dt { font-size: clamp(2rem, 3.3vw, 3.125rem); letter-spacing: -0.045em; }
+      .project { margin-inline: calc(var(--pad) * -1); padding: var(--pad); padding-bottom: calc(var(--pad) * 1.5); }
+      .p-b, .p-c { padding-bottom: var(--pad); }
+      .p-title { font-size: clamp(1.5rem, 2.2vw, 2.125rem); letter-spacing: -0.04em; font-weight: 500; line-height: 1.06; }
+      .p-result b { font-size: clamp(1.9rem, 2.8vw, 2.75rem); letter-spacing: -0.045em; }
+      .p-a .p-head { grid-column: 1 / span 4; } .p-a .p-body { grid-column: 5 / span 6; }
+      .p-b .p-text, .p-c .p-text { grid-column: 1 / span 4; grid-row: 1; align-self: end; }
+      .p-b .frame, .p-c .frame { grid-column: 5 / -1; grid-row: 1; aspect-ratio: 16 / 10.5; }
+      .about { align-items: start; }
+      .portrait { grid-column: 1 / span 3; } .about-text { grid-column: 5 / -1; }
+      .about-bio { font-size: clamp(1.15rem, 1.55vw, 1.5rem); line-height: 1.3; }
+      .facts dt, .pod-stats dt { font-size: clamp(1.5rem, 2vw, 1.875rem); }
+      .ledger-title { grid-column: 1 / span 4; font-weight: 500; letter-spacing: -0.04em; line-height: 1.04; } .ledger, .ledger-foot { grid-column: 5 / -1; }
+      .quotes-title { grid-column: 1 / span 4; margin-bottom: 0; } .quote-lead, .quotes { grid-column: 5 / -1; }
+      .writing-head { grid-column: 1 / span 4; } .rows { grid-column: 5 / -1; align-self: start; }
+      .pod-text { grid-column: 1 / span 4; grid-row: 1; align-self: start; } .pod-media { grid-column: 5 / -1; grid-row: 1; }
+      .play-top { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); align-items: end; }
+      .play-title { grid-column: 1 / span 4; font-size: var(--fs-display); line-height: 1; letter-spacing: -0.045em; font-weight: 500; margin-left: 0; }
+      .play-intro { grid-column: 5 / span 5; padding-bottom: 0; max-width: none; }
+      .stage-title { font-size: clamp(1.9rem, 3vw, 2.875rem); letter-spacing: -0.04em; font-weight: 500; line-height: 1; }
+      .stage-info { width: min(26em, 56%); }
+      .contact-title { font-size: var(--fs-hero); line-height: 1; letter-spacing: -0.045em; font-weight: 500; margin-left: 0; }
+      .contact-left { grid-column: 1 / span 4; } .contact-list { grid-column: 5 / -1; }
+    }
   </style>
 </head>
 <body>
