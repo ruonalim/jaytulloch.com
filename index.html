@@ -538,7 +538,14 @@
   
     .hero-role { font-size: clamp(0.9375rem, 1.1vw, 1.0625rem); color: rgba(248,249,251,0.78); margin-bottom: clamp(14px, 1.6vw, 22px); letter-spacing: -0.005em; }
     .hero-foot { margin-top: clamp(24px, 2.6vw, 36px) !important; }
-  </style>
+  
+    [hidden] { display: none !important; }
+    #books .books-intro { margin: 12px 0 28px; max-width: 44ch; color: var(--ink-2); }
+    .books-strip { display: grid; grid-template-columns: repeat(6, 1fr); gap: clamp(10px, 1.6vw, 22px); margin-bottom: 28px; }
+    .books-strip .bk { display: block; aspect-ratio: 2/3; background: var(--paper-2); overflow: hidden; border-radius: 6px; }
+    .books-strip img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    @media (max-width: 720px) { .books-strip { grid-template-columns: repeat(3, 1fr); } .books-strip .bk:nth-child(n+4) { display: none; } }
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -553,10 +560,9 @@
     <nav class="nav-links" aria-label="Primary">
       <a href="#work-section">Work</a>
       <a href="/about">About</a>
-      <a href="#playground">Playground</a>
-      <a href="#writing">Writing</a>
       <a href="/books">Books</a>
-      <a href="#contact">Contact <svg class="ico" aria-hidden="true"><use href="#i-out"/></svg></a>
+      <a href="/writing">Writing</a>
+      <a href="/contact">Contact</a>
     </nav>
     <button class="nav-menu" id="menu-open" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
   </div>
@@ -567,9 +573,9 @@
   <nav class="menu-links" aria-label="Sections">
     <a href="#work-section" style="--i:0">Work</a>
     <a href="/about" style="--i:1">About</a>
-    <a href="#playground" style="--i:2">Playground</a>
-    <a href="#writing" style="--i:3">Writing</a>
-    <a href="#contact" style="--i:4">Contact</a>
+    <a href="/books" style="--i:2">Books</a>
+    <a href="/writing" style="--i:3">Writing</a>
+    <a href="/contact" style="--i:4">Contact</a>
   </nav>
   <span></span>
 </div>
@@ -585,9 +591,8 @@
   <div class="hero-inner wrap">
     <p class="hero-role">VP of Product Design at Botim, Dubai</p>
     <h1 class="hero-title">
-      <span class="line"><span>I lead design.</span></span>
-      <span class="line"><span>I build products.</span></span>
-      <span class="line"><span>I explore what's next.</span></span>
+      <span class="line"><span>I lead design for products</span></span>
+      <span class="line"><span>people trust with their money.</span></span>
     </h1>
     <div class="hero-foot">
       <p class="hero-cta"><a class="hero-btn" href="#work-section">Explore my work <svg class="ico down" aria-hidden="true"><use href="#i-next"/></svg></a></p>
@@ -672,7 +677,7 @@
   </section>
 
   <!-- 04 Playground -->
-  <section class="play" id="playground" aria-labelledby="play-h">
+  <section class="play" id="playground" hidden aria-labelledby="play-h">
     <div class="wrap">
       <div class="play-top">
         <h2 class="play-title" id="play-h">Playground.</h2>
@@ -693,6 +698,15 @@
         <button class="tab" type="button" aria-pressed="false" data-href="/midnight" data-tag="Street racing" data-title="Midnight" data-desc="Street racing through London and Dubai after dark. Bike or car."><small>02</small>Midnight</button>
         <button class="tab" type="button" aria-pressed="false" data-href="https://askbti.com" data-ext="1" data-go="Try it" data-tag="AI advisor" data-title="Ask BTI" data-desc="An AI advisor built on the podcast. Advice from real conversations with design and product leaders."><small>03</small>Ask BTI</button>
       </div>
+    </div>
+  </section>
+
+    <section class="section" id="books" aria-labelledby="books-h">
+    <div class="wrap">
+      <h2 class="display" id="books-h">Books.</h2>
+      <p class="books-intro">What I read to lead better. Fifty-plus books on design, product and leadership.</p>
+      <div class="books-strip"><a href="/books" class="bk"><img src="/media/books/14625676.webp" alt="Design That Scales by Dan Mall" loading="lazy" width="160" height="240"></a><a href="/books" class="bk"><img src="/media/books/8253809.webp" alt="Articulating Design Decisions by Tom Greever" loading="lazy" width="160" height="240"></a><a href="/books" class="bk"><img src="/media/books/8954388.webp" alt="Discussing Design by Adam Connor and Aaron Irizarry" loading="lazy" width="160" height="240"></a><a href="/books" class="bk"><img src="/media/books/x-couldwell.webp" alt="Laying the Foundations by Andrew Couldwell" loading="lazy" width="160" height="240"></a><a href="/books" class="bk"><img src="/media/books/7730689.webp" alt="Work for Money, Design for Love by David Airey" loading="lazy" width="160" height="240"></a><a href="/books" class="bk"><img src="/media/books/14712317.webp" alt="Innovation by Design by Thomas Lockwood and Edgar Papke" loading="lazy" width="160" height="240"></a></div>
+      <a class="link" href="/books">See the shelf <svg class="ico" aria-hidden="true"><use href="#i-out"/></svg></a>
     </div>
   </section>
 
