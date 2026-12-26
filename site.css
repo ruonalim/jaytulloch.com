@@ -1,7 +1,7 @@
 /* jaytulloch.com shared system. Loaded after each page's own styles, so it has the last word. */
 html:root, html[data-theme] {
-  --paper: #F6F4EF; --paper-2: #ECE9E2; --ink: #151513; --ink-2: #3B3A36; --line: transparent;
-  --night: #0B0B0A; --on-night: #F6F4EF; --hot: #2F4DFF; --hot-soft: #8497FF;
+  --paper: #F8F9FB; --paper-2: #EEF1F5; --ink: #12141A; --ink-2: #3A3F4A; --line: transparent;
+  --night: #0B0B0A; --on-night: #F8F9FB; --hot: #2F4DFF; --hot-soft: #8497FF;
   --sans: "Geist", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
   --gutter: clamp(20px, 4.4vw, 72px); --gap: clamp(16px, 2vw, 28px); --section: clamp(72px, 9.5vw, 148px);
@@ -9,7 +9,7 @@ html:root, html[data-theme] {
   --fs-lead: clamp(1.15rem, 1.55vw, 1.45rem); --fs-small: 0.8rem;
   /* the names the older page styles already use */
   --bg: var(--paper); --bg-card: var(--paper); --bg-elevated: var(--paper-2); --tag-bg: var(--paper-2);
-  --text: var(--ink); --text-body: var(--ink); --text-muted: var(--ink-2); --muted: #6F6C66; --mid: #6F6C66;
+  --text: var(--ink); --text-body: var(--ink); --text-muted: var(--ink-2); --muted: #6B7280; --mid: #6F6C66;
   --border: var(--line); --border-strong: rgba(21, 21, 19, 0.24); --accent: var(--ink); --black: var(--ink); --white: var(--paper);
   --gray-dark: var(--paper-2); --gray-mid: #6F6C66; --gray-light: #6F6C66; --font: var(--sans);
 }
@@ -25,7 +25,7 @@ html body { background: var(--paper); color: var(--ink); font-family: var(--sans
 
 /* ── Site navigation and footer ── */
 .site-wrap { width: 100%; max-width: 1560px; margin-inline: auto; padding-inline: var(--gutter); }
-.site-nav { position: fixed; inset: 0 0 auto 0; z-index: 90; background: rgba(246, 244, 239, 0.86); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); color: var(--ink); }
+.site-nav { position: fixed; inset: 0 0 auto 0; z-index: 90; background: rgba(248, 249, 251, 0.86); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); color: var(--ink); }
 .site-nav .site-wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; }
 .site-brand { font-weight: 500; letter-spacing: -0.02em; font-size: 1.0625rem; }
 .site-nav nav { display: flex; gap: clamp(16px, 2.6vw, 40px); font-size: 0.9375rem; }
@@ -111,10 +111,10 @@ footer.site-foot { border: 0; }
 .cs-gate { background: var(--night); font-family: var(--sans); }
 .cs-gate-card { background: none; border: 0; text-align: left; padding: 0; }
 .cs-gate-title { font-size: clamp(2.4rem, 7vw, 3.6rem); font-weight: 600; letter-spacing: -0.055em; line-height: 0.96; color: var(--on-night); }
-.cs-gate-sub { color: rgba(246, 244, 239, 0.7); margin-bottom: 22px; }
+.cs-gate-sub { color: rgba(248, 249, 251, 0.7); margin-bottom: 22px; }
 .cs-gate-btn { background: var(--hot); color: var(--on-night); font-weight: 500; letter-spacing: 0; text-transform: none; }
 .cs-gate-btn:hover { background: var(--on-night); color: var(--ink); }
-.cs-gate-back { color: rgba(246, 244, 239, 0.7); padding: 0; }
+.cs-gate-back { color: rgba(248, 249, 251, 0.7); padding: 0; }
 
 /* ── Writing index ── */
 html:root, html[data-theme] { --rule: var(--line); --subtle: #6F6C66; --pad: var(--gutter); }
@@ -133,7 +133,7 @@ html:root, html[data-theme] { --rule: var(--line); --subtle: #6F6C66; --pad: var
 .articles-section { background: var(--paper); padding-top: clamp(40px, 5vw, 80px); }
 .articles-section-inner { max-width: 1560px; padding: 0 var(--gutter); }
 .articles-grid { border: 0; gap: 0 var(--gap); }
-.article-card { padding: clamp(20px, 2.2vw, 32px) 0; border: 0; border-top: 1px solid rgba(21, 21, 19, 0.14); }
+.article-card { padding: clamp(20px, 2.2vw, 32px) 0; border: 0; border-top: 1px solid rgba(18, 20, 26, 0.14); }
 .article-card .card-meta, .featured-card .tag, .featured-card .sep { display: none; }
 .article-card .card-title { font-size: clamp(1.3rem, 2vw, 1.9rem); font-weight: 500; letter-spacing: -0.03em; line-height: 1.14; text-wrap: balance; transition: color 0.3s ease; }
 .article-card:hover .card-title, .featured-card:hover .featured-title { color: var(--hot); }
@@ -144,11 +144,11 @@ html:root, html[data-theme] { --rule: var(--line); --subtle: #6F6C66; --pad: var
 .subscribe-cta { background: var(--night); color: var(--on-night); margin-top: var(--section); padding: clamp(64px, 8vw, 128px) var(--gutter); border: 0; }
 .subscribe-cta-inner { max-width: 1416px; align-items: end; }
 .subscribe-cta h2 { font-size: clamp(3rem, 9vw, 8.5rem); font-weight: 600; letter-spacing: -0.06em; line-height: 0.9; margin: 0 0 0.3em -0.04em; }
-.subscribe-cta p { color: rgba(246, 244, 239, 0.76); font-size: var(--fs-lead); line-height: 1.36; letter-spacing: -0.012em; }
+.subscribe-cta p { color: rgba(248, 249, 251, 0.76); font-size: var(--fs-lead); line-height: 1.36; letter-spacing: -0.012em; }
 .btn-subscribe { background: var(--hot); color: var(--on-night); border-radius: 2px; font-weight: 500; font-family: var(--sans); }
 .btn-subscribe:hover { opacity: 1; background: var(--on-night); color: var(--ink); }
 .btn-subscribe svg { fill: currentColor; }
-.subscribe-note { color: rgba(246, 244, 239, 0.5); font-size: 0.875rem; font-weight: 400; }
+.subscribe-note { color: rgba(248, 249, 251, 0.5); font-size: 0.875rem; font-weight: 400; }
 
 /* ── Articles ── */
 .article-wrap { max-width: 780px; padding: clamp(120px, 13vw, 200px) var(--gutter) 0; display: flex; flex-direction: column; box-sizing: content-box; }
@@ -259,7 +259,7 @@ article hr { border: 0; margin: 2.4em 0 0; }
 }
 
 /* ── Monochrome controls ── */
-html:root, html[data-theme] { --hot: #151513; --hot-soft: rgba(246, 244, 239, 0.66); }
+html:root, html[data-theme] { --hot: #151513; --hot-soft: rgba(248, 249, 251, 0.66); }
 .cs-gate-btn { background: var(--on-night); color: var(--ink); } .cs-gate-btn:hover { background: #fff; color: var(--ink); }
 .article-card:hover .card-title, .featured-card:hover .featured-title, .article-back:hover, article a:hover { color: var(--muted); }
 .site-nav nav .nav-out { display: inline-flex; align-items: baseline; gap: 0.35em; } .site-nav nav .nav-out svg { width: 0.6em; height: 0.6em; }

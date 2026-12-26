@@ -37,8 +37,8 @@
   <style>
     /* ── Tokens ─────────────────────────────────────────────── */
     :root {
-      --paper: #F6F4EF; --paper-2: #ECE9E2; --ink: #151513; --ink-2: #3B3A36; --muted: #6F6C66; --line: transparent; --rule: rgba(21, 21, 19, 0.14);
-      --night: #0B0B0A; --on-night: #F6F4EF; --hot: #2F4DFF; --hot-soft: #8497FF;
+      --paper: #F8F9FB; --paper-2: #EEF1F5; --ink: #12141A; --ink-2: #3A3F4A; --muted: #6B7280; --line: transparent; --rule: rgba(18, 20, 26, 0.14);
+      --night: #0B0B0A; --on-night: #F8F9FB; --hot: #2F4DFF; --hot-soft: #8497FF;
       --sans: "Geist", "Helvetica Neue", Helvetica, Arial, sans-serif;
       --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
       --fs-hero: clamp(1.9rem, 8.1vw, 7.4rem);
@@ -97,7 +97,7 @@
     .nav-links a:hover, .nav-links a[aria-current="true"] { opacity: 1; }
     .nav-links a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -5px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform 0.5s var(--ease); }
     .nav-links a:hover::after, .nav-links a[aria-current="true"]::after { transform: scaleX(1); }
-    .nav.is-solid { color: var(--ink); background: rgba(246, 244, 239, 0.86); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); border-bottom-color: var(--line); }
+    .nav.is-solid { color: var(--ink); background: rgba(248, 249, 251, 0.86); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); border-bottom-color: var(--line); }
     .nav.is-hidden { transform: translateY(-101%); }
     .nav-menu { display: none; font-size: 0.9375rem; padding: 10px 0 10px 16px; }
     .menu { position: fixed; inset: 0; z-index: 60; background: var(--paper); color: var(--ink); display: flex; flex-direction: column; justify-content: space-between; padding: 0 var(--gutter) calc(28px + env(safe-area-inset-bottom));
@@ -132,7 +132,7 @@
     .js .hero-title .line:nth-child(3) > span { animation-delay: 0.39s; }
     .hero-cta { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 10px; margin-top: clamp(14px, 1.6vw, 24px); }
     .hero-btn { display: inline-flex; align-items: center; padding: 13px 20px; background: var(--on-night); color: var(--ink); font-weight: 500; font-size: 0.9375rem; transition: background 0.3s ease, color 0.3s ease, transform 0.3s var(--ease); }
-    .hero-btn.ghost { background: rgba(246, 244, 239, 0.14); color: var(--on-night); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+    .hero-btn.ghost { background: rgba(248, 249, 251, 0.14); color: var(--on-night); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
     .hero-btn:hover { background: var(--hot); color: var(--on-night); }
     .hero-btn:active { transform: scale(0.98); }
     .js .hero-foot, .js .nav, .js .hero-toggle { animation: fade 1.2s ease 0.75s both; }
@@ -277,11 +277,11 @@
     .js .hero-role { animation: fade 1.2s ease 0.3s both; }
 
     /* 04 Playground: the one dark room in the house */
-    .play { background: var(--night); color: var(--on-night); margin-top: var(--section); padding-top: clamp(64px, 8vw, 128px); padding-bottom: clamp(64px, 8vw, 128px); --line: rgba(246, 244, 239, 0.2); --muted: rgba(246, 244, 239, 0.62); }
+    .play { background: var(--night); color: var(--on-night); margin-top: var(--section); padding-top: clamp(64px, 8vw, 128px); padding-bottom: clamp(64px, 8vw, 128px); --line: rgba(248, 249, 251, 0.2); --muted: rgba(248, 249, 251, 0.62); }
     .play-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; }
     .play-title { font-size: clamp(3.25rem, 11vw, 11rem); line-height: 0.88; letter-spacing: -0.065em; font-weight: 600; margin-left: -0.05em; }
     .play-intro { max-width: 24em; padding-bottom: 0.5em; }
-    .play-intro p { font-size: var(--fs-lead); line-height: 1.36; letter-spacing: -0.012em; color: rgba(246, 244, 239, 0.8); }
+    .play-intro p { font-size: var(--fs-lead); line-height: 1.36; letter-spacing: -0.012em; color: rgba(248, 249, 251, 0.8); }
     .play-intro .link { margin: 18px 22px 0 0; font-size: 0.9375rem; }
     .play a.link:hover { color: var(--hot-soft); }
     .stage { position: relative; display: block; aspect-ratio: 2.25; overflow: hidden; margin-top: clamp(32px, 4vw, 64px); background: #1b1b19; color: var(--on-night); }
@@ -298,7 +298,7 @@
     .stage:active .stage-go { transform: scale(0.98); }
     .stage-go svg { width: 11px; height: 11px; }
     .tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gap); margin-top: 18px; }
-    .tab { text-align: left; padding: 16px 0 6px; border-top: 2px solid transparent; color: rgba(246, 244, 239, 0.6); font-size: var(--fs-lead); letter-spacing: -0.015em; transition: color 0.3s ease, border-color 0.3s ease; }
+    .tab { text-align: left; padding: 16px 0 6px; border-top: 2px solid transparent; color: rgba(248, 249, 251, 0.6); font-size: var(--fs-lead); letter-spacing: -0.015em; transition: color 0.3s ease, border-color 0.3s ease; }
     .tab small { font-family: var(--mono); font-size: var(--fs-small); margin-right: 1.1em; letter-spacing: 0.01em; }
     button.tab:hover, .tab[aria-pressed="true"] { color: var(--on-night); border-color: var(--hot); }
     .tab.soon { cursor: default; }
@@ -307,8 +307,8 @@
     @keyframes caret { 50% { opacity: 0; } }
 
     /* 07 Contact: one loud ending */
-    .contact { background: var(--night); color: var(--on-night); margin-top: var(--section); padding-top: clamp(56px, 7vw, 112px); padding-bottom: clamp(40px, 5vw, 72px); --muted: rgba(246, 244, 239, 0.62); }
-    .contact .contact-list { --line: rgba(246, 244, 239, 0.2); }
+    .contact { background: var(--night); color: var(--on-night); margin-top: var(--section); padding-top: clamp(56px, 7vw, 112px); padding-bottom: clamp(40px, 5vw, 72px); --muted: rgba(248, 249, 251, 0.62); }
+    .contact .contact-list { --line: rgba(248, 249, 251, 0.2); }
     main .contact a.link:hover, main .contact button.link:hover { color: var(--hot-soft); }
     .contact-list a:hover { color: var(--hot-soft); }
     .contact-title { grid-column: 1 / -1; font-size: clamp(3.25rem, 13.5vw, 13.5rem); line-height: 0.9; letter-spacing: -0.065em; font-weight: 600; margin-left: -0.05em; display: flex; align-items: center; gap: 0.12em; flex-wrap: wrap; }
@@ -363,7 +363,7 @@
     }
 
     /* ── Curated homepage: new components (all sizes) ── */
-    :root { --hot: #151513; --hot-soft: rgba(246, 244, 239, 0.66); }
+    :root { --hot: #12141A; --hot-soft: rgba(248, 249, 251, 0.66); }
     main a.link:hover, main button.link:hover { color: var(--muted); }
     .row:hover .row-title { color: var(--ink); }
     .ico.down { transform: rotate(90deg); } .ico.up { transform: rotate(-90deg); }
@@ -380,7 +380,7 @@
     .p-arrow { display: inline-flex; margin-top: 16px; transition: transform 0.5s var(--ease); } .p-arrow .ico { width: 0.9em; height: 0.9em; }
     .project:hover .p-arrow, .project:focus-visible .p-arrow { transform: translateX(6px); }
     .about-text .link { margin-top: 24px; }
-    .play-intro { color: rgba(246, 244, 239, 0.8); font-size: var(--fs-lead); line-height: 1.4; max-width: none; padding: 0; }
+    .play-intro { color: rgba(248, 249, 251, 0.8); font-size: var(--fs-lead); line-height: 1.4; max-width: none; padding: 0; }
     .stage:hover .stage-go { background: #fff; color: var(--ink); }
     button.tab:hover, .tab[aria-pressed="true"] { border-color: var(--on-night); }
     .writing-head { grid-column: 1 / -1; } .rows-wrap { grid-column: 1 / -1; }
@@ -479,6 +479,32 @@
       .contact-links { grid-column: 6 / -1; align-self: end; margin-top: 0; padding-bottom: 0.6em; }
       .footer-row { margin-top: 96px; font-size: 0.8125rem; }
     }
+  
+    /* Calm pass: titles above content, smaller case studies, left stats, ticker, no motion on static items */
+    .figures { display: flex !important; flex-wrap: wrap; justify-content: flex-start; gap: 32px clamp(40px, 6vw, 96px); text-align: left; }
+    .figures > div { text-align: left; } .figures dt { font-size: clamp(2.25rem, 4vw, 3.5rem) !important; }
+    .figures dd { max-width: 26ch !important; }
+    .ticker { padding: clamp(40px, 5vw, 72px) 0 0; overflow: hidden; }
+    .tk-label { font-size: 0.8125rem; color: var(--muted); margin-bottom: 16px; }
+    .tk-viewport { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+    .tk-track { display: flex; width: max-content; list-style: none; animation: tk 48s linear infinite; }
+    .tk-track li { font-size: clamp(1.25rem, 2.2vw, 1.75rem); letter-spacing: -0.02em; font-weight: 500; padding-right: clamp(40px, 5vw, 72px); white-space: nowrap; color: var(--ink-2); }
+    @keyframes tk { to { transform: translateX(-50%); } }
+    @media (prefers-reduced-motion: reduce) { .tk-track { animation: none; flex-wrap: wrap; width: auto; } .tk-track li[aria-hidden] { display: none; } }
+    .work-title, .writing-head, .pod-title, .play-title, .contact-title { grid-column: 1 / -1 !important; margin-bottom: clamp(24px, 3vw, 40px) !important; }
+    .play-top, .writing-top { display: block !important; }
+    .rows-wrap, .pod-text, .play-intro, .contact-links { grid-column: 1 / -1 !important; }
+    .row:hover, .contact-list a:hover, .ledger li:hover { padding-left: 0 !important; }
+    .pod-media button:hover img { transform: none !important; }
+    .frame video, .frame img { transform: none !important; }
+    .project:hover .frame video, .project:hover .frame img { scale: 1 !important; }
+    @media (min-width: 900px) {
+      .project .frame { grid-column: 7 / -1 !important; aspect-ratio: 16 / 9 !important; }
+      .project .p-text { grid-column: 1 / span 5 !important; }
+      .project + .project { margin-top: 40px !important; }
+      .p-title { font-size: clamp(1.75rem, 2.6vw, 2.5rem) !important; }
+      .section { padding-block: clamp(80px, 8vw, 120px); }
+    }
   </style>
 </head>
 <body>
@@ -542,18 +568,26 @@
   <section class="section intro" id="thesis" aria-label="In numbers">
     <div class="wrap">
       <dl class="figures" id="metrics">
-        <div data-reveal style="--i:0"><dt data-count>80M+</dt><dd>People reached</dd></div>
-        <div data-reveal style="--i:1"><dt data-count>$7M</dt><dd>Transaction volume <span>Kraken neobank, first eight weeks</span></dd></div>
-        <div data-reveal style="--i:2"><dt data-count>150%</dt><dd>Subscription growth <span>Careem Plus, first quarter</span></dd></div>
-        <div data-reveal style="--i:3"><dt data-count>25+</dt><dd>People led</dd></div>
+        <div><dt>80M+</dt><dd>People reached</dd></div>
+        <div><dt>$7M</dt><dd>Transaction volume <span>Kraken neobank, first eight weeks</span></dd></div>
+        <div><dt>150%</dt><dd>Subscription growth <span>Careem Plus, first quarter</span></dd></div>
+        <div><dt>25+</dt><dd>People led</dd></div>
       </dl>
     </div>
+  </section>
+
+  <section class="ticker" aria-label="Teams I have worked with">
+    <div class="wrap"><p class="tk-label">Teams I have worked with</p></div>
+    <div class="tk-viewport"><ul class="tk-track">
+      <li>Botim</li><li>Kraken</li><li>Careem</li><li>Metro Bank</li><li>Almosafer</li><li>Momondo</li><li>Booking.com</li><li>UK Government Digital Service</li>
+      <li aria-hidden="true">Botim</li><li aria-hidden="true">Kraken</li><li aria-hidden="true">Careem</li><li aria-hidden="true">Metro Bank</li><li aria-hidden="true">Almosafer</li><li aria-hidden="true">Momondo</li><li aria-hidden="true">Booking.com</li><li aria-hidden="true">UK Government Digital Service</li>
+    </ul></div>
   </section>
 
   <!-- 02 Selected work -->
   <section class="section" id="work-section" aria-labelledby="work-h">
     <div class="wrap">
-      <h2 class="display work-title" id="work-h" data-reveal>Selected <span class="soft">work.</span></h2>
+      <h2 class="display work-title" id="work-h">Selected <span class="soft">work.</span></h2>
 
       <a class="project" id="work" href="./casestudy-neobank.html">
         <div class="frame" data-reveal="clip">
@@ -599,7 +633,7 @@
           <img src="./media/jay-cutout-v2.webp" width="744" height="1062" alt="Jay Tulloch" loading="lazy">
         </div>
         <div class="about-text">
-          <p class="about-bio" data-reveal>I'm Jay, a product design leader with 18 years of experience across banking, fintech and consumer technology. Currently leading design at Botim. Previously at Kraken, Careem and Metro Bank.</p>
+          <p class="about-bio">I'm Jay, a product design leader with 18 years of experience across banking, fintech and consumer technology. Currently leading design at Botim. Previously at Kraken, Careem and Metro Bank.</p>
           <a class="link" href="/about" data-reveal>More about me <svg class="ico" aria-hidden="true"><use href="#i-out"/></svg></a>
         </div>
       </div>
@@ -610,7 +644,7 @@
   <section class="play" id="playground" aria-labelledby="play-h">
     <div class="wrap">
       <div class="play-top">
-        <h2 class="play-title" id="play-h" data-reveal>Playground.</h2>
+        <h2 class="play-title" id="play-h">Playground.</h2>
         <p class="play-intro" data-reveal>Things I build for the fun of it.</p>
       </div>
       <a class="stage" id="stage" href="/out-of-scope" data-reveal="clip">
@@ -635,7 +669,7 @@
   <section class="section" id="writing" aria-labelledby="writing-h">
     <div class="wrap">
       <div class="grid">
-        <h2 class="display writing-head" id="writing-h" data-reveal>Writing.</h2>
+        <h2 class="display writing-head" id="writing-h">Writing.</h2>
         <div class="rows-wrap">
           <div class="rows" id="writing-rows" aria-live="polite">
           <a class="row" href="/writing/your-design-system-is-now-machine-infrastructure-most-teams-still-document-it-for-humans"><time class="mono">27 Jul 2026</time><span class="row-title">Your Design System Is Now Machine Infrastructure. Most Teams Still Document It for Humans.</span><svg class="ico" aria-hidden="true"><use href="#i-out"/></svg></a>
@@ -652,7 +686,7 @@
   <section class="section" id="podcast" aria-labelledby="pod-h">
     <div class="wrap">
       <div class="grid">
-        <h2 class="display pod-title" id="pod-h" data-reveal>Beyond <span class="soft">the Interface</span>.</h2>
+        <h2 class="display pod-title" id="pod-h">Beyond <span class="soft">the Interface</span>.</h2>
         <div class="pod-text" data-reveal>
           <p class="pod-desc">Conversations with the people shaping design and technology.</p>
           <div class="pod-links">
@@ -668,7 +702,7 @@
   <section class="contact" id="contact" aria-labelledby="contact-h">
     <div class="wrap">
       <div class="grid">
-        <h2 class="contact-title" id="contact-h" data-reveal>Let's talk.</h2>
+        <h2 class="contact-title" id="contact-h">Let's talk.</h2>
         <div class="contact-links" data-reveal>
           <a class="link" id="email-link" href="#contact">Email <svg class="ico" aria-hidden="true"><use href="#i-out"/></svg></a>
           <a class="link" href="https://www.linkedin.com/in/jaytulloch" target="_blank" rel="noopener">LinkedIn <svg class="ico" aria-hidden="true"><use href="#i-out"/></svg></a>
@@ -709,7 +743,7 @@
     var hide = nav.classList.contains('is-hidden');
     if (!solid || y < lastY - 4) hide = false; else if (y > lastY + 4 && y > hh + 200) hide = true;
     nav.classList.toggle('is-hidden', hide);
-    if (theme) theme.setAttribute('content', solid ? '#F6F4EF' : '#0B0B0A');
+    if (theme) theme.setAttribute('content', solid ? '#F8F9FB' : '#0B0B0A');
     lastY = y;
   }
   window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }, { passive: true });
