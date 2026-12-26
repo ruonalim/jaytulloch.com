@@ -528,6 +528,13 @@
       .footer-row { margin-top: 56px !important; }
     }
     @media (max-width: 899px) { .section { padding-block: 56px !important; } .project + .project { margin-top: 40px; } }
+  
+    /* Ticker overlays the hero */
+    .hero-ticker { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; padding: 18px 0 calc(18px + env(safe-area-inset-bottom)); background: linear-gradient(0deg, rgba(11,11,10,0.55), rgba(11,11,10,0)); }
+    .hero-ticker .tk-track li { color: rgba(248,249,251,0.82); font-size: clamp(1rem, 1.6vw, 1.25rem); }
+    .hero-ticker .tk-track { animation-duration: 56s; }
+    @media (min-width: 900px) { .hero-inner { padding-bottom: 112px !important; } .hero-toggle { bottom: 88px !important; } }
+    @media (max-width: 899px) { .hero-ticker { position: relative; background: none; padding-block: 28px 20px; } }
   </style>
 </head>
 <body>
@@ -582,6 +589,10 @@
       <p class="hero-cta"><a class="hero-btn" href="#work-section">Explore my work <svg class="ico down" aria-hidden="true"><use href="#i-next"/></svg></a></p>
     </div>
   </div>
+  <div class="tk-viewport hero-ticker" role="group" aria-label="Teams I have worked with"><ul class="tk-track">
+      <li>Botim</li><li>Kraken</li><li>Careem</li><li>Metro Bank</li><li>Almosafer</li><li>Momondo</li><li>Booking.com</li><li>UK Government Digital Service</li>
+      <li aria-hidden="true">Botim</li><li aria-hidden="true">Kraken</li><li aria-hidden="true">Careem</li><li aria-hidden="true">Metro Bank</li><li aria-hidden="true">Almosafer</li><li aria-hidden="true">Momondo</li><li aria-hidden="true">Booking.com</li><li aria-hidden="true">UK Government Digital Service</li>
+    </ul></div>
   <button class="hero-toggle" id="hero-toggle" type="button" aria-label="Pause background video">Pause</button>
 </section>
 
@@ -599,13 +610,6 @@
     </div>
   </section>
 
-  <section class="ticker" aria-label="Teams I have worked with">
-    <div class="wrap"><p class="tk-label">Teams I have worked with</p></div>
-    <div class="tk-viewport"><ul class="tk-track">
-      <li>Botim</li><li>Kraken</li><li>Careem</li><li>Metro Bank</li><li>Almosafer</li><li>Momondo</li><li>Booking.com</li><li>UK Government Digital Service</li>
-      <li aria-hidden="true">Botim</li><li aria-hidden="true">Kraken</li><li aria-hidden="true">Careem</li><li aria-hidden="true">Metro Bank</li><li aria-hidden="true">Almosafer</li><li aria-hidden="true">Momondo</li><li aria-hidden="true">Booking.com</li><li aria-hidden="true">UK Government Digital Service</li>
-    </ul></div>
-  </section>
 
   <!-- 02 Selected work -->
   <section class="section" id="work-section" aria-labelledby="work-h">
