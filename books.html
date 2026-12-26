@@ -68,6 +68,11 @@
       @keyframes sheetUp { from { transform: translateY(100%); } to { transform: none; } } @keyframes sheetDown { to { transform: translateY(100%); } } }
     .bk-tabs { position: relative; } .bk-tabs .ind { position: absolute; left: 0; bottom: 0; height: 2px; background: var(--ink); border-radius: 1px; transition: transform .6s var(--spring-lin), width .6s var(--spring-lin); }
     .bk-tabs button[aria-pressed="true"] { text-decoration: none !important; }
+    /* Sheet polish */
+    dialog { overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+    dialog .d-x { display: block; width: 100%; margin-top: 28px; padding: 16px 20px; background: var(--ink); color: #fff; border: 0; border-radius: 14px; font: inherit; font-weight: 600; text-decoration: none; text-align: center; cursor: pointer; transition: transform .3s cubic-bezier(.2,.9,.3,1.2), background .25s; }
+    dialog .d-x:hover { background: var(--hot, #2F4DFF); } dialog .d-x:active { transform: scale(.97); } dialog .d-x:focus { outline: none; } dialog .d-x:focus-visible { outline: 2px solid var(--hot, #2F4DFF); outline-offset: 3px; }
+    @media (max-width: 640px) { dialog { max-height: 82vh; max-height: 82svh; padding-bottom: calc(40px + env(safe-area-inset-bottom)); } }
 </style>
 </head>
 <body class="bk-page">
@@ -95,7 +100,7 @@
   }
   function open(b) {
     document.getElementById('d-img').src = '/media/books/' + b.cv + '.webp'; document.getElementById('d-t').textContent = b.t; document.getElementById('d-a').textContent = b.a + (b.y ? ', ' + b.y : '');
-    document.getElementById('d-d').textContent = b.d || ''; document.getElementById('d-s').textContent = b.s || ''; if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+    document.getElementById('d-d').textContent = b.d || ''; document.getElementById('d-s').textContent = b.s || ''; if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', ''); document.getElementById('d-close').blur(); dlg.scrollTop = 0;
   }
   function render() {
     list.innerHTML = ''; cats.innerHTML = '';
@@ -122,6 +127,8 @@
     document.getElementById('d-close').onclick = soft;
     dlg.addEventListener('click', function (e) { if (e.target === dlg) soft(); });
     dlg.addEventListener('cancel', function (e) { e.preventDefault(); soft(); });
+    /* page behind the sheet keeps scrolling when dragging the dim area */
+    (function () { var y = null; dlg.addEventListener('touchstart', function (e) { y = e.target === dlg ? e.touches[0].clientY : null; }, { passive: true }); dlg.addEventListener('touchmove', function (e) { if (y === null) return; var ny = e.touches[0].clientY; window.scrollBy(0, y - ny); y = ny; }, { passive: true }); })();
     var tabs = document.querySelector('.bk-tabs'), ind = document.createElement('i'); ind.className = 'ind'; tabs.appendChild(ind);
     function place() { var on = tabs.querySelector('[aria-pressed="true"]'); if (!on) return; ind.style.width = on.offsetWidth + 'px'; ind.style.transform = 'translateX(' + on.offsetLeft + 'px)'; }
     tabs.addEventListener('click', function () { setTimeout(place, 0); }); addEventListener('resize', place); setTimeout(place, 50); (document.fonts && document.fonts.ready || Promise.resolve()).then(place);
