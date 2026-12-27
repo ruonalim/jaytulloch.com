@@ -650,6 +650,27 @@
       #podcast .pod-desc { font-size: clamp(1.25rem, 1.7vw, 1.5rem) !important; }
       .contact-title { font-size: clamp(3rem, 4.4vw, 4rem) !important; }
     }
+
+    /* ── Speaking, contribution lines, Ask BTI leads the AI cards ── */
+    .p-role { color: var(--ink-2); margin-top: 4px; }
+    @media (min-width: 900px) { #work-section .p-role { font-size: 1rem !important; } }
+    .speak { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: start; margin-top: 32px; }
+    .speak-img { grid-column: 1 / span 6; margin: 0; }
+    .speak-img img { width: 100%; height: auto; display: block; }
+    .speak-img figcaption { margin-top: 10px; font-size: 0.875rem; color: var(--muted); }
+    .speak-text { grid-column: 8 / -1; }
+    .talks { list-style: none; margin: 0; padding: 0; display: grid; row-gap: 20px; }
+    .talks li { display: grid; grid-template-columns: 3.25rem minmax(0, 1fr); column-gap: 16px; align-items: baseline; }
+    .talks time { color: var(--muted); font-size: 0.9375rem; font-variant-numeric: tabular-nums; }
+    .talks span { color: var(--ink-2); font-size: 1rem; line-height: 1.45; text-wrap: pretty; }
+    .talks b { display: block; font-weight: 500; color: var(--ink); }
+    #speaking .pod-links { margin-top: 32px; }
+    #speaking .link { font-size: 0.9375rem; }
+    @media (max-width: 820px) { .speak { display: block; margin-top: 24px; } .speak-text { margin-top: 32px; } }
+    @media (min-width: 900px) {
+      .ai-grid { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) !important; }
+      .ai-grid .ai-card .ai-img, .ai-grid .ai-card:first-child .ai-img, .ai-grid .ai-card:nth-child(2) .ai-img { aspect-ratio: auto !important; height: clamp(280px, 29vw, 372px); }
+    }
 </style>
 <link rel="stylesheet" href="/interact.css">
 </head>
@@ -717,8 +738,8 @@
       <dl class="figures" id="metrics">
         <div><dt>100M+</dt><dd>Users reached</dd></div>
         <div><dt>70+</dt><dd>Designers led</dd></div>
-        <div><dt>18</dt><dd>Years in design and tech</dd></div>
-        <div><dt>7</dt><dd>AI products shipped</dd></div>
+        <div><dt>$7M+</dt><dd>Kraken volume, 8 weeks</dd></div>
+        <div><dt>150%</dt><dd>Careem Plus growth</dd></div>
       </dl>
     </div>
   </section>
@@ -736,6 +757,7 @@
         <div class="p-text" data-reveal>
           <h3 class="p-title">Kraken</h3>
           <p class="p-line">A crypto exchange wanted to become a bank.</p>
+          <p class="p-role">I led design and research across five markets.</p>
           <p class="p-result">30K+ card orders at launch</p>
           <span class="p-arrow"><svg class="ico" aria-hidden="true"><use href="#i-next"/></svg></span>
         </div>
@@ -747,7 +769,8 @@
         <div class="p-text" data-reveal>
           <h3 class="p-title">Careem Plus</h3>
           <p class="p-line">Subscriptions in freefall, churn climbing.</p>
-          <p class="p-result">150% subscriber growth</p>
+          <p class="p-role">I found the opportunity and led it to launch.</p>
+          <p class="p-result">96% subscriber retention</p>
           <span class="p-arrow"><svg class="ico" aria-hidden="true"><use href="#i-next"/></svg></span>
         </div>
       </a>
@@ -757,7 +780,8 @@
         </div>
         <div class="p-text" data-reveal>
           <h3 class="p-title">Metro Bank</h3>
-          <p class="p-line">No UK retail bank had shipped an AI feature.</p>
+          <p class="p-line">Bringing predictive AI to 2M+ banking customers.</p>
+          <p class="p-role">I led design from a 5,000-customer pilot to full rollout.</p>
           <p class="p-result">300% increase in app retention</p>
           <span class="p-arrow"><svg class="ico" aria-hidden="true"><use href="#i-next"/></svg></span>
         </div>
@@ -782,7 +806,7 @@
       <p class="ai-intro">I design with AI and ship with it. These are live.</p>
       <div class="ai-grid">
         <a class="ai-card" href="/casestudy-ask-bti">
-          <span class="ai-img"><picture><source media="(max-width: 820px)" srcset="./media/previews/ask-bti-m.jpg"><img src="./media/previews/ask-bti.jpg" alt="" loading="lazy" width="1920" height="854" class="ai-bti"></picture></span>
+          <span class="ai-img"><picture><source media="(max-width: 820px)" srcset="./media/previews/ask-bti-m.jpg"><img src="./media/previews/ask-bti-wide.jpg" alt="" loading="lazy" width="1920" height="854" class="ai-bti"></picture></span>
           <span class="ai-tag">Case study</span>
           <b>Ask BTI</b>
           <span class="ai-desc">How I designed and built an AI advisor that answers from 34 podcast conversations, with every answer cited.</span>
@@ -805,7 +829,7 @@
           <img src="./media/jay-cutout-v2.webp" width="744" height="1062" alt="Jay Tulloch" loading="lazy">
         </div>
         <div class="about-text">
-          <p class="about-bio">I'm Jay, a product design leader with 18 years of experience across banking, fintech and consumer technology. Currently leading design at Botim. Previously at Kraken, Careem and Metro Bank.</p>
+          <p class="about-bio">I lead product design at Botim in Dubai. Over 18 years across banking, fintech and consumer technology, I've launched a neobank at Kraken, grown subscriptions at Careem, and made the case for AI to the CEO and board at Metro Bank.</p>
           <a class="link" href="/about" data-reveal>More about me <svg class="ico" aria-hidden="true"><use href="#i-out"/></svg></a>
         </div>
       </div>
@@ -865,6 +889,33 @@
           <div class="pod-links">
             <a class="link" href="https://www.beyond-the-interface.com/" target="_blank" rel="noopener">Listen to the podcast <svg class="ico" aria-hidden="true"><use href="#i-out"/></svg></a>
             <a class="link" href="https://askbti.com" target="_blank" rel="noopener">Ask BTI <svg class="ico" aria-hidden="true"><use href="#i-out"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Speaking -->
+  <section class="section" id="speaking" aria-labelledby="speak-h">
+    <div class="wrap">
+      <h2 class="display" id="speak-h">Speaking.</h2>
+      <div class="speak">
+        <figure class="speak-img" data-reveal="clip">
+          <img src="./media/speaking/ddx-dubai-2025-800.jpg" srcset="./media/speaking/ddx-dubai-2025-800.jpg 800w, ./media/speaking/ddx-dubai-2025-1600.jpg 1600w" sizes="(max-width: 820px) 100vw, 46vw" width="1600" height="1078" alt="Jay Tulloch on stage at DDX Dubai with Warren Nugent and Guy Hatton" loading="lazy">
+          <figcaption>DDX Dubai, 2025</figcaption>
+        </figure>
+        <div class="speak-text" data-reveal>
+          <ol class="talks">
+            <li><time>2026</time><span><b>ProductTank Dubai</b>Panel on how Botim builds in the age of AI</span></li>
+            <li><time>2026</time><span><b>DDX Dubai</b>Speaker</span></li>
+            <li><time>2026</time><span><b>Friends of Figma Dubai</b>Make-A-Thon judge</span></li>
+            <li><time>2025</time><span><b>DDX Dubai</b>On stage with Warren Nugent and Guy Hatton on AI and the future of design</span></li>
+            <li><time>2019</time><span><b>UX Live, London</b>Talk on my first 600 days leading design at Metro Bank</span></li>
+            <li><time>2019</time><span><b>Let's Talk UX</b>Interview on moving from practitioner to design leader</span></li>
+          </ol>
+          <div class="pod-links">
+            <a class="link" id="speak-link" href="/contact">Invite me to speak <svg class="ico" aria-hidden="true"><use href="#i-out"/></svg></a>
+            <a class="link" href="https://www.youtube.com/watch?v=fCFym_FbPJg" target="_blank" rel="noopener">Watch an interview <svg class="ico" aria-hidden="true"><use href="#i-out"/></svg></a>
           </div>
         </div>
       </div>
@@ -1041,7 +1092,7 @@
   })();
 
   /* ── Email link: address assembled at runtime ── */
-  (function () { var a = $('email-link'); if (a) a.href = 'mailto:' + atob('bXJAamF5dHVsbG9jaC5jb20='); })();
+  (function () { var m = 'mailto:' + atob('bXJAamF5dHVsbG9jaC5jb20='); var a = $('email-link'); if (a) a.href = m; var b = $('speak-link'); if (b) b.href = m + '?subject=Speaking'; })();
 })();
 </script>
 <script src="/site-menu.js" defer></script>
