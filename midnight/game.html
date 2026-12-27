@@ -1,5 +1,5 @@
 <!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Midnight • London & Dubai</title>
-<style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..600&display=swap" rel="stylesheet"><style>
 @font-face{font-family:T;src:url(headline.woff2)}@font-face{font-family:L;src:url(label.woff2)}
 *{box-sizing:border-box;touch-action:none;user-select:none;-webkit-tap-highlight-color:transparent}
 body{margin:0;color:white;background:#030816;font:16px L,Arial;overflow:hidden;--a:#ffda22;--m:max(4vw,env(safe-area-inset-left),20px)}
@@ -43,13 +43,31 @@ article{top:43%}h1{font-size:min(10vw,15vh);margin:12px 0 16px}h1 em{font-size:1
 @media(max-width:760px){#dock{display:grid;grid-template-columns:1fr 1fr;gap:13px;bottom:max(4vh,env(safe-area-inset-bottom))}#dock .main{grid-column:span 2;width:100%;min-height:46px}.pair button{flex:1;padding:9px 4px;font-size:12px}#dock label,#route,#ride{font-size:10px;letter-spacing:1.4px}}
 @media(max-aspect-ratio:4/5){article{top:12%}h1{font-size:min(16vw,8vh);margin:5px 0}h1 em{display:inline;margin-left:.12em;font-size:1em}#shade{background:linear-gradient(#010616aa,transparent 46%,transparent 61%,#010617ef)}}
 @media(max-height:510px) and (orientation:landscape){article{top:42%}h1{font-size:13vh;margin:4px 0}#dock{display:flex;bottom:4%;gap:12px}#dock .main{width:auto;min-height:36px}#dock label{display:none}.pair button{font-size:11px;padding:7px 12px}#ride,#route{font-size:10px}nav button{padding:7px 10px;font-size:11px}}
+/* Start screen in the site's look: one typeface, no accent colour, plain controls */
+#home,#home button{font-family:Geist,"Helvetica Neue",Helvetica,Arial,sans-serif}
+#home header{display:none}
+#home nav button{font:500 13px Geist,"Helvetica Neue",Arial,sans-serif;text-transform:none;letter-spacing:0;border-radius:10px;border-color:#ffffff33;background:#ffffff14;padding:10px 16px}
+#home nav button:hover{color:#fff;border-color:#fff}
+#home article{left:var(--m)}
+#home h1{font:500 clamp(2.75rem,5vw,4.5rem)/1.02 Geist,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.045em;transform:none;margin:10px 0 12px;text-shadow:0 2px 28px #0007}
+#home h1 em{display:inline;font-size:1em;margin:0;color:#ffffff99;font-weight:300}
+#home #route,#home #ride{font:400 14px Geist,"Helvetica Neue",Arial,sans-serif;letter-spacing:0;text-transform:none;color:#ffffffc7}
+#home #dock label{font:500 13px Geist,"Helvetica Neue",Arial,sans-serif;letter-spacing:0;text-transform:none;color:#ffffffc7;margin-bottom:8px}
+#home .pair{background:#ffffff14;border-color:#ffffff29;border-radius:12px;backdrop-filter:blur(12px)}
+#home .pair button{font:500 14px Geist,"Helvetica Neue",Arial,sans-serif;text-transform:none;letter-spacing:0;border-radius:9px;padding:11px 16px;color:#ffffffc7;backdrop-filter:none}
+#home .pair button:hover{color:#fff}
+#home .pair [aria-pressed=true]{background:#f8f9fb;color:#12141a}
+#home .main{background:#f8f9fb;color:#12141a!important;font:500 1rem Geist,"Helvetica Neue",Arial,sans-serif;text-transform:none;letter-spacing:0;transform:none;border-radius:12px;min-width:200px;min-height:52px;justify-content:center;padding:0 24px}
+#home .main:hover{background:#fff}#home .main span{display:none}
+@media(max-aspect-ratio:4/5){#home h1{font-size:clamp(2.5rem,12vw,3.25rem)}}
+@media(max-width:520px){#home nav button{padding:9px 8px;font-size:12px}}
 </style>
 <canvas></canvas><div id=shade></div>
 <section id=home><header><i></i> JT ARCADE</header><nav><button onclick="tune()">Steering</button><button onclick="garage()">Garage</button><button onclick="records()">Times</button><button onclick="guide()">?</button></nav>
-<article><small id=route></small><h1>MIDNIGHT<em id=city>LDN</em></h1><b id=ride></b></article>
+<article><small id=route></small><h1>Midnight <em id=city>LDN</em></h1><b id=ride></b></article>
 <div id=dock>
-<div><label>01　CITY</label><div class=pair><button id=ldn onclick="pick(1,bike)">London</button><button id=dxb onclick="pick(0,bike)">Dubai</button></div></div>
-<div><label>02　VEHICLE</label><div class=pair><button id=moto onclick="pick(london,1)">Bike</button><button id=auto onclick="pick(london,0)">Car</button></div></div>
+<div><label>City</label><div class=pair><button id=ldn onclick="pick(1,bike)">London</button><button id=dxb onclick="pick(0,bike)">Dubai</button></div></div>
+<div><label>Vehicle</label><div class=pair><button id=moto onclick="pick(london,1)">Bike</button><button id=auto onclick="pick(london,0)">Car</button></div></div>
 <button class=main onclick="start()">Start race <span>❯❯</span></button></div>
 <footer hidden><b id=spec></b></footer></section>
 <section id=race hidden><div id=stats></div><div id=health></div><div id=bar><i></i><strong id=chain></strong></div><nav><button onclick="camera()">View</button><button onclick="pause()">Ⅱ</button></nav><div id=call></div><div id=speed><span></span> <small id=units>mph</small><div id=power><i></i></div></div>

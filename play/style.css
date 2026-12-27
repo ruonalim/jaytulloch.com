@@ -175,3 +175,22 @@ details{padding:15px 0;border-top:1px solid #ffffff25}summary{font-weight:700;cu
  #results{padding-top:9vh;gap:1vh;font-size:13px}.counts b{margin-top:1px;font-size:26px}
  #zone,#perk,#effects #rush{padding:6px 10px 9px;font-size:12px}#perk{width:205px}#tips:not([hidden]){bottom:26%}
 }
+
+/* Start screen in the site's look: one typeface, no accent colour, plain controls */
+#menu,#menu button{font-family:Geist,"Helvetica Neue",Helvetica,Arial,sans-serif}
+#menu .brand{width:min(400px,44vw)}
+#menu .brand h1{font:500 clamp(2.75rem,5vw,4.5rem)/1.02 Geist,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.045em;transform:none;padding:0;text-shadow:0 2px 28px #0007}
+#menu .brand p{font:400 1.125rem/1.4 Geist,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.01em;color:#ffffffd9;margin:16px 0 28px;max-width:30ch}
+#menu .switch{background:#ffffff14;border:1px solid #ffffff29;border-radius:12px;backdrop-filter:blur(12px)}
+#menu .switch button{font:500 14px Geist,"Helvetica Neue",Arial,sans-serif;color:#ffffffc7;padding:12px 4px}
+#menu .switch [aria-pressed=true]{background:#f8f9fb;color:#12141a}
+#menu #explain{font-size:14px;color:#ffffffb3;margin:12px 0 20px}
+#menu #start{background:#f8f9fb;color:#12141a;font:500 1rem Geist,"Helvetica Neue",Arial,sans-serif;letter-spacing:0;text-transform:none;height:52px;border-radius:12px}
+#menu #start:hover{filter:none;background:#fff}
+#menu #learn{font:500 14px Geist,"Helvetica Neue",Arial,sans-serif;width:auto;margin:10px auto 0;display:flex;text-decoration:underline;text-underline-offset:4px;color:#ffffffd9}
+#menu #record{font:500 13px Geist,"Helvetica Neue",Arial,sans-serif;letter-spacing:0;text-transform:none;color:#ffffffd9}
+#menu #record svg{color:currentColor;width:18px;height:18px;stroke-width:1.6}
+#menu #record b{font:500 1rem Geist,"Helvetica Neue",Arial,sans-serif}
+@media(max-aspect-ratio:4/5){#menu .brand{width:84%}#menu .brand h1{font-size:clamp(2.5rem,12vw,3.25rem)}#menu .brand p{font-size:1rem;margin:12px 0 20px}#menu #start{width:100%;margin:0}}
+@media(max-height:550px) and (orientation:landscape){#menu .brand h1{font-size:2.25rem}#menu .brand p{margin:8px 0 12px;font-size:.9375rem}#menu #start{height:44px}}
+@media(max-height:550px) and (orientation:landscape){#menu #record{display:none}}
