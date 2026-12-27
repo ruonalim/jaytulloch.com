@@ -654,9 +654,10 @@
     /* ── Speaking, contribution lines, Ask BTI leads the AI cards ── */
     .p-role { color: var(--ink-2); margin-top: 4px; }
     @media (min-width: 900px) { #work-section .p-role { font-size: 1rem !important; } }
-    .beliefs { list-style: none; margin: 32px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 24px; }
-    .beliefs li { font-size: clamp(1.25rem, 1.7vw, 1.5rem); line-height: 1.3; letter-spacing: -0.02em; color: var(--ink); }
-    @media (max-width: 820px) { .beliefs { grid-template-columns: 1fr; gap: 12px; margin-top: 24px; } }
+    .beliefs { list-style: none; margin: 32px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 24px; }
+    .beliefs b { display: block; font-weight: 500; font-size: clamp(1.25rem, 1.7vw, 1.5rem); line-height: 1.3; letter-spacing: -0.02em; color: var(--ink); }
+    .beliefs span { display: block; margin-top: 8px; font-size: 1rem; line-height: 1.5; color: var(--ink-2); max-width: 34ch; text-wrap: pretty; }
+    @media (max-width: 820px) { .beliefs { grid-template-columns: 1fr; gap: 24px; margin-top: 24px; } }
     .speak-imgs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 32px; }
     .speak-imgs figure { margin: 0; }
     .speak-imgs .ph { display: block; aspect-ratio: 3 / 2; overflow: hidden; background: var(--paper-2); }
@@ -844,12 +845,12 @@
     <div class="wrap">
       <h2 class="display" id="beliefs-h">Great experiences <span class="soft">are built on.</span></h2>
       <ol class="beliefs" data-reveal>
-        <li>Trust signals</li>
-        <li>Relevancy</li>
-        <li>Proactive resolution</li>
-        <li>Seamlessness</li>
-        <li>Delightful surprises</li>
-        <li>Well thought out flywheels</li>
+        <li><b>Trust signals</b><span>People decide whether to trust you before they read a word, so show the proof early.</span></li>
+        <li><b>Relevancy</b><span>Show people what matters to them right now, and leave the rest out.</span></li>
+        <li><b>Proactive resolution</b><span>Fix the problem before the customer has to ask, and tell them you did.</span></li>
+        <li><b>Seamlessness</b><span>Every handoff is a chance to lose someone. The best step is the one they never notice.</span></li>
+        <li><b>Delightful surprises</b><span>Small moments nobody asked for are the ones people remember and talk about.</span></li>
+        <li><b>Well thought out flywheels</b><span>Design each action so it makes the next one easier, for the customer and the business.</span></li>
       </ol>
     </div>
   </section>
