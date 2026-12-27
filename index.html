@@ -671,6 +671,14 @@
     .talks time { color: var(--muted); font-size: 0.9375rem; font-variant-numeric: tabular-nums; }
     .talks span { color: var(--ink-2); font-size: 1rem; line-height: 1.45; text-wrap: pretty; max-width: 40ch; }
     .talks b { display: block; font-weight: 500; color: var(--ink); }
+    /* each photo carries its own event, year and what it was; the list below holds the rest */
+    .speak-imgs { gap: 40px 24px !important; }
+    .speak-imgs figcaption { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; row-gap: 2px; align-items: baseline; margin-top: 14px; }
+    .speak-imgs figcaption b { font-weight: 500; color: var(--ink); font-size: 1rem; letter-spacing: -0.01em; }
+    .speak-imgs figcaption time { color: var(--muted); font-size: 0.875rem; font-variant-numeric: tabular-nums; }
+    .speak-imgs figcaption span { grid-column: 1 / -1; color: var(--ink-2); font-size: 0.9375rem; line-height: 1.45; text-wrap: pretty; }
+    .talks { grid-template-rows: none !important; grid-auto-flow: row !important; margin-top: 56px !important; }
+    @media (max-width: 820px) { .speak-imgs { grid-template-columns: 1fr !important; gap: 28px !important; } .talks { margin-top: 40px !important; } }
     #speaking .pod-links { margin-top: 32px; }
     #speaking .link { font-size: 0.9375rem; }
     @media (max-width: 820px) { .speak-imgs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 12px; margin-top: 24px; } .speak-imgs figure:first-child, .speak-imgs figure:nth-child(4) { grid-column: 1 / -1; } .talks { grid-template-columns: 1fr; grid-template-rows: none; grid-auto-flow: row; margin-top: 32px; } }
@@ -915,34 +923,29 @@
       <h2 class="display" id="speak-h">Speaking.</h2>
       <div class="speak-imgs">
         <figure><span class="ph" data-reveal="clip"><img src="./media/speaking/producttank-dubai-2026.jpg" width="1329" height="829" alt="Jay Tulloch speaking on the Botim panel at ProductTank Dubai" loading="lazy"></span>
-          <figcaption>ProductTank Dubai, 2026</figcaption>
+          <figcaption><b>ProductTank Dubai</b><time>2026</time><span>Panel on how Botim builds in the age of AI</span></figcaption>
         </figure>
         <figure><span class="ph" data-reveal="clip"><img src="./media/speaking/ddx-dubai-2025-800.jpg" srcset="./media/speaking/ddx-dubai-2025-800.jpg 800w, ./media/speaking/ddx-dubai-2025-1600.jpg 1600w" sizes="(max-width: 820px) 50vw, 30vw" width="1600" height="1078" alt="Jay Tulloch on stage at DDX Dubai with Warren Nugent and Guy Hatton" loading="lazy"></span>
-          <figcaption>DDX Dubai, 2025</figcaption>
-        </figure>
-        <figure><span class="ph" data-reveal="clip"><img src="./media/speaking/ux-live-2019-stage.jpg" width="1600" height="1067" alt="Jay Tulloch on stage at UX Live in London, speaking to a full room" loading="lazy"></span>
-          <figcaption>UX Live, London, 2019</figcaption>
+          <figcaption><b>DDX Dubai</b><time>2025</time><span>On stage with Warren Nugent and Guy Hatton on AI and the future of design</span></figcaption>
         </figure>
         <figure><span class="ph" data-reveal="clip"><img src="./media/speaking/general-assembly-london.jpg" width="1600" height="1066" alt="Jay Tulloch speaking to a full room at General Assembly in London" loading="lazy"></span>
-          <figcaption>General Assembly, London</figcaption>
-        </figure>
-        <figure><span class="ph" data-reveal="clip"><img src="./media/speaking/european-digital-banking-summit-2018.jpg" width="900" height="600" alt="Jay Tulloch on a panel at the European Digital Banking Summit" loading="lazy"></span>
-          <figcaption>European Digital Banking Summit, 2018</figcaption>
+          <figcaption><b>General Assembly, London</b><time>2020</time><span>Talk on evidence based design</span></figcaption>
         </figure>
         <figure><span class="ph" data-reveal="clip"><img src="./media/speaking/gbg-meetup.jpg" width="1080" height="720" alt="Jay Tulloch on a panel at a GBG meetup on the future of UX for fintechs" loading="lazy"></span>
-          <figcaption>GBG Meetup, 2020</figcaption>
+          <figcaption><b>GBG Meetup</b><time>2020</time><span>Panel on the future of UX for fintechs</span></figcaption>
+        </figure>
+        <figure><span class="ph" data-reveal="clip"><img src="./media/speaking/ux-live-2019-stage.jpg" width="1600" height="1067" alt="Jay Tulloch on stage at UX Live in London, speaking to a full room" loading="lazy"></span>
+          <figcaption><b>UX Live, London</b><time>2019</time><span>Talk on my first 600 days running a design function</span></figcaption>
+        </figure>
+        <figure><span class="ph" data-reveal="clip"><img src="./media/speaking/european-digital-banking-summit-2018.jpg" width="900" height="600" alt="Jay Tulloch on a panel at the European Digital Banking Summit" loading="lazy"></span>
+          <figcaption><b>European Digital Banking Summit</b><time>2018</time><span>Panel on building trust into the customer journey</span></figcaption>
         </figure>
       </div>
       <ol class="talks" data-reveal>
-        <li><time>2026</time><span><b>ProductTank Dubai</b>Panel on how Botim builds in the age of AI</span></li>
         <li><time>2026</time><span><b>DDX Dubai</b>Live Beyond the Interface podcast on the state of research and synthetic personas</span></li>
         <li><time>2026</time><span><b>Friends of Figma Dubai</b>Make-A-Thon judge</span></li>
-        <li><time>2025</time><span><b>DDX Dubai</b>On stage with Warren Nugent and Guy Hatton on AI and the future of design</span></li>
         <li><time>2025</time><span><b>DesignOps MENA</b>Panel on AI and the future of product design</span></li>
-        <li><time>2020</time><span><b>GBG Meetup</b>Panel on the future of UX for fintechs</span></li>
-        <li><time>2019</time><span><b>UX Live, London</b>Talk on my first 600 days running a design function</span></li>
         <li><time>2019</time><span><b>Let's Talk UX</b>Interview on moving from practitioner to design leader</span></li>
-        <li><time>2018</time><span><b>European Digital Banking Summit</b>Panel on building trust into the customer journey</span></li>
       </ol>
       <div class="pod-links">
         <a class="link" id="speak-link" href="/contact">Invite me to speak <svg class="ico" aria-hidden="true"><use href="#i-out"/></svg></a>
