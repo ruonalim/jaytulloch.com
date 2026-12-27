@@ -372,3 +372,4 @@ a.project:active { transform: scale(.985); }
   .writing-header .writing-header-sub { font-size: var(--t-intro) !important; margin-top: 28px !important; }
 }
 .ct-hero h1, .ct-hero h1 span, .ct-two h2, .ct-two h2 span, .ct-wyg h2, .ct-wyg h2 span { font-weight: 500 !important; letter-spacing: -0.04em !important; }
+.ct-wyg h2 { position: static !important; }
