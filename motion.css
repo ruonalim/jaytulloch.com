@@ -74,3 +74,11 @@ a.row, a.article-card, a.featured-card { transition: transform .3s var(--m-ease)
 ::view-transition-group(bk-cover) { animation-duration: .7s; animation-timing-function: var(--m-spring, cubic-bezier(.32,.72,0,1)); z-index: 5; overflow: clip; border-radius: 12px; }
 ::view-transition-old(bk-cover), ::view-transition-new(bk-cover) { width: 100%; height: 100%; object-fit: cover; }
 html.bk-x::view-transition-old(bk-cover) { display: block; }
+
+/* ── One convention for media corners: 22px on any image or video that sits inside the page margins,
+   12px on book covers, square only where media runs edge to edge (hero, full-width bands). ── */
+#speaking .ph, .portrait, .ab-portrait, .ab-game-ph, .ct-video, .pg-stage, .cs-ba,
+.careem-gif-full, .metro-gif-full { border-radius: 22px; overflow: hidden; overflow: clip; }
+.krak-showcase-single img, .krak-video-inline video, .cs-video-feature video { border-radius: 22px; }
+@media (max-width: 820px) { .ct-video, .careem-gif-full { border-radius: 0; } }
+@media (max-width: 1180px) { .careem-gif-full { border-radius: 0; } }
