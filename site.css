@@ -316,3 +316,17 @@ a.project:active { transform: scale(.985); }
 /* floating bar springs on */
 .site-cta { transition: transform .7s var(--spring-lin) !important; }
 @media (prefers-reduced-motion: reduce) { .site-menu, .menu { transition: none !important; } ::view-transition-old(root), ::view-transition-new(root) { animation: none; } }
+
+/* ── Case studies read top to bottom on one left edge: heading, then body, then media ── */
+.cs-desc { margin-left: 0 !important; margin-right: 0; max-width: 40em; }
+.two-col { display: block !important; }
+.two-col > :first-child, .two-col > :last-child { grid-column: auto !important; }
+.col-heading { position: static !important; max-width: 16em; margin: 0 0 clamp(20px, 2.4vw, 32px); }
+.col-body { max-width: 880px; }
+.col-body .highlight-block, .col-body .highlight-block p { max-width: 26em; }
+@media (min-width: 900px) {
+  .cs-title { margin-bottom: 28px; }
+  .cs-desc { margin-bottom: 56px !important; }
+}
+.cs-title { max-width: 16em; text-wrap: balance; }
+.col-heading { max-width: 20em; text-wrap: balance; }
