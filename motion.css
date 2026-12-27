@@ -64,3 +64,8 @@ a.row, a.article-card, a.featured-card { transition: transform .3s var(--m-ease)
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
   html.m-nofx body, .cs-gate-card, .cs-hero-inner > *, .article-wrap > * { animation: none !important; }
 }
+
+/* Password box: one rounded field, with the button sitting flush inside it */
+.cs-gate-input-wrap { border-radius: 14px !important; overflow: hidden; }
+.cs-gate-card .cs-gate-input, .cs-gate-card .cs-gate-btn { border-radius: 0 !important; }
+.cs-gate-card .cs-gate-btn { padding: 0 22px; }
