@@ -654,7 +654,7 @@
     /* ── Speaking, contribution lines, Ask BTI leads the AI cards ── */
     .p-role { color: var(--ink-2); margin-top: 4px; }
     @media (min-width: 900px) { #work-section .p-role { font-size: 1rem !important; } }
-    .speak-imgs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 32px; }
+    .speak-imgs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 32px; }
     .speak-imgs figure { margin: 0; }
     .speak-imgs .ph { display: block; aspect-ratio: 3 / 2; overflow: hidden; background: var(--paper-2); }
     .speak-imgs .ph img { width: 100% !important; height: 100% !important; object-fit: cover; display: block; }
@@ -666,7 +666,7 @@
     .talks b { display: block; font-weight: 500; color: var(--ink); }
     #speaking .pod-links { margin-top: 32px; }
     #speaking .link { font-size: 0.9375rem; }
-    @media (max-width: 820px) { .speak-imgs { grid-template-columns: 1fr; gap: 24px; margin-top: 24px; } .talks { grid-template-columns: 1fr; grid-template-rows: none; grid-auto-flow: row; margin-top: 32px; } }
+    @media (max-width: 820px) { .speak-imgs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 12px; margin-top: 24px; } .speak-imgs figure:first-child { grid-column: 1 / -1; } .talks { grid-template-columns: 1fr; grid-template-rows: none; grid-auto-flow: row; margin-top: 32px; } }
     @media (min-width: 900px) {
       .ai-grid { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) !important; }
       .ai-grid .ai-card .ai-img, .ai-grid .ai-card:first-child .ai-img, .ai-grid .ai-card:nth-child(2) .ai-img { aspect-ratio: auto !important; height: clamp(280px, 29vw, 372px); }
@@ -900,7 +900,10 @@
     <div class="wrap">
       <h2 class="display" id="speak-h">Speaking.</h2>
       <div class="speak-imgs">
-        <figure><span class="ph" data-reveal="clip"><img src="./media/speaking/ddx-dubai-2025-800.jpg" srcset="./media/speaking/ddx-dubai-2025-800.jpg 800w, ./media/speaking/ddx-dubai-2025-1600.jpg 1600w" sizes="(max-width: 820px) 100vw, 46vw" width="1600" height="1078" alt="Jay Tulloch on stage at DDX Dubai with Warren Nugent and Guy Hatton" loading="lazy"></span>
+        <figure><span class="ph" data-reveal="clip"><img src="./media/speaking/producttank-dubai-2026.jpg" width="1329" height="829" alt="Jay Tulloch speaking on the Botim panel at ProductTank Dubai" loading="lazy"></span>
+          <figcaption>ProductTank Dubai, 2026</figcaption>
+        </figure>
+        <figure><span class="ph" data-reveal="clip"><img src="./media/speaking/ddx-dubai-2025-800.jpg" srcset="./media/speaking/ddx-dubai-2025-800.jpg 800w, ./media/speaking/ddx-dubai-2025-1600.jpg 1600w" sizes="(max-width: 820px) 50vw, 30vw" width="1600" height="1078" alt="Jay Tulloch on stage at DDX Dubai with Warren Nugent and Guy Hatton" loading="lazy"></span>
           <figcaption>DDX Dubai, 2025</figcaption>
         </figure>
         <figure><span class="ph" data-reveal="clip"><img src="./media/speaking/ux-live-2019.jpg" width="1280" height="720" alt="Jay Tulloch giving his talk at UX Live in London" loading="lazy"></span>
