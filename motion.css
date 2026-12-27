@@ -1,0 +1,51 @@
+/* ── Motion layer: page and state transitions ──
+   One easing, short exits, longer arrivals, shared elements between pages.
+   Loaded last on every page so it overrides the older transition rules. */
+@view-transition { navigation: auto; }
+:root { --m-ease: cubic-bezier(.2, 0, 0, 1); --m-exit: cubic-bezier(.4, 0, 1, 1); --m-in: .46s; --m-out: .18s; }
+
+/* Page to page: the old page lifts away quickly, the new one settles in */
+::view-transition-old(root) { animation: m-page-out var(--m-out) var(--m-exit) both; }
+::view-transition-new(root) { animation: m-page-in var(--m-in) var(--m-ease) both; }
+@keyframes m-page-out { to { opacity: 0; transform: translateY(-10px); } }
+@keyframes m-page-in { from { opacity: 0; transform: translateY(22px); } }
+/* Going back reverses the direction */
+:root[data-nav="back"]::view-transition-old(root) { animation-name: m-back-out; }
+:root[data-nav="back"]::view-transition-new(root) { animation-name: m-back-in; }
+@keyframes m-back-out { to { opacity: 0; transform: translateY(22px); } }
+@keyframes m-back-in { from { opacity: 0; transform: translateY(-10px); } }
+
+/* The header stays put while the page changes underneath it */
+header.nav, header.site-nav { view-transition-name: site-header; }
+.site-cta { view-transition-name: site-cta; }
+::view-transition-group(site-header), ::view-transition-group(site-cta) { z-index: 20; animation-duration: var(--m-in); animation-timing-function: var(--m-ease); }
+
+/* Shared element: a work card opens into its page, and closes back into the card */
+.cs-hero { view-transition-name: vt-card; }
+html:has(#cs-gate):not(.cs-open) .cs-hero { view-transition-name: none; }
+html:has(#cs-gate):not(.cs-open) .cs-gate-card { view-transition-name: vt-card; }
+html.cs-open #cs-gate { display: none !important; }
+html:has(#cs-gate):not(.cs-open) header.site-nav { view-transition-name: none; }
+::view-transition-group(vt-card) { z-index: 10; animation-duration: var(--m-in); animation-timing-function: var(--m-ease); }
+::view-transition-old(vt-card), ::view-transition-new(vt-card) { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+::view-transition-old(vt-card) { animation: m-fade-out .2s var(--m-exit) both; }
+::view-transition-new(vt-card) { animation: m-fade .32s .1s var(--m-ease) both; }
+@keyframes m-fade-out { to { opacity: 0; } }
+::view-transition-image-pair(vt-card) { border-radius: 22px; overflow: hidden; }
+
+/* Browsers without page transitions get a simple fade in */
+html.m-nofx body { animation: m-fade .4s var(--m-ease) both; }
+@keyframes m-fade { from { opacity: 0; } }
+
+/* States: one easing everywhere, so presses, hovers and reveals feel related */
+a.project, a.ai-card, a.row, a.article-card, a.featured-card, .book, .link { transition-timing-function: var(--m-ease); }
+a.ai-card { transition: transform .45s var(--m-ease); }
+a.ai-card:active, a.row:active, a.article-card:active, a.featured-card:active { transform: scale(.985); }
+a.row, a.article-card, a.featured-card { transition: transform .3s var(--m-ease), opacity .3s var(--m-ease); }
+.cs-gate-card { animation: m-card-in .5s var(--m-ease) both; }
+@keyframes m-card-in { from { opacity: 0; transform: translateY(16px) scale(.98); } }
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+  html.m-nofx body, .cs-gate-card { animation: none; }
+}

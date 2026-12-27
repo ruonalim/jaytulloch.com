@@ -254,6 +254,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/site.css">
 <!-- /site:head -->
+<link rel="stylesheet" href="/motion.css">
+<script src="/motion.js"></script>
 </head>
 <body>
 <!-- site:nav -->
@@ -410,8 +412,9 @@
       if (val === 'ALAKAZAM!') {
         sessionStorage.setItem(KEY, '1');
         window.scrollTo(0, 0);
-        gate.classList.add('unlocking');
-        setTimeout(function() { gate.style.display = 'none'; jtLock.style.overflow = ''; window.scrollTo(0, 0); }, 500);
+        var jtOpen = function () { gate.style.display = 'none'; document.documentElement.classList.add('cs-open'); jtLock.style.overflow = ''; window.scrollTo(0, 0); };
+        if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) { document.startViewTransition(jtOpen); }
+        else { gate.classList.add('unlocking'); setTimeout(jtOpen, 500); }
       } else {
         wrap.classList.remove('error');
         void wrap.offsetWidth;
