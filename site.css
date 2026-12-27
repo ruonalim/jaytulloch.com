@@ -330,3 +330,45 @@ a.project:active { transform: scale(.985); }
 }
 .cs-title { max-width: 16em; text-wrap: balance; }
 .col-heading { max-width: 20em; text-wrap: balance; }
+
+/* ── About and Contact follow the case study template: lead media, title, intro,
+   then each section as heading above body on one left edge ── */
+.ab-portrait { order: -1; grid-column: 1 / -1 !important; aspect-ratio: 4 / 3 !important; margin-bottom: clamp(28px, 4vw, 48px) !important; }
+.ab-hero h1 { margin-bottom: 28px !important; }
+.ab-intro { grid-column: 1 / -1 !important; max-width: 40em; }
+.ab-sec h2 { grid-column: 1 / -1 !important; margin-bottom: clamp(20px, 2.4vw, 32px) !important; max-width: 20em; text-wrap: balance; }
+.ab-body { grid-column: 1 / -1 !important; max-width: 880px; }
+.ct-hero { display: flex; flex-direction: column; }
+.ct-grid { display: contents !important; }
+.ct-video { order: -1; margin: 0 0 clamp(28px, 4vw, 48px) !important; aspect-ratio: 4 / 3; border-radius: 22px !important; }
+.ct-video video { width: 100%; height: 100% !important; max-height: none !important; aspect-ratio: auto !important; object-fit: cover; object-position: 50% 22%; }
+.ct-hero h1 { font-size: clamp(3rem, 14vw, 4rem); font-weight: 500; letter-spacing: -0.045em; line-height: 1.02; margin: 0 0 24px !important; }
+.ct-hero h1 span { font-weight: 500; }
+.ct-left { max-width: 880px; width: 100%; }
+.ct-lead { max-width: 40em !important; }
+.ct-two { display: block !important; max-width: 880px; }
+.ct-two > div + div { margin-top: clamp(64px, 7vw, 104px); }
+.ct-two h2, .ct-wyg h2 { font-size: clamp(2.25rem, 9vw, 2.75rem); font-weight: 500; letter-spacing: -0.04em; line-height: 1.04; margin-bottom: clamp(20px, 2.4vw, 32px) !important; }
+.ct-two h2 span, .ct-wyg h2 span { font-weight: 500; }
+.ct-two p { margin-top: 0; max-width: 40em; } .ct-two .ct-for { margin-top: 14px; }
+.ct-wyg { display: block !important; }
+.ct-wyg ol { display: grid !important; grid-template-columns: 1fr !important; gap: 28px !important; max-width: 880px; }
+@media (min-width: 821px) {
+  .ab-portrait, .ct-video { aspect-ratio: 21 / 9 !important; }
+  .ct-hero h1 { font-size: var(--t-hero); }
+  .ct-two h2, .ct-wyg h2 { font-size: var(--t-display); }
+}
+.ct-video { position: relative; width: 100%; min-width: 0; flex: none; }
+.ct-video video { position: absolute; inset: 0; }
+.ab-intro { max-width: none; } .ab-intro p { max-width: 40em; }
+.ct-lead { font-size: 1.375rem; line-height: 1.32; letter-spacing: -0.02em; margin-bottom: clamp(24px, 3vw, 40px) !important; }
+@media (min-width: 821px) { .ct-lead { font-size: var(--t-intro); } }
+.ct-hero .ct-lead { font-size: 1.375rem !important; line-height: 1.32 !important; letter-spacing: -0.02em !important; }
+.writing-header .writing-header-inner h1 { font-size: clamp(3rem, 14vw, 4rem) !important; line-height: 1.02 !important; margin-bottom: 0; }
+.writing-header .writing-header-sub { font-size: 1.375rem !important; line-height: 1.32 !important; letter-spacing: -0.02em; color: var(--ink) !important; max-width: 40em !important; margin-top: 24px !important; text-wrap: pretty; }
+@media (min-width: 821px) {
+  .ct-hero .ct-lead { font-size: var(--t-intro) !important; }
+  .writing-header .writing-header-inner h1 { font-size: var(--t-hero) !important; letter-spacing: -0.04em !important; }
+  .writing-header .writing-header-sub { font-size: var(--t-intro) !important; margin-top: 28px !important; }
+}
+.ct-hero h1, .ct-hero h1 span, .ct-two h2, .ct-two h2 span, .ct-wyg h2, .ct-wyg h2 span { font-weight: 500 !important; letter-spacing: -0.04em !important; }
