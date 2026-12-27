@@ -87,6 +87,7 @@
     @keyframes bkOut { to { opacity: 0; } } @keyframes bkIn { from { opacity: 0; transform: translateY(12px); } }
     @media (prefers-reduced-motion: reduce) { .bf-tx > * { animation: none; } }
 </style>
+<link rel="expect" href="#bf-early" blocking="render">
 <link rel="stylesheet" href="/motion.css">
 <script src="/motion.js"></script>
 </head>
@@ -101,13 +102,17 @@
     <div class="bk-cats" id="cats" role="group" aria-label="Categories"></div>
     <div id="list"></div>
     <div id="focus" hidden>
-      <button type="button" class="bf-back" id="bf-back"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>All books</button>
+      <button type="button" class="bf-back" id="bf-back"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span id="bf-back-t">All books</span></button>
       <div class="bf">
         <div class="bf-cv" id="bf-cv"><img id="bf-img" alt=""></div>
         <div class="bf-tx"><h2 id="bf-t"></h2><p class="bf-by" id="bf-a"></p><p class="bf-d" id="bf-d"></p><p class="bf-s" id="bf-s"></p></div>
       </div>
       <div class="bf-more"><h3 id="bf-more-h">More from my shelf</h3><div class="bf-rail" id="bf-rail"></div></div>
     </div>
+    <script id="bf-early">(function () { var k = ''; try { k = decodeURIComponent(location.hash.slice(1)); } catch (e) {} if (!/^[a-z0-9-]+$/i.test(k)) return;
+      var f = document.getElementById('focus'), cv = document.getElementById('bf-cv'), im = document.getElementById('bf-img');
+      document.getElementById('main').classList.add('bk-focus'); f.hidden = false; if (/^(\d+|x-[a-z0-9-]+)$/.test(k)) im.src = '/media/books/' + k + '.webp'; cv.style.viewTransitionName = 'bk-cover'; var r = document.documentElement; r.classList.add('bk-x'); setTimeout(function () { r.classList.remove('bk-x'); }, 1600);
+    })();</script>
   </div></section>
 </main>
 <footer class="site-foot"><div class="site-wrap"><a class="site-next" href="/#contact"><b>Let's talk. <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 12.5l9-9M5.5 3.5h7v7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></b><small>Contact</small></a><div class="site-foot-row"><span>© 2026 Jay Tulloch. All rights reserved.</span><nav aria-label="Footer"><a href="/#work-section">Work</a><a href="/about">About</a><a href="/writing">Writing</a><a href="/contact">Contact</a></nav></div></div></footer>
@@ -116,6 +121,9 @@
   var B = null, tab = 'jay', cur = null, savedY = 0, root = document.documentElement, main = document.getElementById('main');
   var list = document.getElementById('list'), focus = document.getElementById('focus'), bfcv = document.getElementById('bf-cv'), rail = document.getElementById('bf-rail');
   var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var depth = 0, fromHome = (function () { try { var a = window.navigation && navigation.activation, u = a && a.from ? a.from.url : document.referrer; if (!u) return false; var p = new URL(u); return p.origin === location.origin && (p.pathname === '/' || p.pathname === '/index.html') && !!location.hash; } catch (e) { return false; } })();
+  if (fromHome) document.getElementById('bf-back-t').textContent = 'Home';
+  function home() { if (fromHome && history.length > depth + 1) history.go(-(depth + 1)); else location.href = '/#books'; }
   function key(b) { return b.cv ? String(b.cv) : b.t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
   function cover(b, tag) {
     var cv = document.createElement(tag || 'div'); cv.className = 'cv';
@@ -160,7 +168,7 @@
     if (!cur) savedY = window.scrollY;
     bfcv.style.viewTransitionName = '';
     go(function () { cur = b; fill(b); main.classList.add('bk-focus'); focus.hidden = false; bfcv.style.viewTransitionName = 'bk-cover'; window.scrollTo({ top: 0, behavior: 'instant' }); }, fromEl);
-    if (push) history.pushState({ bk: key(b) }, '', '#' + key(b));
+    if (push) { depth++; history.pushState({ bk: key(b), i: depth }, '', '#' + key(b)); }
   }
   function hide(push) {
     if (!cur) return; var b = cur;
@@ -185,9 +193,9 @@
     });
   }
   document.querySelectorAll('.bk-tabs button').forEach(function (x) { x.onclick = function () { tab = x.dataset.tab; render(); }; });
-  document.getElementById('bf-back').onclick = function () { hide(true); };
+  document.getElementById('bf-back').onclick = function () { if (fromHome) home(); else hide(true); };
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && cur) hide(true); });
-  addEventListener('popstate', function () { if (!B) return; var k = hashKey(), b = k ? find(k) : null; if (b) show(b, null, false); else hide(false); });
+  addEventListener('popstate', function (e) { depth = (e.state && e.state.i) || 0; if (!B) return; var k = hashKey(), b = k ? find(k) : null; if (b) show(b, null, false); else hide(false); });
   fetch('/media/books/books.json').then(function (r) { return r.json(); }).then(function (j) {
     B = j; render();
     var k = hashKey(), b = k ? find(k) : null;

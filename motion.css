@@ -69,3 +69,8 @@ a.row, a.article-card, a.featured-card { transition: transform .3s var(--m-ease)
 .cs-gate-input-wrap { border-radius: 14px !important; overflow: hidden; }
 .cs-gate-card .cs-gate-input, .cs-gate-card .cs-gate-btn { border-radius: 0 !important; }
 .cs-gate-card .cs-gate-btn { padding: 0 22px; }
+
+/* a book cover carried between the homepage strip and the book's own view */
+::view-transition-group(bk-cover) { animation-duration: .7s; animation-timing-function: var(--m-spring, cubic-bezier(.32,.72,0,1)); z-index: 5; overflow: clip; border-radius: 12px; }
+::view-transition-old(bk-cover), ::view-transition-new(bk-cover) { width: 100%; height: 100%; object-fit: cover; }
+html.bk-x::view-transition-old(bk-cover) { display: block; }
