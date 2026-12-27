@@ -1,7 +1,7 @@
 /* One navigation on every page: same links, same Menu button and overlay on small screens. */
 (function () {
   var bar = document.querySelector('header.site-nav'); if (!bar) return;
-  var L = [['/#work-section', 'Work'], ['/about', 'About'], ['/writing', 'Writing'], ['/contact', 'Contact']];
+  var L = [['/#work-section', 'Work'], ['/about', 'About'], ['/writing', 'Writing'], ['/#speaking', 'Speaking'], ['/contact', 'Contact']];
   var p = location.pathname.replace(/\/$/, '').replace(/\.html$/, '');
   function cur(h) { return h !== '/#work-section' && (p === h || (h === '/writing' && p.indexOf('/writing/') === 0)); }
   var nav = bar.querySelector('nav'); if (!nav) return;

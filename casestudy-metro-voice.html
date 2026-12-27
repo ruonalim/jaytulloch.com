@@ -402,6 +402,7 @@
     var gate = document.getElementById('cs-gate');
     if (!gate) return;
     if (sessionStorage.getItem(KEY) === '1') { gate.style.display = 'none'; return; }
+    var jtLock = document.documentElement; jtLock.style.overflow = 'hidden'; window.scrollTo(0, 0);
     // Password input shown directly — no toggle needed
     function attempt() {
       var val = document.getElementById('cs-pwd').value.trim().toUpperCase().replace(/\s/g, '');
@@ -409,8 +410,9 @@
       var hint = document.getElementById('cs-hint');
       if (val === 'ALAKAZAM!') {
         sessionStorage.setItem(KEY, '1');
+        window.scrollTo(0, 0);
         gate.classList.add('unlocking');
-        setTimeout(function() { gate.style.display = 'none'; }, 500);
+        setTimeout(function() { gate.style.display = 'none'; jtLock.style.overflow = ''; window.scrollTo(0, 0); }, 500);
       } else {
         wrap.classList.remove('error');
         void wrap.offsetWidth;
