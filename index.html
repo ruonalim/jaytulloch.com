@@ -654,19 +654,19 @@
     /* ── Speaking, contribution lines, Ask BTI leads the AI cards ── */
     .p-role { color: var(--ink-2); margin-top: 4px; }
     @media (min-width: 900px) { #work-section .p-role { font-size: 1rem !important; } }
-    .speak { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: start; margin-top: 32px; }
-    .speak-img { grid-column: 1 / span 6; margin: 0; }
-    .speak-img img { width: 100%; height: auto; display: block; }
-    .speak-img figcaption { margin-top: 10px; font-size: 0.875rem; color: var(--muted); }
-    .speak-text { grid-column: 8 / -1; }
-    .talks { list-style: none; margin: 0; padding: 0; display: grid; row-gap: 20px; }
+    .speak-imgs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 32px; }
+    .speak-imgs figure { margin: 0; }
+    .speak-imgs .ph { display: block; aspect-ratio: 3 / 2; overflow: hidden; background: var(--paper-2); }
+    .speak-imgs .ph img { width: 100% !important; height: 100% !important; object-fit: cover; display: block; }
+    .speak-imgs figcaption { margin-top: 10px; font-size: 0.875rem; color: var(--muted); }
+    .talks { list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 24px; grid-template-rows: repeat(4, auto); grid-auto-flow: column; }
     .talks li { display: grid; grid-template-columns: 3.25rem minmax(0, 1fr); column-gap: 16px; align-items: baseline; }
     .talks time { color: var(--muted); font-size: 0.9375rem; font-variant-numeric: tabular-nums; }
-    .talks span { color: var(--ink-2); font-size: 1rem; line-height: 1.45; text-wrap: pretty; }
+    .talks span { color: var(--ink-2); font-size: 1rem; line-height: 1.45; text-wrap: pretty; max-width: 40ch; }
     .talks b { display: block; font-weight: 500; color: var(--ink); }
     #speaking .pod-links { margin-top: 32px; }
     #speaking .link { font-size: 0.9375rem; }
-    @media (max-width: 820px) { .speak { display: block; margin-top: 24px; } .speak-text { margin-top: 32px; } }
+    @media (max-width: 820px) { .speak-imgs { grid-template-columns: 1fr; gap: 24px; margin-top: 24px; } .talks { grid-template-columns: 1fr; grid-template-rows: none; grid-auto-flow: row; margin-top: 32px; } }
     @media (min-width: 900px) {
       .ai-grid { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) !important; }
       .ai-grid .ai-card .ai-img, .ai-grid .ai-card:first-child .ai-img, .ai-grid .ai-card:nth-child(2) .ai-img { aspect-ratio: auto !important; height: clamp(280px, 29vw, 372px); }
@@ -782,7 +782,7 @@
           <h3 class="p-title">Metro Bank</h3>
           <p class="p-line">Bringing predictive AI to 2M+ banking customers.</p>
           <p class="p-role">I led design from a 5,000-customer pilot to full rollout.</p>
-          <p class="p-result">300% increase in app retention</p>
+          <p class="p-result">2.4M+ insights delivered in year one</p>
           <span class="p-arrow"><svg class="ico" aria-hidden="true"><use href="#i-next"/></svg></span>
         </div>
       </a>
@@ -829,7 +829,7 @@
           <img src="./media/jay-cutout-v2.webp" width="744" height="1062" alt="Jay Tulloch" loading="lazy">
         </div>
         <div class="about-text">
-          <p class="about-bio">I lead product design at Botim in Dubai. Over 18 years across banking, fintech and consumer technology, I've launched a neobank at Kraken, grown subscriptions at Careem, and made the case for AI to the CEO and board at Metro Bank.</p>
+          <p class="about-bio">I lead product design at Botim, where my team of 14 covers its calling, fintech and business products. Over 18 years I've launched a neobank at Kraken, grown subscriptions at Careem, and made the case for AI to the CEO and board at Metro Bank.</p>
           <a class="link" href="/about" data-reveal>More about me <svg class="ico" aria-hidden="true"><use href="#i-out"/></svg></a>
         </div>
       </div>
@@ -899,25 +899,27 @@
   <section class="section" id="speaking" aria-labelledby="speak-h">
     <div class="wrap">
       <h2 class="display" id="speak-h">Speaking.</h2>
-      <div class="speak">
-        <figure class="speak-img" data-reveal="clip">
-          <img src="./media/speaking/ddx-dubai-2025-800.jpg" srcset="./media/speaking/ddx-dubai-2025-800.jpg 800w, ./media/speaking/ddx-dubai-2025-1600.jpg 1600w" sizes="(max-width: 820px) 100vw, 46vw" width="1600" height="1078" alt="Jay Tulloch on stage at DDX Dubai with Warren Nugent and Guy Hatton" loading="lazy">
+      <div class="speak-imgs">
+        <figure><span class="ph" data-reveal="clip"><img src="./media/speaking/ddx-dubai-2025-800.jpg" srcset="./media/speaking/ddx-dubai-2025-800.jpg 800w, ./media/speaking/ddx-dubai-2025-1600.jpg 1600w" sizes="(max-width: 820px) 100vw, 46vw" width="1600" height="1078" alt="Jay Tulloch on stage at DDX Dubai with Warren Nugent and Guy Hatton" loading="lazy"></span>
           <figcaption>DDX Dubai, 2025</figcaption>
         </figure>
-        <div class="speak-text" data-reveal>
-          <ol class="talks">
-            <li><time>2026</time><span><b>ProductTank Dubai</b>Panel on how Botim builds in the age of AI</span></li>
-            <li><time>2026</time><span><b>DDX Dubai</b>Speaker</span></li>
-            <li><time>2026</time><span><b>Friends of Figma Dubai</b>Make-A-Thon judge</span></li>
-            <li><time>2025</time><span><b>DDX Dubai</b>On stage with Warren Nugent and Guy Hatton on AI and the future of design</span></li>
-            <li><time>2019</time><span><b>UX Live, London</b>Talk on my first 600 days leading design at Metro Bank</span></li>
-            <li><time>2019</time><span><b>Let's Talk UX</b>Interview on moving from practitioner to design leader</span></li>
-          </ol>
-          <div class="pod-links">
-            <a class="link" id="speak-link" href="/contact">Invite me to speak <svg class="ico" aria-hidden="true"><use href="#i-out"/></svg></a>
-            <a class="link" href="https://www.youtube.com/watch?v=fCFym_FbPJg" target="_blank" rel="noopener">Watch an interview <svg class="ico" aria-hidden="true"><use href="#i-out"/></svg></a>
-          </div>
-        </div>
+        <figure><span class="ph" data-reveal="clip"><img src="./media/speaking/ux-live-2019.jpg" width="1280" height="720" alt="Jay Tulloch giving his talk at UX Live in London" loading="lazy"></span>
+          <figcaption>UX Live, London, 2019</figcaption>
+        </figure>
+      </div>
+      <ol class="talks" data-reveal>
+        <li><time>2026</time><span><b>ProductTank Dubai</b>Panel on how Botim builds in the age of AI</span></li>
+        <li><time>2026</time><span><b>DDX Dubai</b>Speaker</span></li>
+        <li><time>2026</time><span><b>Friends of Figma Dubai</b>Make-A-Thon judge</span></li>
+        <li><time>2025</time><span><b>DDX Dubai</b>On stage with Warren Nugent and Guy Hatton on AI and the future of design</span></li>
+        <li><time></time><span><b>DesignOps MENA</b>Panel on AI and the future of product design</span></li>
+        <li><time>2019</time><span><b>UX Live, London</b>Talk on my first 600 days running a design function</span></li>
+        <li><time>2019</time><span><b>Let's Talk UX</b>Interview on moving from practitioner to design leader</span></li>
+      </ol>
+      <div class="pod-links">
+        <a class="link" id="speak-link" href="/contact">Invite me to speak <svg class="ico" aria-hidden="true"><use href="#i-out"/></svg></a>
+        <a class="link" href="https://www.youtube.com/watch?v=84FA1sJkuVE" target="_blank" rel="noopener">Watch the UX Live talk <svg class="ico" aria-hidden="true"><use href="#i-out"/></svg></a>
+        <a class="link" href="https://www.youtube.com/watch?v=5EdjGM_jNMg" target="_blank" rel="noopener">Watch the AI panel <svg class="ico" aria-hidden="true"><use href="#i-out"/></svg></a>
       </div>
     </div>
   </section>
