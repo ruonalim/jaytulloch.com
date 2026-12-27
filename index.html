@@ -98,7 +98,7 @@
     .nav-links a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -5px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform 0.5s var(--ease); }
     .nav-links a:hover::after, .nav-links a[aria-current="true"]::after { transform: scaleX(1); }
     .nav.is-solid { color: var(--ink); background: rgba(248, 249, 251, 0.86); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); border-bottom-color: var(--line); }
-    .nav.is-hidden { transform: translateY(-101%); }
+    .nav.is-hidden { transform: none; }
     .nav-menu { display: none; font-size: 0.9375rem; padding: 10px 0 10px 16px; }
     .menu { position: fixed; inset: 0; z-index: 60; background: var(--paper); color: var(--ink); display: flex; flex-direction: column; justify-content: space-between; padding: 0 var(--gutter) calc(28px + env(safe-area-inset-bottom));
       opacity: 0; visibility: hidden; transition: opacity 0.4s ease, visibility 0s 0.4s; }
@@ -1007,7 +1007,7 @@
     var solid = y > hh - 70;
     nav.classList.toggle('is-solid', solid);
     var hide = nav.classList.contains('is-hidden');
-    if (!solid || y < lastY - 4) hide = false; else if (y > lastY + 4 && y > hh + 200) hide = true;
+    hide = false; /* the nav stays pinned on every page */
     nav.classList.toggle('is-hidden', hide);
     if (theme) theme.setAttribute('content', solid ? '#F8F9FB' : '#0B0B0A');
     lastY = y;
