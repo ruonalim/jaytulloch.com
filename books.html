@@ -39,14 +39,6 @@
     .bk-group h2 { font-size: 1.125rem; font-weight: 500; letter-spacing: -0.01em; margin-top: clamp(48px, 6vw, 80px); }
     .bk-group:first-child h2 { margin-top: clamp(32px, 4vw, 56px); }
     .bk-group .bk-grid { margin-top: 24px; }
-    dialog { margin: auto; width: min(560px, calc(100% - 32px)); max-height: 86vh; overflow: auto; border: 0; background: var(--paper); color: var(--ink); padding: clamp(24px, 4vw, 40px); }
-    dialog::backdrop { background: rgba(18, 20, 26, 0.5); }
-    dialog .d-top { display: flex; gap: 20px; }
-    dialog .d-cv { flex: none; width: 96px; aspect-ratio: 2 / 3; background: var(--paper-2); overflow: hidden; } dialog .d-cv img { width: 100%; height: 100%; object-fit: cover; }
-    dialog h3 { font-size: 1.375rem; font-weight: 500; letter-spacing: -0.02em; line-height: 1.2; }
-    dialog .d-by { color: var(--muted); margin-top: 6px; }
-    dialog p { margin-top: 20px; color: var(--ink-2); text-wrap: pretty; }
-    dialog .d-x { margin-top: 28px; text-decoration: underline; text-underline-offset: 6px; }
     .bk-page .site-foot { margin-top: var(--section); }
   
     /* BTI-style shelf: one grid, soft covers, title and author beneath */
@@ -56,23 +48,44 @@
     .bk:hover .cv { transform: translateY(-4px); box-shadow: 0 2px 4px rgba(18,20,26,.08), 0 16px 36px rgba(18,20,26,.14); }
     .bk:active .cv { transform: scale(.97); }
 
-    dialog { border-radius: 28px; }
-    dialog[open] { animation: dlgIn .6s var(--spring-lin) both; transform-origin: var(--ox, 50%) var(--oy, 50%); }
-    dialog[open]::backdrop { animation: bdIn .35s ease both; }
-    dialog.closing { animation: dlgOut .22s ease both !important; } dialog.closing::backdrop { animation: bdOut .22s ease both !important; }
-    @keyframes dlgIn { from { opacity: 0; transform: scale(.55); } to { opacity: 1; transform: none; } }
-    @keyframes dlgOut { to { opacity: 0; transform: scale(.9); } }
-    @keyframes bdIn { from { opacity: 0; } } @keyframes bdOut { to { opacity: 0; } }
-    @media (max-width: 640px) { dialog { margin: auto 0 0; width: 100%; max-width: none; border-radius: 28px 28px 0 0; }
-      dialog[open] { animation: sheetUp .7s var(--spring-lin) both; } dialog.closing { animation: sheetDown .24s ease both !important; }
-      @keyframes sheetUp { from { transform: translateY(100%); } to { transform: none; } } @keyframes sheetDown { to { transform: translateY(100%); } } }
     .bk-tabs { position: relative; } .bk-tabs .ind { position: absolute; left: 0; bottom: 0; height: 2px; background: var(--ink); border-radius: 1px; transition: transform .6s var(--spring-lin), width .6s var(--spring-lin); }
     .bk-tabs button[aria-pressed="true"] { text-decoration: none !important; }
     /* Sheet polish */
-    dialog { overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
-    dialog .d-x { display: block; width: 100%; margin-top: 28px; padding: 16px 20px; background: var(--ink); color: #fff; border: 0; border-radius: 14px; font: inherit; font-weight: 600; text-decoration: none; text-align: center; cursor: pointer; transition: transform .3s cubic-bezier(.2,.9,.3,1.2), background .25s; }
-    dialog .d-x:hover { background: var(--hot, #2F4DFF); } dialog .d-x:active { transform: scale(.97); } dialog .d-x:focus { outline: none; } dialog .d-x:focus-visible { outline: 2px solid var(--hot, #2F4DFF); outline-offset: 3px; }
     @media (max-width: 640px) { dialog { max-height: 82vh; max-height: 82svh; padding-bottom: calc(40px + env(safe-area-inset-bottom)); } }
+    /* Focus view: the tapped cover moves into place, details beside it, other books one tap away */
+    #focus[hidden] { display: none; }
+    .bk-focus .bk-hero h1, .bk-focus .bk-sub, .bk-focus .bk-tabs, .bk-focus #list { display: none; }
+    .bf-back { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--muted); font-size: 0.9375rem; transition: color .2s; }
+    .bf-back:hover { color: var(--ink); }
+    .bf { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 28px; margin-top: 12px; }
+    .bf-cv { width: min(56vw, 240px); aspect-ratio: 2 / 3; border-radius: 14px; overflow: hidden; background: var(--paper-2); box-shadow: 0 2px 4px rgba(18,20,26,.08), 0 18px 44px rgba(18,20,26,.16); }
+    .bf-cv img { width: 100%; height: 100%; object-fit: cover; }
+    .bf-cv.nocv { display: flex; align-items: flex-end; padding: 18px; font-size: 1rem; line-height: 1.25; }
+    .bf-cv.nocv img { display: none; }
+    .bf-tx h2 { font-size: clamp(1.75rem, 3.4vw, 2.75rem); font-weight: 500; letter-spacing: -0.035em; line-height: 1.08; text-wrap: balance; max-width: 18em; }
+    .bf-by { margin-top: 10px; color: var(--muted); }
+    .bf-d, .bf-s { margin-top: 20px; color: var(--ink-2); max-width: 60ch; line-height: 1.55; text-wrap: pretty; }
+    .bf-d:empty, .bf-s:empty { display: none; }
+    .bf-tx > * { animation: m-rise .75s var(--m-rise, ease) backwards; }
+    .bf-tx > :nth-child(1) { animation-delay: .12s; } .bf-tx > :nth-child(2) { animation-delay: .17s; } .bf-tx > :nth-child(3) { animation-delay: .22s; } .bf-tx > :nth-child(4) { animation-delay: .27s; }
+    @media (min-width: 820px) { .bf { grid-template-columns: 300px minmax(0, 1fr); column-gap: 72px; align-items: start; margin-top: 20px; } .bf-cv { width: 100%; } .bf-tx { padding-top: 8px; } }
+    .bf-more { margin-top: clamp(48px, 6vw, 80px); }
+    .bf-more h3 { font-size: 1.125rem; font-weight: 500; letter-spacing: -0.01em; }
+    .bf-rail { display: flex; gap: 16px; overflow-x: auto; padding: 20px 4px 32px; margin: 0 -4px; scrollbar-width: none; -webkit-overflow-scrolling: touch; scroll-snap-type: x proximity; }
+    .bf-rail::-webkit-scrollbar { display: none; }
+    .bf-rail .rb { flex: none; width: 84px; scroll-snap-align: start; }
+    .bf-rail .rb .cv { display: block; aspect-ratio: 2 / 3; border-radius: 10px; overflow: hidden; background: var(--paper-2); box-shadow: 0 1px 2px rgba(18,20,26,.08), 0 6px 18px rgba(18,20,26,.10); transition: transform .35s cubic-bezier(.34,1.56,.64,1); text-align: left; }
+    .bf-rail .rb .cv img { width: 100%; height: 100%; object-fit: cover; }
+    .bf-rail .rb:hover .cv { transform: translateY(-3px); } .bf-rail .rb:active .cv { transform: scale(.96); }
+    @media (min-width: 820px) { .bf-rail .rb { width: 104px; } }
+    /* the cover is the same asset at both ends, so it travels without a cross-fade */
+    ::view-transition-group(bk-cover) { animation-duration: .9s; animation-timing-function: var(--m-spring, cubic-bezier(.32,.72,0,1)); z-index: 5; overflow: clip; border-radius: 14px; }
+    ::view-transition-old(bk-cover) { display: none; }
+    ::view-transition-new(bk-cover) { animation: none; width: 100%; height: 100%; object-fit: cover; mix-blend-mode: normal; }
+    html.vt-q::view-transition-old(root) { animation: bkOut .2s ease both; }
+    html.vt-q::view-transition-new(root) { animation: bkIn .42s cubic-bezier(.32,.72,0,1) both; }
+    @keyframes bkOut { to { opacity: 0; } } @keyframes bkIn { from { opacity: 0; transform: translateY(12px); } }
+    @media (prefers-reduced-motion: reduce) { .bf-tx > * { animation: none; } }
 </style>
 <link rel="stylesheet" href="/motion.css">
 <script src="/motion.js"></script>
@@ -87,50 +100,102 @@
     <div class="bk-tabs" role="group" aria-label="Book lists"><button type="button" data-tab="jay" aria-pressed="true">Jay's shelf</button><button type="button" data-tab="club" aria-pressed="false">Book club</button></div>
     <div class="bk-cats" id="cats" role="group" aria-label="Categories"></div>
     <div id="list"></div>
+    <div id="focus" hidden>
+      <button type="button" class="bf-back" id="bf-back"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>All books</button>
+      <div class="bf">
+        <div class="bf-cv" id="bf-cv"><img id="bf-img" alt=""></div>
+        <div class="bf-tx"><h2 id="bf-t"></h2><p class="bf-by" id="bf-a"></p><p class="bf-d" id="bf-d"></p><p class="bf-s" id="bf-s"></p></div>
+      </div>
+      <div class="bf-more"><h3 id="bf-more-h">More from my shelf</h3><div class="bf-rail" id="bf-rail"></div></div>
+    </div>
   </div></section>
 </main>
-<dialog id="dlg" aria-label="Book details"><div class="d-top"><div class="d-cv"><img id="d-img" alt=""></div><div><h3 id="d-t"></h3><div class="d-by" id="d-a"></div></div></div><p id="d-d"></p><p id="d-s"></p><button class="d-x" type="button" id="d-close">Close</button></dialog>
 <footer class="site-foot"><div class="site-wrap"><a class="site-next" href="/#contact"><b>Let's talk. <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 12.5l9-9M5.5 3.5h7v7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></b><small>Contact</small></a><div class="site-foot-row"><span>© 2026 Jay Tulloch. All rights reserved.</span><nav aria-label="Footer"><a href="/#work-section">Work</a><a href="/about">About</a><a href="/writing">Writing</a><a href="/contact">Contact</a></nav></div></div></footer>
 <script>
 (function () {
-  var B = null, tab = 'jay', cat = 'all', list = document.getElementById('list'), cats = document.getElementById('cats'), dlg = document.getElementById('dlg');
+  var B = null, tab = 'jay', cur = null, savedY = 0, root = document.documentElement, main = document.getElementById('main');
+  var list = document.getElementById('list'), focus = document.getElementById('focus'), bfcv = document.getElementById('bf-cv'), rail = document.getElementById('bf-rail');
+  var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function key(b) { return b.cv ? String(b.cv) : b.t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
+  function cover(b, tag) {
+    var cv = document.createElement(tag || 'div'); cv.className = 'cv';
+    function text() { cv.style.cssText = 'display:flex;align-items:flex-end;padding:10px;font-size:0.75rem;line-height:1.25'; cv.textContent = b.t; }
+    if (!b.cv) { text(); return cv; }
+    var i = document.createElement('img'); i.loading = 'lazy'; i.alt = ''; i.src = '/media/books/' + b.cv + '.webp'; i.onerror = function () { i.remove(); text(); }; cv.appendChild(i); return cv;
+  }
   function card(b) {
-    var el = document.createElement('button'); el.type = 'button'; el.className = 'bk';
-    var cv = document.createElement('div'); cv.className = 'cv'; var i = document.createElement('img'); i.loading = 'lazy'; i.alt = ''; i.src = '/media/books/' + b.cv + '.webp'; i.onerror = function () { i.remove(); cv.style.cssText = 'display:flex;align-items:flex-end;padding:12px;font-size:0.8125rem;line-height:1.25'; cv.textContent = b.t; }; cv.appendChild(i);
+    var el = document.createElement('button'); el.type = 'button'; el.className = 'bk'; el.dataset.k = key(b);
     var t = document.createElement('b'); t.textContent = b.t; var a = document.createElement('span'); a.textContent = b.a + (b.y ? ' \u00b7 ' + b.y : '');
-    el.append(cv, t, a); el.onclick = function () { open(b); }; return el;
+    el.append(cover(b), t, a); el.onclick = function () { show(b, el.querySelector('.cv'), true); }; return el;
   }
-  function open(b) {
-    document.getElementById('d-img').src = '/media/books/' + b.cv + '.webp'; document.getElementById('d-t').textContent = b.t; document.getElementById('d-a').textContent = b.a + (b.y ? ', ' + b.y : '');
-    document.getElementById('d-d').textContent = b.d || ''; document.getElementById('d-s').textContent = b.s || ''; if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', ''); document.getElementById('d-close').blur(); dlg.scrollTop = 0;
+  function find(k) { var all = B.jay.concat(B.show); for (var i = 0; i < all.length; i++) if (key(all[i]) === k) return all[i]; return null; }
+  function shelf(b) { return B.show.indexOf(b) > -1 ? B.show : B.jay; }
+  function hashKey() { try { return decodeURIComponent(location.hash.slice(1)); } catch (e) { return ''; } }
+
+  /* run a state change as a view transition, carrying one cover across */
+  function go(change, fromEl) {
+    if (!document.startViewTransition || calm) { change(); return; }
+    if (fromEl) fromEl.style.viewTransitionName = 'bk-cover';
+    root.classList.add('vt-q');
+    var t = document.startViewTransition(function () { if (fromEl) fromEl.style.viewTransitionName = ''; change(); });
+    function done() { root.classList.remove('vt-q'); var n = document.querySelectorAll('.bk .cv, .rb .cv'); for (var i = 0; i < n.length; i++) n[i].style.viewTransitionName = ''; }
+    t.finished.then(done, done);
   }
+
+  function fill(b) {
+    var img = document.getElementById('bf-img');
+    bfcv.classList.toggle('nocv', !b.cv); var lab = bfcv.querySelector('span'); if (lab) lab.remove();
+    if (b.cv) { img.src = '/media/books/' + b.cv + '.webp'; img.alt = b.t; } else { img.removeAttribute('src'); var s = document.createElement('span'); s.textContent = b.t; bfcv.appendChild(s); }
+    document.getElementById('bf-t').textContent = b.t; document.getElementById('bf-a').textContent = b.a + (b.y ? ', ' + b.y : '');
+    document.getElementById('bf-d').textContent = b.d || ''; document.getElementById('bf-s').textContent = b.s || '';
+    document.getElementById('bf-more-h').textContent = shelf(b) === B.show ? 'More from the book club' : 'More from my shelf';
+    rail.innerHTML = '';
+    shelf(b).forEach(function (o) { if (o === b) return; var r = document.createElement('button'); r.type = 'button'; r.className = 'rb'; r.setAttribute('aria-label', o.t + ' by ' + o.a); r.appendChild(cover(o, 'span')); r.onclick = function () { show(o, r.querySelector('.cv'), true); }; rail.appendChild(r); });
+    rail.scrollLeft = 0;
+    /* restart the text rise for the new book */
+    var tx = document.querySelector('.bf-tx'); tx.style.display = 'none'; void tx.offsetWidth; tx.style.display = '';
+  }
+  function show(b, fromEl, push) {
+    if (!b) return;
+    if (!cur) savedY = window.scrollY;
+    bfcv.style.viewTransitionName = '';
+    go(function () { cur = b; fill(b); main.classList.add('bk-focus'); focus.hidden = false; bfcv.style.viewTransitionName = 'bk-cover'; window.scrollTo({ top: 0, behavior: 'instant' }); }, fromEl);
+    if (push) history.pushState({ bk: key(b) }, '', '#' + key(b));
+  }
+  function hide(push) {
+    if (!cur) return; var b = cur;
+    go(function () {
+      cur = null; bfcv.style.viewTransitionName = ''; focus.hidden = true; main.classList.remove('bk-focus');
+      var want = shelf(b) === B.show ? 'club' : 'jay'; if (want !== tab) { tab = want; render(); }
+      window.scrollTo({ top: savedY, behavior: 'instant' });
+      var cards = list.querySelectorAll('.bk'); for (var i = 0; i < cards.length; i++) if (cards[i].dataset.k === key(b)) { var cv = cards[i].querySelector('.cv'), r = cv.getBoundingClientRect(); if (r.top < 80 || r.bottom > innerHeight - 20) window.scrollTo({ top: Math.max(0, window.scrollY + r.top - (innerHeight - r.height) / 2), behavior: 'instant' }); cv.style.viewTransitionName = 'bk-cover'; break; }
+    }, null);
+    if (push) history.pushState({}, '', location.pathname);
+  }
+
   function render() {
-    list.innerHTML = ''; cats.innerHTML = '';
+    list.innerHTML = '';
     document.querySelectorAll('.bk-tabs button').forEach(function (x) { x.setAttribute('aria-pressed', x.dataset.tab === tab); });
     document.getElementById('sub').textContent = tab === 'jay' ? 'The books I read to lead better.' : 'Written by guests of the Beyond the Interface podcast.';
     if (tab === 'club') { var g = document.createElement('div'); g.className = 'bk-grid'; B.show.forEach(function (b) { g.appendChild(card(b)); }); list.appendChild(g); return; }
-    [{ id: 'all', name: 'All' }].concat(B.cats).forEach(function (c) {
-      var x = document.createElement('button'); x.type = 'button'; x.textContent = c.name; x.setAttribute('aria-pressed', cat === c.id); x.onclick = function () { cat = c.id; render(); }; cats.appendChild(x);
-    });
-    B.cats.filter(function (c) { return cat === 'all' || cat === c.id; }).forEach(function (c) {
+    B.cats.forEach(function (c) {
       var items = B.jay.filter(function (b) { return b.c === c.id; }); if (!items.length) return;
       var s = document.createElement('section'); s.className = 'bk-group'; var h = document.createElement('h2'); h.textContent = c.name; var g = document.createElement('div'); g.className = 'bk-grid';
       items.forEach(function (b) { g.appendChild(card(b)); }); s.append(h, g); list.appendChild(s);
     });
   }
-  document.querySelectorAll('.bk-tabs button').forEach(function (x) { x.onclick = function () { tab = x.dataset.tab; cat = 'all'; render(); }; });
-  fetch('/media/books/books.json').then(function (r) { return r.json(); }).then(function (j) { B = j; render(); });
+  document.querySelectorAll('.bk-tabs button').forEach(function (x) { x.onclick = function () { tab = x.dataset.tab; render(); }; });
+  document.getElementById('bf-back').onclick = function () { hide(true); };
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && cur) hide(true); });
+  addEventListener('popstate', function () { if (!B) return; var k = hashKey(), b = k ? find(k) : null; if (b) show(b, null, false); else hide(false); });
+  fetch('/media/books/books.json').then(function (r) { return r.json(); }).then(function (j) {
+    B = j; render();
+    var k = hashKey(), b = k ? find(k) : null;
+    if (b) { cur = b; fill(b); main.classList.add('bk-focus'); focus.hidden = false; bfcv.style.viewTransitionName = 'bk-cover'; }
+  });
 
-  /* motion: dialog springs out of the tapped cover, closes softly; tab underline slides */
+  /* the tab underline slides between the two shelves */
   (function () {
-    var oOpen = open;
-    document.addEventListener('click', function (e) { var k = e.target.closest('.bk'); if (k) { var r = k.getBoundingClientRect(); dlg.style.setProperty('--ox', (r.left + r.width / 2) + 'px'); dlg.style.setProperty('--oy', (r.top + r.height / 2) + 'px'); } }, true);
-    function soft() { if (!dlg.open) return; dlg.classList.add('closing'); setTimeout(function () { dlg.classList.remove('closing'); dlg.close(); }, 200); }
-    document.getElementById('d-close').onclick = soft;
-    dlg.addEventListener('click', function (e) { if (e.target === dlg) soft(); });
-    dlg.addEventListener('cancel', function (e) { e.preventDefault(); soft(); });
-    /* page behind the sheet keeps scrolling when dragging the dim area */
-    (function () { var y = null; dlg.addEventListener('touchstart', function (e) { y = e.target === dlg ? e.touches[0].clientY : null; }, { passive: true }); dlg.addEventListener('touchmove', function (e) { if (y === null) return; var ny = e.touches[0].clientY; window.scrollBy(0, y - ny); y = ny; }, { passive: true }); })();
     var tabs = document.querySelector('.bk-tabs'), ind = document.createElement('i'); ind.className = 'ind'; tabs.appendChild(ind);
     function place() { var on = tabs.querySelector('[aria-pressed="true"]'); if (!on) return; ind.style.width = on.offsetWidth + 'px'; ind.style.transform = 'translateX(' + on.offsetLeft + 'px)'; }
     tabs.addEventListener('click', function () { setTimeout(place, 0); }); addEventListener('resize', place); setTimeout(place, 50); (document.fonts && document.fonts.ready || Promise.resolve()).then(place);
