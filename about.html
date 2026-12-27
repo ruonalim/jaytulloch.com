@@ -35,6 +35,7 @@
     .ab-list time, .ab-list small { font-family: var(--mono); font-size: 0.8125rem; color: var(--muted); }
     .ab-list b { font-weight: 500; font-size: 1.125rem; letter-spacing: -0.01em; }
     .ab-list span { color: var(--ink-2); }
+    .ab-res { font-style: normal; color: var(--muted); font-size: 0.9375rem; line-height: 1.5; margin-top: 4px; text-wrap: pretty; }
     .ab-note { margin-top: 24px; color: var(--muted); font-size: 0.875rem; max-width: 52ch; }
     .ab-how { list-style: none; display: grid; gap: 28px; }
     .ab-how h3 { font-size: 1.125rem; font-weight: 500; letter-spacing: -0.01em; }
@@ -57,7 +58,7 @@
       .ab-sec h2 { grid-column: 1 / span 4; font-size: var(--t-display); margin-bottom: 0; }
       .ab-body { grid-column: 6 / -1; }
       .ab-list li { grid-template-columns: repeat(7, minmax(0, 1fr)); column-gap: 24px; align-items: baseline; }
-      .ab-list time, .ab-list small { grid-column: 1 / span 2; } .ab-list b { grid-column: 3 / span 2; } .ab-list span { grid-column: 5 / -1; }
+      .ab-list time, .ab-list small { grid-column: 1 / span 2; } .ab-list b { grid-column: 3 / span 2; } .ab-list span { grid-column: 5 / -1; } .ab-res { grid-column: 5 / -1; }
       .ab-list.two b { grid-column: 3 / -1; font-weight: 400; }
       .ab-how { gap: 32px; }
       .ab-quotes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 64px; }
@@ -85,11 +86,11 @@
       <h2 id="ab-career">Career.</h2>
       <div class="ab-body">
         <ol class="ab-list">
-          <li><time>Now</time><b>Botim</b><span>VP of Product Design</span></li>
+          <li><time>Now</time><b>Botim</b><span>VP of Product Design</span><i class="ab-res">A team of 14 across design, research, motion and design systems.</i></li>
           <li><time>2025 – 2026</time><b>Kraken</b><span>Sr. Staff Product Designer</span></li>
-          <li><time>2024 – 2025</time><b>Careem</b><span>Head of Product Design, Pay &amp; Platform</span></li>
-          <li><time>2020 – 2023</time><b>Almosafer</b><span>Director of UX &amp; Product Design</span></li>
-          <li><time>2017 – 2020</time><b>Metro Bank</b><span>Head of Product Design</span></li>
+          <li><time>2024 – 2025</time><b>Careem</b><span>Head of Product Design, Pay &amp; Platform</span><i class="ab-res">Careem Plus subscribers up 150% in one quarter, with 96% retention.</i></li>
+          <li><time>2020 – 2023</time><b>Almosafer</b><span>Director of UX &amp; Product Design</span><i class="ab-res">Experiments from 1 to 100+ a quarter. Delivery 50% faster. Two new revenue streams.</i></li>
+          <li><time>2017 – 2020</time><b>Metro Bank</b><span>Head of Product Design</span><i class="ab-res">Design team from 4 to 24 across 16 product teams. Customer research from once a quarter to 15 times a month. Ranked No. 1 in the UK for online and mobile banking in the CMA survey, February 2020.</i></li>
         </ol>
         <p class="ab-note">Also designed for Uber, Momondo and Sopra Steria.</p>
       </div>
