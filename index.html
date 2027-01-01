@@ -671,6 +671,8 @@
     .talks time { color: var(--muted); font-size: 0.9375rem; font-variant-numeric: tabular-nums; }
     .talks span { color: var(--ink-2); font-size: 1rem; line-height: 1.45; text-wrap: pretty; max-width: 40ch; }
     .talks b { display: block; font-weight: 500; color: var(--ink); }
+    /* About: the statement leads, the detail follows at reading size */
+    #about .about-bio + .about-bio { margin-top: clamp(20px, 2vw, 28px) !important; font-size: 1.0625rem !important; line-height: 1.55 !important; letter-spacing: -0.005em !important; color: var(--ink-2); max-width: 40em !important; }
     /* each photo carries its own event, year and what it was; the list below holds the rest */
     .speak-imgs { gap: 40px 24px !important; }
     .speak-imgs figcaption { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; row-gap: 2px; align-items: baseline; margin-top: 14px; }
@@ -768,8 +770,8 @@
   <div class="hero-inner wrap">
     <p class="hero-role">VP of Product Design at Botim, Dubai</p>
     <h1 class="hero-title">
-      <span class="line"><span>I turn ideas into</span></span>
-      <span class="line"><span>financial products people trust.</span></span>
+      <span class="line"><span>I help challengers</span></span>
+      <span class="line"><span>earn trust and grow.</span></span>
     </h1>
     <div class="hero-foot">
       <p class="hero-cta"><a class="hero-btn" href="#work-section">Explore my work <svg class="ico down" aria-hidden="true"><use href="#i-next"/></svg></a></p>
@@ -847,7 +849,8 @@
           <img src="./media/jay-cutout-v2.webp" width="744" height="1062" alt="Jay Tulloch" loading="lazy">
         </div>
         <div class="about-text">
-          <p class="about-bio">I lead product design at Botim, where my team of 14 covers its calling, fintech and business products for 170M users. Over 18 years I've architected a neobank for Kraken, grown subscriptions at Careem, and secured executive buy-in to pursue AI at Metro Bank. Along the way I've improved how design teams operate and built new banking processes, from account opening and lending approvals in minutes to fraud prevention using ML and AI.</p>
+          <p class="about-bio">I've spent 18 years helping organisations challenge established ways of doing things. From rethinking how people discover travel and move around cities to building new ways to bank, spend and send money.</p>
+          <p class="about-bio">My experience spans launching new products, scaling existing businesses and building the design teams behind them. Today I lead product design at Botim, where my team of 14 covers its calling, fintech and business products for 170M users. Before that I architected a neobank for Kraken, grew subscriptions at Careem, and secured executive buy-in to pursue AI at Metro Bank. Along the way I've improved how design teams operate and built new banking processes, from account opening and lending approvals in minutes to fraud prevention using ML and AI.</p>
           <a class="link" href="/about" data-reveal>More about me <svg class="ico" aria-hidden="true"><use href="#i-out"/></svg></a>
         </div>
       </div>
